@@ -151,6 +151,80 @@ def _read(url, start, end):
         return r.read()
 
 
+GH_RE = re.compile(r"github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/|$)")
+DL_RE = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)/releases/download/([^/]+)/")
+
+
+def gh_api(path):
+    headers = {"User-Agent": "source-mirror", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GH_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/{path}", headers=headers), timeout=30) as r:
+            return json.load(r)
+    except Exception:  # noqa: BLE001 - missing repo, no release, rate limit: just skip
+        return None
+
+
+def readme_intro(owner, repo):
+    """First real paragraph of the README, without markdown images, badges or headings."""
+    data = gh_api(f"repos/{owner}/{repo}/readme")
+    if not data or not data.get("content"):
+        return ""
+    import base64
+    text = base64.b64decode(data["content"]).decode("utf-8", "replace")
+    for para in re.split(r"\n\s*\n", text):
+        para = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", "", para)
+        para = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", para).strip()
+        if len(para) > 60 and not para.startswith(("#", "|", "```", "-")):
+            return para[:1500]
+    return ""
+
+
+def app_repo(app):
+    for url in (app.get("githubURL"), (app.get("importSource") or {}).get("sourceURL"),
+                (app.get("versions") or [{}])[0].get("downloadURL")):
+        m = GH_RE.search(url or "")
+        if m:
+            return m.group(1), m.group(2)
+    return None
+
+
+def enrich(name, data):
+    """Fill descriptions and release notes the source leaves empty, the way the ryP0 app does:
+    from the app's GitHub project. Cached in mirrors/.cache so each item is fetched once."""
+    cache_file = CACHE_DIR / f"{name}-github.json"
+    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    for app in data.get("apps", []):
+        repo = app_repo(app)
+        if not (app.get("localizedDescription") or "").strip() and repo:
+            key = "repo:" + "/".join(repo)
+            if key not in cache:
+                info = gh_api(f"repos/{repo[0]}/{repo[1]}") or {}
+                about = (info.get("description") or "").strip()
+                intro = readme_intro(*repo)
+                cache[key] = "\n\n".join(x for x in (about, intro) if x and x not in about)
+            if cache[key]:
+                app["localizedDescription"] = cache[key]
+                if not (app.get("subtitle") or "").strip():
+                    app["subtitle"] = cache[key].split("\n")[0][:120]
+        for i, v in enumerate(app.get("versions", [])):
+            if (v.get("localizedDescription") or "").strip():
+                continue
+            m = DL_RE.search(v.get("downloadURL", ""))
+            if i == 0 and m:  # newest version: real release notes
+                key = "release:" + "/".join(m.groups())
+                if key not in cache:
+                    rel = gh_api(f"repos/{m.group(1)}/{m.group(2)}/releases/tags/{m.group(3)}") or {}
+                    cache[key] = (rel.get("body") or "").strip()[:4000]
+                if cache[key]:
+                    v["localizedDescription"] = cache[key]
+                    continue
+            v["localizedDescription"] = "No release notes."
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
+
+
 def check_downloads(name, data):
     """Drop dead download links, and fix bundle IDs and versions that don't match the IPA.
 
@@ -224,6 +298,7 @@ def main(repo_slug: str):
             data = json.load(r)
         out = ROOT / "mirrors" / f"{name}.json"
         self_url = f"https://raw.githubusercontent.com/{repo_slug}/main/mirrors/{name}.json"
+        enrich(name, data)  # before fix(), which fills in placeholder text
         n = fix(data, self_url)
         check_downloads(name, data)
         out.parent.mkdir(exist_ok=True)
