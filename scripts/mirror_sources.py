@@ -136,7 +136,9 @@ def probe_ipa(url):
                 ln, le = struct.unpack_from("<HH", head, 26)
                 data = _read(url, loff + 30 + ln + le, loff + 30 + ln + le + csize - 1)
                 raw = zlib.decompress(data, -15) if method == 8 else data
-                return {"ok": True, "bundle": plistlib.loads(raw).get("CFBundleIdentifier")}
+                info = plistlib.loads(raw)
+                return {"ok": True, "bundle": info.get("CFBundleIdentifier"),
+                        "version": info.get("CFBundleShortVersionString"), "build": info.get("CFBundleVersion")}
             pos += 46 + nlen + elen + clen
     except Exception:  # noqa: BLE001 - unusual zip layout: leave the entry alone
         pass
@@ -150,7 +152,7 @@ def _read(url, start, end):
 
 
 def check_downloads(name, data):
-    """Drop dead download links and fix bundle IDs that don't match the IPA.
+    """Drop dead download links, and fix bundle IDs and versions that don't match the IPA.
 
     Checks versions newest first until one works (older ones are left alone). Results are
     cached per URL in mirrors/.cache, so each new version is checked once."""
@@ -163,8 +165,8 @@ def check_downloads(name, data):
             if found_working or not url.lower().split("?")[0].endswith(".ipa"):
                 kept.append(v)
                 continue
-            if url not in cache:
-                cache[url] = probe_ipa(url)
+            if url not in cache or (cache[url].get("bundle") and "version" not in cache[url]):
+                cache[url] = probe_ipa(url)  # older cache entries lack the version
             if cache[url]["ok"]:
                 kept.append(v)
                 found_working = True
@@ -175,10 +177,21 @@ def check_downloads(name, data):
             fill_versions(app)  # latest GitHub release, else placeholder
         else:
             app["versions"] = kept
-        real = cache.get(app["versions"][0].get("downloadURL", ""), {}).get("bundle") if app["versions"] else None
+        if not app["versions"]:
+            continue
+        newest = app["versions"][0]
+        probed = cache.get(newest.get("downloadURL", ""), {})
+        real = probed.get("bundle")
         if real and real != app.get("bundleIdentifier"):
             print(f"  {app.get('name')}: bundle ID {app.get('bundleIdentifier')} -> {real} (from the IPA)")
             app["bundleIdentifier"] = real
+        # SideStore refuses an install whose real version differs from the source's
+        # ("does not match the version specified by the source"); ryP0 often lists release tags.
+        if probed.get("version") and newest.get("version") != probed["version"]:
+            print(f"  {app.get('name')}: version {newest.get('version')} -> {probed['version']} (from the IPA)")
+            newest["version"] = probed["version"]
+        if probed.get("build") and newest.get("buildVersion") != probed["build"]:
+            newest["buildVersion"] = probed["build"]
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
 
