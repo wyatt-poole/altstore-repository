@@ -1159,6 +1159,12 @@
 "ok": true,
 "version": "2.9.2"
 },
+"https://github.com/pxx917144686/APP/releases/download/2.9.3/APP_2.9.3.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "2.9.3"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
