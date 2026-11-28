@@ -152,8 +152,9 @@ jobs:
           EEVEE_VER: ${{ steps.build.outputs.eevee }}
           BASE_SOURCE: ${{ steps.fetch.outputs.base_source }}
         run: |
-          TAG="chroma-${C_VER}-spotify-${S_VER}"
-          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          # One tag per build, so a download URL never changes content. Reusing a URL made
+          # SideStore check a cached feed's SHA-256 against a newer file and refuse it.
+          TAG="chroma-${C_VER}-spotify-${S_VER}-build${{ github.run_number }}"
           NOTES="Spotify ${S_VER} patched with Chroma ${C_VER}.${EEVEE_VER:+ Eevee variants include EeveeSpotify ${EEVEE_VER}.}
           Base IPA from ${BASE_SOURCE}. Build ${{ steps.build.outputs.number }}.
 
