@@ -10,7 +10,7 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "v1.1.1",
+          "version": "1.1.1",
           "date": "2026-11-28T05:49:43Z",
           "downloadURL": "https://github.com/shopifygav222/horizon-pocket-edition-ios/releases/download/v1.1.1/HorizonPE-1.1.1.ipa",
           "upstreamAssetURL": "https://github.com/shopifygav222/horizon-pocket-edition-ios/releases/download/v1.1.1/HorizonPE-1.1.1.ipa",
@@ -76,6 +76,19 @@
       "category": "Exploit",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-11-28T17:54:27Z",
+          "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
+          "upstreamAssetURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
+          "size": 4452977,
+          "sha256": "cb37c21061374cab71ae9f2a8fcda23cb216669bdf286701f17e17fcdb2e2f0a",
+          "ipaBundleIdentifier": "dev.reloc.ios",
+          "sourceAssetName": "Reloc.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "7",
+          "sourceAppName": "Reloc"
+        },
+        {
           "version": "v1.0.5",
           "date": "2026-11-28T04:36:14Z",
           "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.5/Reloc.ipa",
@@ -109,9 +122,9 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.5/Reloc.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedAt": "2026-11-28T17:56:11Z",
+        "checkedDownloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
+        "message": "Updated after package verification"
       },
       "importSource": {
         "method": "github",
@@ -142,7 +155,7 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "v0.2.1",
+          "version": "0.2.1",
           "date": "2026-11-27T00:52:21Z",
           "downloadURL": "https://github.com/chrissotraidis/OpenTTDPad/releases/download/v0.2.1/OpenTTDPad-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/OpenTTDPad/releases/download/v0.2.1/OpenTTDPad-unsigned.ipa",
@@ -215,7 +228,7 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "v0.1.1",
+          "version": "0.1.1",
           "date": "2026-11-27T00:23:44Z",
           "downloadURL": "https://github.com/chrissotraidis/etpad/releases/download/v0.1.1/ETPad-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/etpad/releases/download/v0.1.1/ETPad-unsigned.ipa",
@@ -288,7 +301,7 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "v0.6.11",
+          "version": "0.6.11",
           "date": "2026-11-28T11:08:50Z",
           "downloadURL": "https://github.com/chrissotraidis/padmint/releases/download/v0.6.11/PadMint-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/padmint/releases/download/v0.6.11/PadMint-ios-unsigned.ipa",
@@ -361,7 +374,7 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "NusaNX-0.3",
+          "version": "0.3",
           "date": "2026-11-28T14:35:58Z",
           "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
           "upstreamAssetURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
@@ -944,7 +957,7 @@
       "category": "Movies",
       "versions": [
         {
-          "version": "v0.5.4",
+          "version": "0.5.4",
           "date": "2026-11-22T14:38:06Z",
           "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.5.4/Vesper.ipa",
           "upstreamAssetURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.5.4/Vesper.ipa",
@@ -1187,7 +1200,7 @@
       "category": "Games",
       "versions": [
         {
-          "version": "latest-ios",
+          "version": "2.1.216",
           "date": "2026-11-23T21:09:36Z",
           "downloadURL": "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios/GameStream-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios/GameStream-unsigned.ipa",
@@ -1330,7 +1343,7 @@
       "category": "Movies",
       "versions": [
         {
-          "version": "v1.2.0",
+          "version": "1.2.0",
           "date": "2026-11-28T15:44:10Z",
           "downloadURL": "https://github.com/henrywizzrd/zyx/releases/download/v1.2.0/Zyx-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/henrywizzrd/zyx/releases/download/v1.2.0/Zyx-unsigned.ipa",
@@ -1495,7 +1508,8 @@
           "version": "2.7.0",
           "date": "2026-11-22T04:50:04Z",
           "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-          "size": 29735422
+          "size": 29735422,
+          "buildVersion": "2.7.0"
         },
         {
           "buildVersion": "2.6.8",
@@ -1687,7 +1701,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.6.1",
+          "version": "2.5.0",
           "date": "2026-11-26T10:56:29Z",
           "downloadURL": "https://github.com/Thijs2004/CyPort/releases/download/v1.6.1/CyPort-1.6.1-2.3.1%2B2.5-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/Thijs2004/CyPort/releases/download/v1.6.1/CyPort-1.6.1-2.3.1%2B2.5-unsigned.ipa",
@@ -1850,7 +1864,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.3.0",
+          "version": "1.3.0",
           "date": "2026-11-23T09:34:07Z",
           "downloadURL": "https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.3.0/STS2Mobile-1.3.0.ipa",
           "upstreamAssetURL": "https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.3.0/STS2Mobile-1.3.0.ipa",
@@ -2058,7 +2072,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.17.0",
+          "version": "0.17.0",
           "date": "2026-11-27T16:11:32Z",
           "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa",
           "size": 30912903,
@@ -2743,7 +2757,7 @@
           "sourceAppName": "HermesEnabler",
           "sourceAssetName": "HermesEnabler.ipa",
           "upstreamAssetURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.3/HermesEnabler.ipa",
-          "version": "1.6.3"
+          "version": "1.0"
         },
         {
           "buildVersion": "1",
@@ -2985,7 +2999,7 @@
           "sourceAppName": "Gwent",
           "sourceAssetName": "GwentReimagined-1.0.1-iOS.ipa",
           "upstreamAssetURL": "https://github.com/grechucia/gwent-reimagined/releases/download/v1.0.1/GwentReimagined-1.0.1-iOS.ipa",
-          "version": "v1.0.1"
+          "version": "1.0.1"
         },
         {
           "buildVersion": "1",
@@ -3220,7 +3234,7 @@
           "sourceAppName": "crate",
           "sourceAssetName": "crate-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa",
-          "version": "v0.1.5"
+          "version": "0.1.5"
         },
         {
           "buildVersion": "5",
@@ -3600,7 +3614,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.6.2",
+          "version": "1.6.2",
           "date": "2026-11-25T14:06:58Z",
           "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
           "upstreamAssetURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
@@ -3841,7 +3855,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.2.6",
+          "version": "1.2.6",
           "date": "2026-11-27T09:11:49Z",
           "downloadURL": "https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.6/Tetherless-1.2.6-Legacy.ipa",
           "upstreamAssetURL": "https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.6/Tetherless-1.2.6-Legacy.ipa",
@@ -4132,7 +4146,7 @@
           "sourceAppName": "GestaltX",
           "sourceAssetName": "GestaltX_1.1.1.ipa",
           "upstreamAssetURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
-          "version": "v1.1.1"
+          "version": "1.1.1"
         },
         {
           "buildVersion": "11140102",
@@ -4431,7 +4445,7 @@
           "sourceAppName": "Caterpillar",
           "sourceAssetName": "Caterpillar.ipa",
           "upstreamAssetURL": "https://github.com/sytsu/Caterpillar/releases/download/v1.1/Caterpillar.ipa",
-          "version": "v1.1"
+          "version": "1.1"
         },
         {
           "buildVersion": "2",
@@ -4494,7 +4508,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "ios-0.0.4",
+          "version": "0.0.4",
           "date": "2026-11-22T18:51:36Z",
           "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.4/ARMSX3-0.0.4.ipa",
           "upstreamAssetURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.4/ARMSX3-0.0.4.ipa",
@@ -5058,7 +5072,7 @@
           "sourceAppName": "Apollo",
           "sourceAssetName": "Apollo-Reborn-4.1.0-GLASS-NOEXTENSIONS.ipa",
           "upstreamAssetURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS-NOEXTENSIONS.ipa",
-          "version": "v1.15.11_4.1.0"
+          "version": "4.1.0"
         },
         {
           "buildVersion": "304",
@@ -6629,7 +6643,7 @@
           "sourceAppName": "Placard",
           "sourceAssetName": "placard-v2.0.3-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/frs0n/placard/releases/download/v2.0.3/placard-v2.0.3-unsigned.ipa",
-          "version": "v2.0.3"
+          "version": "2.0.3"
         },
         {
           "buildVersion": "1",
@@ -7140,7 +7154,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.0.3",
+          "version": "1.0.3",
           "date": "2026-11-22T04:17:20Z",
           "downloadURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
           "upstreamAssetURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
@@ -7552,7 +7566,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.6.0",
+          "version": "0.6.0",
           "date": "2026-11-28T13:39:34Z",
           "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
@@ -7757,7 +7771,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v11.8",
+          "version": "11.8",
           "date": "2026-11-21T02:18:24Z",
           "downloadURL": "https://github.com/MuffinEMU/Muffin-EMU/releases/download/v11.8/MuffinEMU-fakesigned.ipa",
           "upstreamAssetURL": "https://github.com/MuffinEMU/Muffin-EMU/releases/download/v11.8/MuffinEMU-fakesigned.ipa",
@@ -12123,7 +12137,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.0.7",
+          "version": "1.0.7",
           "date": "2026-11-22T13:13:43Z",
           "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa",
           "upstreamAssetURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa",
@@ -12274,7 +12288,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "andarium-1.1",
+          "version": "1.1",
           "date": "2026-11-22T18:45:39Z",
           "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.1/Andarium-1.1-16.ipa",
           "upstreamAssetURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.1/Andarium-1.1-16.ipa",
@@ -12470,7 +12484,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v2.3.5",
+          "version": "2.3.5",
           "date": "2026-11-23T15:22:43Z",
           "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
@@ -13034,7 +13048,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.9.31",
+          "version": "0.9.31",
           "date": "2026-11-28T15:25:42Z",
           "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
           "upstreamAssetURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
@@ -13553,7 +13567,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ztby/terminal_worse",
           "downloadURL": "https://github.com/ztby/terminal_worse",
           "size": 0
@@ -13603,7 +13617,8 @@
           "date": "2026-11-18T12:04:44Z",
           "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
           "size": 23563780,
-          "version": "5.2.5"
+          "version": "5.2.5",
+          "buildVersion": "261113"
         },
         {
           "date": "2026-11-05T04:35:12Z",
@@ -13983,13 +13998,26 @@
       "name": "Laya",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/impin2rex/Laya/releases/download/v1.9.6/Laya-1.9.6-ios.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedAt": "2026-11-28T17:55:31Z",
+        "checkedDownloadURL": "https://github.com/impin2rex/Laya/releases/download/v1.9.7/Laya-1.9.7-ios.ipa",
+        "message": "Updated after package verification"
       },
       "subtitle": "GitHub project request: impin2rex/Laya.",
       "updatePolicy": "daily",
       "versions": [
+        {
+          "version": "1.9.7",
+          "date": "2026-11-28T17:49:59Z",
+          "downloadURL": "https://github.com/impin2rex/Laya/releases/download/v1.9.7/Laya-1.9.7-ios.ipa",
+          "upstreamAssetURL": "https://github.com/impin2rex/Laya/releases/download/v1.9.7/Laya-1.9.7-ios.ipa",
+          "size": 82507595,
+          "sha256": "a5234925f240e9f2f104c557132b4a48e9e88738557c146d94155881f72082c7",
+          "ipaBundleIdentifier": "com.music.laya",
+          "sourceAssetName": "Laya-1.9.7-ios.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "38",
+          "sourceAppName": "Laya"
+        },
         {
           "version": "v1.9.6",
           "date": "2026-11-21T13:07:56Z",
@@ -15669,7 +15697,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v3.1.3",
+          "version": "3.1.3",
           "date": "2026-11-25T02:28:50Z",
           "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.3/Kazumi_ios_v3.1.3_no_sign.ipa",
           "size": 21572090,
@@ -16053,7 +16081,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.4.1",
+          "version": "1.4.1",
           "date": "2026-11-22T03:57:34Z",
           "downloadURL": "https://github.com/tylerkaska112/Porthole/releases/download/v1.4.1/Porthole-1.4.1-983.ipa",
           "upstreamAssetURL": "https://github.com/tylerkaska112/Porthole/releases/download/v1.4.1/Porthole-1.4.1-983.ipa",
@@ -16228,7 +16256,7 @@
           "sourceAppName": "Paper Cut",
           "sourceAssetName": "papercut-0.5.1-eu-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.5.1/papercut-0.5.1-eu-ios-unsigned.ipa",
-          "version": "v0.5.1"
+          "version": "0.5.1"
         },
         {
           "buildVersion": "10",
@@ -16535,7 +16563,7 @@
           "sourceAppName": "OpenJK SP",
           "sourceAssetName": "OpenJK-SP-0.2.0.ipa",
           "upstreamAssetURL": "https://github.com/Nodman/OpenJK-iOS/releases/download/ios-v0.2.0/OpenJK-SP-0.2.0.ipa",
-          "version": "ios-v0.2.0"
+          "version": "0.2.0"
         },
         {
           "buildVersion": "4876",
@@ -16633,7 +16661,7 @@
           "sourceAppName": "Metroid Prime",
           "sourceAssetName": "MetroidPrimePort.ipa",
           "upstreamAssetURL": "https://github.com/Odrannnn/MetroidPrimePort/releases/download/v0.46.0/MetroidPrimePort.ipa",
-          "version": "v0.46.0",
+          "version": "0.46.0",
           "deliveryFallback": "verified-backup"
         },
         {
@@ -16913,7 +16941,8 @@
           "sourceAppName": "Ratchet & Clank (NTSC)",
           "sourceAssetName": "OpenRAC_rac1-ntsc_0.1.1_ios.ipa",
           "upstreamAssetURL": "https://github.com/SubhanHabib/OpenRAC-iOS/releases/download/v0.1.1/OpenRAC_rac1-ntsc_0.1.1_ios.ipa",
-          "version": "v0.1.1"
+          "version": "1.0",
+          "buildVersion": "1"
         },
         {
           "buildVersion": "1",
@@ -17565,7 +17594,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.1.0-beta.3",
+          "version": "0.1",
           "date": "2026-11-26T20:55:34Z",
           "downloadURL": "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa",
           "upstreamAssetURL": "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa",
@@ -18194,7 +18223,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.8.1",
+          "version": "1.8.1",
           "date": "2026-11-25T16:11:37Z",
           "downloadURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa",
           "upstreamAssetURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa",
@@ -18519,7 +18548,8 @@
           "date": "2026-11-18T14:44:06Z",
           "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.4.1/ani-6.4.1.ipa",
           "size": 48615556,
-          "version": "6.4.1"
+          "version": "6.4.1",
+          "buildVersion": "6.4.199"
         },
         {
           "date": "2026-10-24T04:52:28Z",
@@ -18574,7 +18604,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v3.1.0",
+          "version": "3.1.0",
           "date": "2026-11-21T13:52:36Z",
           "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-iOS-v3.1.0.ipa",
           "size": 27861953,
@@ -19257,7 +19287,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.9.97",
+          "version": "0.9.97",
           "date": "2026-11-20T17:20:43Z",
           "downloadURL": "https://github.com/kodjodevf/mangayomi/releases/download/v0.9.97/Mangayomi-v0.9.97-ios.ipa",
           "upstreamAssetURL": "https://github.com/kodjodevf/mangayomi/releases/download/v0.9.97/Mangayomi-v0.9.97-ios.ipa",
@@ -20144,7 +20174,7 @@
           "sourceArchiveEntry": "ymir-ios-arm64-76d37591.ipa",
           "sourceAssetName": "ymir-ios-arm64-76d37591.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/JMillz269/Ymir-iOS/actions/artifacts/13286761213/zip",
-          "version": "76d37591586f6c468e5b626f5cdafa137259ff76"
+          "version": "0.4.2"
         },
         {
           "buildVersion": "0.4.2",
@@ -22222,7 +22252,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.6.2",
+          "version": "1.6.2",
           "date": "2026-11-25T14:06:58Z",
           "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
           "size": 26360992,
@@ -22467,7 +22497,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.11.3-alpha.1",
+          "version": "0.11.3-alpha.1",
           "date": "2026-11-24T14:25:49Z",
           "downloadURL": "https://github.com/varunsalian/debrify/releases/download/v0.11.3-alpha.1/debrify-v0.11.3-alpha.1-tvos-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/varunsalian/debrify/releases/download/v0.11.3-alpha.1/debrify-v0.11.3-alpha.1-tvos-unsigned.ipa",
@@ -23962,7 +23992,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "nightly",
+          "version": "1.0",
           "date": "2026-11-27T16:35:49Z",
           "downloadURL": "https://github.com/hugeBlack/GetMoreRam/releases/download/nightly/GetMoreRam.ipa",
           "upstreamAssetURL": "https://github.com/hugeBlack/GetMoreRam/releases/download/nightly/GetMoreRam.ipa",
@@ -24071,7 +24101,7 @@
           "sourceAppName": "Horizon",
           "sourceAssetName": "Horizon-iOS-0.1.65-build109.1-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/Kelly-Inc/horizon-ios/releases/download/ios-build-109.1/Horizon-iOS-0.1.65-build109.1-unsigned.ipa",
-          "version": "ios-build-109.1"
+          "version": "0.1.65"
         },
         {
           "buildVersion": "113",
@@ -24805,7 +24835,7 @@
           "sourceAppName": "ModShelf",
           "sourceAssetName": "ModShelf-v1.1.3.ipa",
           "upstreamAssetURL": "https://github.com/shplash/ModShelf/releases/download/v1.1.3/ModShelf-v1.1.3.ipa",
-          "version": "v1.1.3"
+          "version": "1.1.3"
         },
         {
           "buildVersion": "293",
@@ -24906,7 +24936,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "46438e9",
+          "version": "1.2.2",
           "date": "2026-11-27T20:41:49Z",
           "downloadURL": "https://github.com/grayankit/Dartotsu-Downloader/releases/download/46438e9/Dartotsu-iOS-main.ipa",
           "upstreamAssetURL": "https://github.com/grayankit/Dartotsu-Downloader/releases/download/46438e9/Dartotsu-iOS-main.ipa",
@@ -27766,7 +27796,8 @@
           "version": "0.439.0",
           "date": "2026-11-26T00:00:00Z",
           "downloadURL": "https://ipogo.app/download/ipogo-4.7.7.ipa",
-          "size": 144373620
+          "size": 144373620,
+          "buildVersion": "2"
         },
         {
           "version": "0.437.0",
@@ -27904,7 +27935,7 @@
           "sourceAppName": "Minecraft Hynis",
           "sourceAssetName": "Minecraft-Hynis+HyniSwizzleFPS-26.60.ipa",
           "upstreamAssetURL": "https://github.com/mcpebd/ipa-wo-hynis-jutsu/releases/download/v26.60/Minecraft-Hynis%2BHyniSwizzleFPS-26.60.ipa",
-          "version": "v26.60"
+          "version": "1.26.60"
         },
         {
           "buildVersion": "1.26.52.03",
@@ -28016,7 +28047,7 @@
           "sourceAppName": "Persona 4 Golden",
           "sourceAssetName": "Persona4Golden-iOS-0.1.1.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/P4G-iOS/releases/download/build2_1/Persona4Golden-iOS-0.1.1.ipa",
-          "version": "build2_1"
+          "version": "0.1.0"
         },
         {
           "buildVersion": "8",
@@ -28091,7 +28122,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.11.16",
+          "version": "0.11.16",
           "date": "2026-11-25T19:37:03Z",
           "downloadURL": "https://github.com/nathanialf/ico-pc/releases/download/v0.11.16/ico-pc-v0.11.16-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/nathanialf/ico-pc/releases/download/v0.11.16/ico-pc-v0.11.16-ios-unsigned.ipa",
@@ -29058,7 +29089,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.1.0-beta.3",
+          "version": "0.1.0",
           "date": "2026-11-23T15:49:56Z",
           "downloadURL": "https://github.com/77emul/77U-BETA/releases/download/v0.1.0-beta.3/77U-iOS-iPadOS-0.1.0-1056.ipa",
           "upstreamAssetURL": "https://github.com/77emul/77U-BETA/releases/download/v0.1.0-beta.3/77U-iOS-iPadOS-0.1.0-1056.ipa",
@@ -29151,7 +29182,8 @@
           "sourceAppName": "iDeck",
           "sourceAssetName": "iDeck-0.1.3-alpha.6-build145.ipa",
           "upstreamAssetURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-          "version": "v0.1.3-alpha.6"
+          "version": "0.1.3",
+          "buildVersion": "145"
         },
         {
           "buildVersion": "143",
@@ -29332,7 +29364,7 @@
           "sourceArchiveEntry": "gow3-ios-Release.ipa",
           "sourceAssetName": "gow3-ios-Release.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/MohinShaikh5689/god-of-war-3-ios/actions/artifacts/12808915667/zip",
-          "version": "65c7f75de0638ed3cf6eafccbede356e024644c3"
+          "version": "0.2.5"
         },
         {
           "buildVersion": "1",
@@ -29558,7 +29590,7 @@
           "sourceAppName": "LinuxRunner",
           "sourceAssetName": "LinuxRunner-1.1.2-build910.ipa",
           "upstreamAssetURL": "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa",
-          "version": "v1.1.2"
+          "version": "1.1.2"
         },
         {
           "buildVersion": "905",
@@ -29669,7 +29701,7 @@
           "sourceAppName": "Strata",
           "sourceAssetName": "Strata-4.0+SideStore.ipa",
           "upstreamAssetURL": "https://github.com/huzaifahshahid71-ops/Strata/releases/download/v4.0.0/Strata-4.0%2BSideStore.ipa",
-          "version": "v4.0.0"
+          "version": "3.8.11"
         },
         {
           "buildVersion": "3.8.11",
@@ -30330,7 +30362,8 @@
           "sourceAppName": "LSX4",
           "sourceAssetName": "LSX4-JIT-128.9934.ipa",
           "upstreamAssetURL": "https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9934/LSX4-JIT-128.9934.ipa",
-          "version": "ios-jit-128.9934"
+          "version": "128.9934",
+          "buildVersion": "128.9934"
         },
         {
           "date": "2026-11-07T19:01:52Z",
@@ -30638,7 +30671,7 @@
           "sourceAppName": "RewindBox",
           "sourceAssetName": "RewindBox-0.0.11.ipa",
           "upstreamAssetURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-          "version": "0.0.11"
+          "version": "0.0.8"
         },
         {
           "buildVersion": "559",
@@ -31156,7 +31189,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.0.7",
+          "version": "1.0.7",
           "date": "2026-11-28T15:34:07Z",
           "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
           "upstreamAssetURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
@@ -31306,7 +31339,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.1.1",
+          "version": "1.1.1",
           "date": "2026-11-28T14:31:31Z",
           "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.1/TendieMaker-1.1.1.ipa",
           "upstreamAssetURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.1/TendieMaker-1.1.1.ipa",
@@ -31482,7 +31515,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v2.1.9",
+          "version": "2.1.9",
           "date": "2026-11-28T14:56:59Z",
           "downloadURL": "https://github.com/mikevillarroel/buildbox-ios/releases/download/v2.1.9/BuildBox-2.1.9.ipa",
           "upstreamAssetURL": "https://github.com/mikevillarroel/buildbox-ios/releases/download/v2.1.9/BuildBox-2.1.9.ipa",
@@ -31770,7 +31803,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.1.721",
+          "version": "0.1.721",
           "date": "2026-11-25T12:50:48Z",
           "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa",
           "upstreamAssetURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa",
@@ -34379,7 +34412,7 @@
           "size": 22795452,
           "sourceAssetName": "YueduReader.ipa",
           "upstreamAssetURL": "https://github.com/CHANG-JUI-LIN/Yuedu-reader/releases/download/v1.0.4-2/YueduReader.ipa",
-          "version": "v1.0.4-2"
+          "version": "1.0.4"
         },
         {
           "buildVersion": "2",
@@ -34446,7 +34479,7 @@
           "size": 283797631,
           "sourceAssetName": "BiliBiliMApp_8.89.0.v3.2.0.ipa",
           "upstreamAssetURL": "https://github.com/TouchFriend/BiliBiliMApp/releases/download/3.2.0/BiliBiliMApp_8.89.0.v3.2.0.ipa",
-          "version": "3.2.0"
+          "version": "8.89.0"
         },
         {
           "buildVersion": "88900100",
@@ -34562,7 +34595,7 @@
           "sourceAppName": "COD4iOS",
           "sourceAssetName": "COD4iOS-1.0.4-build13-performance_stats_enabled-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/ReCoD4/releases/download/R6-beta.1/COD4iOS-1.0.4-build13-performance_stats_enabled-unsigned.ipa",
-          "version": "R6-beta.1"
+          "version": "1.0.4"
         },
         {
           "buildVersion": "14",
@@ -34741,7 +34774,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.1.9",
+          "version": "21.47.6",
           "date": "2026-11-22T23:14:34Z",
           "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.9/YTKACE_1.1.9_YouTube_21.47.6.ipa",
           "upstreamAssetURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.9/YTKACE_1.1.9_YouTube_21.47.6.ipa",
@@ -35226,7 +35259,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v4.6.1",
+          "version": "4.6.1",
           "date": "2026-11-20T23:44:31Z",
           "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
           "upstreamAssetURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
@@ -35467,7 +35500,7 @@
           "size": 3348537,
           "sourceAssetName": "AirliftSilence.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/YiHoooong/AirliftSilence-iOS/actions/artifacts/13763648529/zip",
-          "version": "65478f0f1dc4c469ec0d0035d46b4861197110c1"
+          "version": "1.1.1"
         },
         {
           "buildVersion": "6",
@@ -35777,7 +35810,7 @@
           "size": 39518642,
           "sourceAssetName": "NFSMW.ipa",
           "upstreamAssetURL": "https://github.com/bep1s69/nfsmw-ios/releases/download/v0.6.2/NFSMW.ipa",
-          "version": "v0.6.2"
+          "version": "0.6.2"
         },
         {
           "buildVersion": "12",
@@ -35923,7 +35956,7 @@
           "releaseChannel": "actions",
           "sha256": "c4e03c185919a06cc416cf570a3f56082665412eedd024df18c0189305800007",
           "size": 252649503,
-          "version": "c4797387ca9a81f31fdcdd2723ec1050ca35fdb3"
+          "version": "6.0.0"
         },
         {
           "buildVersion": "6.0.0",
@@ -36281,7 +36314,7 @@
           "size": 235571896,
           "sourceAssetName": "com.prisma-devs.prisma-6.5.5-ios.ipa",
           "upstreamAssetURL": "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/v6.5.5/com.prisma-devs.prisma-6.5.5-ios.ipa",
-          "version": "v6.5.5"
+          "version": "6.5.5"
         },
         {
           "buildVersion": "6.5.0",
@@ -36359,7 +36392,7 @@
           "releaseChannel": "actions",
           "sha256": "9e934826b921f6d0153fbea8cf9442f61ab58720d9725b285a389b044789c556",
           "size": 191972732,
-          "version": "f98c4133c72d39e06ceac42b57cc4477c52105fc"
+          "version": "1.0"
         },
         {
           "buildVersion": "1.0",
@@ -36435,7 +36468,7 @@
           "size": 30681539,
           "sourceAssetName": "SideStore-0.7.0-pr.1725+9f0b082.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/SideStore/SideStore/actions/artifacts/13533361376/zip",
-          "version": "9f0b082ddce2d912322b04910b8a8dd964bf45a8"
+          "version": "0.7.0-pr.1725+9f0b082"
         },
         {
           "buildVersion": "0700",
@@ -36845,7 +36878,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v7.3.1",
+          "version": "12.39",
           "date": "2026-11-06T21:49:13Z",
           "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-X_7.3.1_12.39.ipa",
           "upstreamAssetURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-X_7.3.1_12.39.ipa",
@@ -36982,7 +37015,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v7.3.1",
+          "version": "12.39",
           "date": "2026-11-06T21:49:13Z",
           "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa",
           "upstreamAssetURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa",
@@ -37107,7 +37140,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "nightly",
+          "version": "3.8.14",
           "date": "2026-11-27T08:54:40Z",
           "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
           "upstreamAssetURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
@@ -37490,7 +37523,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "nightly",
+          "version": "3.8.14",
           "date": "2026-11-27T08:54:38Z",
           "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
           "upstreamAssetURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
@@ -37918,7 +37951,7 @@
           "size": 4853475,
           "sourceAssetName": "WrapPin-Standard-1.0.18-build61-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.18/WrapPin-Standard-1.0.18-build61-unsigned.ipa",
-          "version": "v1.0.18"
+          "version": "1.0.18"
         },
         {
           "buildVersion": "61",
@@ -37990,7 +38023,7 @@
           "size": 85139997,
           "sourceAssetName": "OldOS.ipa",
           "upstreamAssetURL": "https://github.com/zzanehip/The-OldOS-Project/releases/download/2.0_8/OldOS.ipa",
-          "version": "2.0_8"
+          "version": "1.0"
         },
         {
           "buildVersion": "15",
@@ -38115,7 +38148,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v3.2.1",
+          "version": "3.2.1",
           "date": "2026-11-25T17:43:31Z",
           "downloadURL": "https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.1/AnymeX-iOS-v3.2.1.ipa",
           "upstreamAssetURL": "https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.1/AnymeX-iOS-v3.2.1.ipa",
@@ -38356,7 +38389,7 @@
           "size": 30037601,
           "sourceAssetName": "Scrcpy-Remote-v4.6.0.ipa",
           "upstreamAssetURL": "https://github.com/wsvn53/scrcpy-mobile/releases/download/v4.6.0/Scrcpy-Remote-v4.6.0.ipa",
-          "version": "v4.6.0"
+          "version": "4.6.0"
         },
         {
           "buildVersion": "1",
@@ -38423,7 +38456,7 @@
           "size": 15631495,
           "sourceAssetName": "ByeTunes.v2.6.-.Version.fix.ipa",
           "upstreamAssetURL": "https://github.com/EduAlexxis/ByeTunes/releases/download/v2.6/ByeTunes.v2.6.-.Version.fix.ipa",
-          "version": "v2.6"
+          "version": "2.6"
         },
         {
           "buildVersion": "2.2",
@@ -38490,7 +38523,7 @@
           "size": 6091331,
           "sourceAssetName": "BlueWake-v0.12.0-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/bluewake/releases/download/v0.12.0/BlueWake-v0.12.0-ios-unsigned.ipa",
-          "version": "v0.12.0"
+          "version": "0.12.0"
         },
         {
           "buildVersion": "10",
@@ -38659,7 +38692,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v1.40.0",
+          "version": "1.40.0",
           "date": "2026-11-25T20:23:42Z",
           "downloadURL": "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0/Cyanide-1.40.0.ipa",
           "upstreamAssetURL": "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0/Cyanide-1.40.0.ipa",
@@ -39232,7 +39265,7 @@
           "size": 9347637,
           "sourceAssetName": "TiebaPure-v1.4.15-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-          "version": "v1.4.15"
+          "version": "1.4.15"
         },
         {
           "buildVersion": "59",
@@ -39442,7 +39475,7 @@
           "size": 8021392,
           "sourceAssetName": "coolapk-v1.35.0-ios-arm64-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/daimiaopeng/coolapk-desktop/releases/download/v1.35.0/coolapk-v1.35.0-ios-arm64-unsigned.ipa",
-          "version": "v1.35.0"
+          "version": "1.35.0"
         },
         {
           "buildVersion": "135.9.99",
@@ -40325,7 +40358,7 @@
           "size": 3937224,
           "sourceAssetName": "UMK3-0.4.2-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/UMK3-0.4.2-unsigned.ipa",
-          "version": "v0.4.6"
+          "version": "0.4.2"
         },
         {
           "buildVersion": "4",
@@ -40452,7 +40485,7 @@
           "size": 6263639,
           "sourceAssetName": "THPS2-0.4.3-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/THPS2-0.4.3-unsigned.ipa",
-          "version": "v0.4.6"
+          "version": "0.4.3"
         },
         {
           "buildVersion": "12",
@@ -40579,7 +40612,7 @@
           "size": 3077706,
           "sourceAssetName": "SlamJam96-0.4.2-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/SlamJam96-0.4.2-unsigned.ipa",
-          "version": "v0.4.6"
+          "version": "0.4.2"
         },
         {
           "buildVersion": "5",
@@ -40705,7 +40738,7 @@
           "size": 31430442,
           "sourceAssetName": "EspressU.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/EspressU/EspressU-Emu/actions/artifacts/13893637273/zip",
-          "version": "ca1b3d00e1fdc62efda9296f67061011cdc64719"
+          "version": "1.5"
         },
         {
           "buildVersion": "1",
@@ -40870,7 +40903,7 @@
           "size": 5183412,
           "sourceAssetName": "SSF2T-0.4.2-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/SSF2T-0.4.2-unsigned.ipa",
-          "version": "v0.4.6"
+          "version": "0.4.2"
         },
         {
           "buildVersion": "2",
@@ -40996,7 +41029,7 @@
           "size": 15317212,
           "sourceAssetName": "MegaMan64-iOS-v0.9.1-mobile.1.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/MegaMan64Recompiled-Mobile/releases/download/v0.9.1-mobile.1/MegaMan64-iOS-v0.9.1-mobile.1.ipa",
-          "version": "v0.9.1-mobile.1"
+          "version": "0.9.1"
         },
         {
           "buildVersion": "2",
@@ -41060,7 +41093,7 @@
           "size": 135057730,
           "sourceAssetName": "pziOS-0.9.0-beta.5-b42.21.ipa",
           "upstreamAssetURL": "https://github.com/onlyknt/pziOS/releases/download/pziOS/pziOS-0.9.0-beta.5-b42.21.ipa",
-          "version": "pziOS"
+          "version": "0.9.0"
         },
         {
           "buildVersion": "4",
@@ -41148,7 +41181,8 @@
           "size": 3374224,
           "sourceAssetName": "MiniWatts-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.0/MiniWatts-unsigned.ipa",
-          "version": "v1.7.0"
+          "version": "1.7.0",
+          "buildVersion": "22"
         },
         {
           "buildVersion": "22",
@@ -42363,7 +42397,8 @@
           "date": "2026-11-14T03:22:21Z",
           "downloadURL": "https://github.com/Balackburn/Apollo/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0.ipa",
           "size": 97880702,
-          "version": "4.1.0"
+          "version": "4.1.0",
+          "buildVersion": "304"
         },
         {
           "buildVersion": "303",
@@ -42449,7 +42484,7 @@
           "size": 14551655,
           "sourceAssetName": "Aidoku-iOS_nightly-95d1468.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/Aidoku/Aidoku/actions/artifacts/14092094854/zip",
-          "version": "95d1468d599a154f03d6a1dd06bf839d3ff3f7bd"
+          "version": "0.9"
         },
         {
           "buildVersion": "4",
@@ -42753,7 +42788,7 @@
           "size": 4845812,
           "sourceAssetName": "IPAID-2.0.ipa",
           "upstreamAssetURL": "https://github.com/shplash/IPAID/releases/download/v2.0/IPAID-2.0.ipa",
-          "version": "v2.0"
+          "version": "2.0"
         },
         {
           "buildVersion": "112",
@@ -42842,7 +42877,7 @@
           "size": 4627321,
           "sourceAssetName": "RoamControl-0.9.9-Build105.ipa",
           "upstreamAssetURL": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
-          "version": "v0.9.9"
+          "version": "0.9.9"
         },
         {
           "buildVersion": "96",
@@ -42958,7 +42993,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v0.8.13",
+          "version": "0.8.13",
           "date": "2026-11-28T10:54:57Z",
           "downloadURL": "https://github.com/chrissotraidis/kartpad/releases/download/v0.8.13/KartPad-v0.8.13-ios-for-padmint.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/kartpad/releases/download/v0.8.13/KartPad-v0.8.13-ios-for-padmint.ipa",
@@ -43481,7 +43516,7 @@
           "releaseChannel": "release",
           "sha256": "62acaebf1dd613bc1a25c3c9c7a1a2905821c20aab1506633a4c782dc8f2c96a",
           "size": 12454045,
-          "version": "v0.2"
+          "version": "0.2"
         },
         {
           "buildVersion": "1",
@@ -43606,7 +43641,7 @@
           "size": 5880046,
           "sourceAssetName": "airbeep-v2.5.2-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/LinkPass888/AirBeep/releases/download/v2.5.2/airbeep-v2.5.2-unsigned.ipa",
-          "version": "v2.5.2"
+          "version": "2.5.2"
         },
         {
           "buildVersion": "10",
@@ -43969,7 +44004,7 @@
           "releaseChannel": "release",
           "sha256": "34886a02ca4202477c536f4fa7a7d12bab9a860190fd2a3079a665c662b30cbd",
           "size": 5910890,
-          "version": "v0.4.4"
+          "version": "0.4.4"
         },
         {
           "buildVersion": "8",
@@ -44134,7 +44169,7 @@
           "size": 293317769,
           "sourceAssetName": "ManicEMU.v2.0.2.SideloadJIT.ipa",
           "upstreamAssetURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-          "version": "v2.0.2"
+          "version": "2.0.2"
         },
         {
           "buildVersion": "12",
@@ -44281,7 +44316,7 @@
           "size": 51642084,
           "sourceAssetName": "Theft4-0.3.2-144-ios-arm64.ipa",
           "upstreamAssetURL": "https://github.com/KoreanSeats1/Theft4/releases/download/v0.3.2/Theft4-0.3.2-144-ios-arm64.ipa",
-          "version": "v0.3.2"
+          "version": "0.3.2"
         },
         {
           "buildVersion": "142",
@@ -44425,7 +44460,7 @@
           "size": 30273313,
           "sourceAssetName": "TheSimpsonsGame-v0.2.4.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/TheSimpsonsGame-iOS/releases/download/v0.2.4/TheSimpsonsGame-v0.2.4.ipa",
-          "version": "v0.2.4"
+          "version": "0.2.4"
         },
         {
           "buildVersion": "6",
@@ -44643,7 +44678,7 @@
           "size": 40616419,
           "sourceAssetName": "AltStore_Classic_Notarized_2_3.ipa",
           "upstreamAssetURL": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-          "version": "v2.3"
+          "version": "2.3.1"
         },
         {
           "buildVersion": "63",
@@ -44941,7 +44976,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "v2.3.0",
+          "version": "2.3.0",
           "date": "2026-11-22T18:04:42Z",
           "downloadURL": "https://github.com/MyNameIsArko/FactorioPad/releases/download/v2.3.0/FactorioPad-template.ipa",
           "upstreamAssetURL": "https://github.com/MyNameIsArko/FactorioPad/releases/download/v2.3.0/FactorioPad-template.ipa",
@@ -45389,7 +45424,7 @@
           "size": 15776450,
           "sourceAssetName": "MeleePad-v0.3.1-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/chrissotraidis/meleepad/releases/download/v0.3.1/MeleePad-v0.3.1-ios-unsigned.ipa",
-          "version": "v0.3.1"
+          "version": "0.3.1"
         },
         {
           "buildVersion": "36",
@@ -45537,7 +45572,7 @@
           "size": 413322913,
           "sourceAssetName": "Playport-0.5.0.ipa",
           "upstreamAssetURL": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-          "version": "v0.5.0"
+          "version": "0.5.0"
         },
         {
           "buildVersion": "1",
@@ -45668,7 +45703,7 @@
           "size": 132653461,
           "sourceAssetName": "Nyxian.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/emexlab/Nyxian/actions/artifacts/13680507044/zip",
-          "version": "9236c22f146a0f63bb597e629573e151ae4d4df7"
+          "version": "0.12.1"
         },
         {
           "buildVersion": "20261107.8.RELEASE",
@@ -46069,7 +46104,7 @@
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "0.2.180-og",
+          "version": "0.2.180",
           "date": "2026-11-27T00:55:21Z",
           "downloadURL": "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa",
           "upstreamAssetURL": "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa",
@@ -47311,7 +47346,7 @@
           "size": 55943360,
           "sourceAssetName": "SonicUnleashed_iOS_v1.1.0.ipa",
           "upstreamAssetURL": "https://github.com/DevZer0D4Y/UnleashedRecompilediOS/releases/download/v1.1.0/SonicUnleashed_iOS_v1.1.0.ipa",
-          "version": "v1.1.0"
+          "version": "1.1.0"
         },
         {
           "buildVersion": "v1.0.3",
@@ -47385,7 +47420,7 @@
           "size": 4638147,
           "sourceAssetName": "AirCard-iOS.ipa",
           "upstreamAssetURL": "https://github.com/Mak5er/AirCard-iOS/releases/download/v1.3.2/AirCard-iOS.ipa",
-          "version": "v1.3.2"
+          "version": "1.3.2"
         },
         {
           "buildVersion": "1.3.1",
@@ -48148,7 +48183,8 @@
           "size": 142303569,
           "sourceAssetName": "Husk.ipa",
           "upstreamAssetURL": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
-          "version": "3.4"
+          "version": "3.4",
+          "buildVersion": "149"
         },
         {
           "buildVersion": "148",
@@ -48507,7 +48543,7 @@
           "size": 258438777,
           "sourceAssetName": "Iridium-unsigned.ipa",
           "upstreamAssetURL": "https://api.github.com/repos/intraducine/iridium/actions/artifacts/14397991388/zip",
-          "version": "ecb4a63ea25d7b0f66715ef7a7cb1afd62a10d87"
+          "version": "0.3.0"
         },
         {
           "buildVersion": "214.1",
@@ -48929,7 +48965,8 @@
           "date": "2026-11-08T00:00:00Z",
           "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
           "size": 16924687,
-          "version": "3.2.2"
+          "version": "3.2.2",
+          "buildVersion": "1"
         },
         {
           "date": "2026-11-07T00:00:00Z",
@@ -49023,7 +49060,8 @@
           "downloadURL": "https://github.com/Leviidev/AetherPS4/releases/download/v1.0.1_release/AetherPS4-iOS.ipa",
           "releaseChannel": "release",
           "size": 33931355,
-          "version": "1.0.1_release"
+          "version": "1.0.1",
+          "buildVersion": "1"
         }
       ]
     },
@@ -49133,7 +49171,8 @@
           "downloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/dolphinios.ipa",
           "ipaBundleIdentifier": "me.oatmealdome.DolphiniOS-njb-patreon-beta",
           "size": 17963367,
-          "version": "5.0.0b6"
+          "version": "5.0.0b6",
+          "buildVersion": "26"
         },
         {
           "buildVersion": "26",
@@ -49352,7 +49391,8 @@
           "date": "2026-08-07T12:50:16Z",
           "downloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/ipsx2.ipa",
           "size": 11172808,
-          "version": "0.2.0dev"
+          "version": "0.2.0dev",
+          "buildVersion": "3"
         }
       ]
     },
@@ -49408,7 +49448,7 @@
           "size": 49667563,
           "sourceAssetName": "xenios_ios_iphone_ipad.ipa",
           "upstreamAssetURL": "https://github.com/xenios-jp/XeniOS/releases/download/release-v2.3.3-build-11940/xenios_ios_iphone_ipad.ipa",
-          "version": "release-v2.3.3-build-11940"
+          "version": "2.3.3"
         },
         {
           "buildVersion": "11934",
@@ -49880,7 +49920,7 @@
           "size": 10860622,
           "sourceAssetName": "SideInstaller.ipa",
           "upstreamAssetURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.1.0/SideInstaller.ipa",
-          "version": "v2.1.0"
+          "version": "2.1.0"
         },
         {
           "buildVersion": "1",
@@ -50382,7 +50422,7 @@
           "size": 13591314,
           "sourceAssetName": "EnsWilde.ipa",
           "upstreamAssetURL": "https://github.com/YangJiiii/EnsWilde/releases/download/EnsWilde3.1.3/EnsWilde.ipa",
-          "version": "EnsWilde3.1.3"
+          "version": "3.1.3"
         },
         {
           "date": "2026-02-25T15:28:02Z",
@@ -50485,7 +50525,7 @@
           "size": 4604223,
           "sourceAssetName": "3105-2.0-build8-20260914-125906-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/YangJiiii/3105/releases/download/v2.0/3105-2.0-build8-20260914-125906-unsigned.ipa",
-          "version": "v2.0"
+          "version": "2.0"
         },
         {
           "buildVersion": "7",
@@ -50720,7 +50760,7 @@
           "size": 39142823,
           "sourceAssetName": "ARMSX2-iOS-2.6.0.ipa",
           "upstreamAssetURL": "https://github.com/ARMSX2/ARMSX2/releases/download/iOSv2.6.0/ARMSX2-iOS-2.6.0.ipa",
-          "version": "iOSv2.6.0"
+          "version": "2.6.0"
         },
         {
           "date": "2026-08-06T15:49:46Z",
@@ -50893,7 +50933,7 @@
           "size": 40427581,
           "sourceAssetName": "ARMSX2-nightly-20261120-1d1c26d8a2-iOS-arm64.ipa",
           "upstreamAssetURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261120/ARMSX2-nightly-20261120-1d1c26d8a2-iOS-arm64.ipa",
-          "version": "Nightly-2026.11.20"
+          "version": "2.6.0-nightly.20261120.0157"
         },
         {
           "buildVersion": "260",
@@ -51346,7 +51386,7 @@
           "size": 3417624,
           "sourceAssetName": "mond.ipa",
           "upstreamAssetURL": "https://github.com/rooootdev/mond/releases/download/3_1/mond.ipa",
-          "version": "3_1"
+          "version": "3.1"
         },
         {
           "buildVersion": "1",
@@ -51579,7 +51619,8 @@
           "date": "2026-11-08T00:00:00Z",
           "downloadURL": "https://repo.ballermc.com/tubevault/MaxMusic_2.4.1_9.45.2.ipa",
           "size": 107182055,
-          "version": "9.45.2"
+          "version": "9.45.2",
+          "buildVersion": "9.45.2"
         },
         {
           "buildVersion": "9.43.2",
@@ -51712,7 +51753,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/muguet",
           "downloadURL": "https://github.com/c22dev/muguet",
           "size": 0
@@ -51735,7 +51776,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mianmuhammadse/nxnative",
           "downloadURL": "https://github.com/mianmuhammadse/nxnative",
           "size": 0
@@ -51758,7 +51799,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/herrtenma/tomodachi-life-ios",
           "downloadURL": "https://github.com/herrtenma/tomodachi-life-ios",
           "size": 0
@@ -51781,7 +51822,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/mush8",
           "downloadURL": "https://github.com/c22dev/mush8",
           "size": 0
@@ -51804,7 +51845,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/LNPANDY/NX2Apple",
           "downloadURL": "https://github.com/LNPANDY/NX2Apple",
           "size": 0
@@ -51827,7 +51868,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ly05010419/MacNativeGames",
           "downloadURL": "https://github.com/ly05010419/MacNativeGames",
           "size": 0
@@ -51850,7 +51891,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/seedds/nxnative",
           "downloadURL": "https://github.com/seedds/nxnative",
           "size": 0
@@ -51873,7 +51914,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/chrissotraidis/utp",
           "downloadURL": "https://github.com/chrissotraidis/utp",
           "size": 0
@@ -51896,7 +51937,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ThatGuyMcd/DKR-R",
           "downloadURL": "https://github.com/ThatGuyMcd/DKR-R",
           "size": 0
@@ -51919,7 +51960,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/plumber-racer-2",
           "downloadURL": "https://github.com/cheemu21/plumber-racer-2",
           "size": 0
@@ -51942,7 +51983,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mempage4k/glue5",
           "downloadURL": "https://github.com/mempage4k/glue5",
           "size": 0
@@ -51965,7 +52006,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/kid-with-sword-remake",
           "downloadURL": "https://github.com/cheemu21/kid-with-sword-remake",
           "size": 0
@@ -51988,7 +52029,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/dsi-hub/HookLink",
           "downloadURL": "https://github.com/dsi-hub/HookLink",
           "size": 0
@@ -52010,7 +52051,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/NightSightProductions/DOOM-Recomp",
           "downloadURL": "https://github.com/NightSightProductions/DOOM-Recomp",
           "size": 0
@@ -52032,7 +52073,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T17:30:43Z",
+          "date": "2026-11-28T17:57:26Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/Alextechgamer/bo2-ios",
           "downloadURL": "https://github.com/Alextechgamer/bo2-ios",
           "size": 0
