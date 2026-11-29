@@ -279,6 +279,12 @@
 "ok": true,
 "version": "0.5.1"
 },
+"https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-eu-ios-unsigned.ipa": {
+"build": "10",
+"bundle": "io.github.ttyd-port.eu",
+"ok": true,
+"version": "0.6.0"
+},
 "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa": {
 "build": "0",
 "bundle": "wiki.qaq.Asspp",
@@ -447,6 +453,12 @@
 "ok": true,
 "version": "1.1.0-beta.3"
 },
+"https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.4/nuvio-1.1.0-beta.4-full-release.ipa": {
+"build": "162",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.4"
+},
 "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa": {
 "build": "1",
 "bundle": "dev.dios.dishonored",
@@ -478,6 +490,12 @@
 "bundle": "dev.reloc.ios",
 "ok": true,
 "version": "1.0.6"
+},
+"https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa": {
+"build": "8",
+"bundle": "dev.reloc.ios",
+"ok": true,
+"version": "1.0.7"
 },
 "https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.1/AnymeX-iOS-v3.2.1.ipa": {
 "build": "43",
@@ -725,11 +743,23 @@
 "ok": true,
 "version": "0.2.180"
 },
+"https://github.com/camhoc/Madeira/releases/download/0.2.181-og/Madeira.Nightly.181.og.ipa": {
+"build": "181",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.181"
+},
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
 "bundle": "io.github.clabeuhtegrite.cartouche",
 "ok": true,
 "version": "0.17.0"
+},
+"https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0.ipa": {
+"build": "0.18.0",
+"bundle": "io.github.clabeuhtegrite.cartouche",
+"ok": true,
+"version": "0.18.0"
 },
 "https://github.com/celia-sh/Hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa": {
 "build": "45",
@@ -792,6 +822,12 @@
 "bundle": "com.mori.downloader",
 "ok": true,
 "version": "4.6.1"
+},
+"https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa": {
+"build": "26",
+"bundle": "com.mori.downloader",
+"ok": true,
+"version": "4.7.0"
 },
 "https://github.com/creeper4004/The-Simpsons-Hit-and-Run-iOS/releases/download/v0.2/Simpsons-Hit-and-Run-iOS-0.2.ipa": {
 "build": "2",
@@ -878,6 +914,12 @@
 "bundle": "mumu.pduola.WQManager",
 "ok": true,
 "version": "0.6.0"
+},
+"https://github.com/hseons/WQManager/releases/download/v0.6.1/WQManager-0.6.1.ipa": {
+"build": "7",
+"bundle": "mumu.pduola.WQManager",
+"ok": true,
+"version": "0.6.1"
 },
 "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa": {
 "build": "11140102",
@@ -1067,11 +1109,23 @@
 "ok": true,
 "version": "0.23.1"
 },
+"https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-Jailbroken.ipa": {
+"build": "337bc70",
+"bundle": "com.minh-ton.Reynard",
+"ok": true,
+"version": "0.23.3"
+},
 "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa": {
 "build": "13",
 "bundle": "com.mirazbakis.altload",
 "ok": true,
 "version": "1.8.1"
+},
+"https://github.com/mirazbakis/AltLoad/releases/download/v1.9.0/AltLoad.ipa": {
+"build": "16",
+"bundle": "com.mirazbakis.altload",
+"ok": true,
+"version": "1.9.0"
 },
 "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa": {
 "build": "910",
@@ -1115,6 +1169,18 @@
 "ok": true,
 "version": "2.7.0"
 },
+"https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa": {
+"build": "2.7.1",
+"bundle": "com.ligg.animeflow",
+"ok": true,
+"version": "2.7.1"
+},
+"https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa": {
+"build": "4",
+"bundle": "com.nusanx.studio",
+"ok": true,
+"version": "0.3.1"
+},
 "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa": {
 "build": "3",
 "bundle": "com.nusanx.studio",
@@ -1132,6 +1198,12 @@
 "version": "0.5.0"
 },
 "https://github.com/pookjw/HermesEnabler/releases/download/1.6.3/HermesEnabler.ipa": {
+"build": "1",
+"bundle": "com.example.HermesEnabler",
+"ok": true,
+"version": "1.0"
+},
+"https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa": {
 "build": "1",
 "bundle": "com.example.HermesEnabler",
 "ok": true,
@@ -1164,6 +1236,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "2.9.3"
+},
+"https://github.com/pxx917144686/APP/releases/download/2.9.6/APP_2.9.6.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "2.9.6"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",

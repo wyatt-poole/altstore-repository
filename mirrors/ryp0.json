@@ -45,7 +45,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/shopifygav222/horizon-pocket-edition-ios/releases/download/v1.1.1/HorizonPE-1.1.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -77,7 +77,21 @@
       "category": "Exploit",
       "versions": [
         {
-          "version": "1.0.6",
+          "version": "1.0.7",
+          "date": "2026-11-29T08:58:46Z",
+          "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
+          "upstreamAssetURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
+          "size": 4749498,
+          "sha256": "8282897c8a3053e326fb21c1cf577fd6463b49a71abd6b1bea8676b38f2aa775",
+          "ipaBundleIdentifier": "dev.reloc.ios",
+          "sourceAssetName": "Reloc.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "8",
+          "sourceAppName": "Reloc",
+          "localizedDescription": "## Reloc v1.0.7\r\n\r\n### 更新\r\n\r\n- **内部地图方向箭头跟随**：Apple 地图与自绘瓦片地图（OSM / ArcGIS / 卫星）在轨迹模拟、虚拟摇杆及中段起跑预览时自动切换为可旋转方向箭头标点，实时随轨迹前进航向旋转（Apple 地图双指旋转视角时同步保持方向锁定）。\r\n- **手绘轨迹支持续画与分段撤销**：单指画完一节后支持保留绘图态，双指平移或缩放地图后可从蓝色终点磁吸续接下一节（靠近最初绿色起点松手自动闭合绕圈），退出绘图后也提供独立「续画」入口，撤销升级为最多 20 层分段撤销栈。\r\n- **轨迹模拟自由调节配速**：步行与跑步模式下支持按配速（步进 `5s/km`）直接滑动及 `-` / `+` 微调；点击配速或速度胶囊可在模拟前与模拟中途实时打开自由配速面板，支持精确到 1 秒的「分 / 秒」调节、常用配速一键切换及 `km/h` 直接输入。\r\n- **页面内一键切换预设路线**：轨迹卡片新增横向已保存预设快捷栏，一键切换已保存路线及对应配速、循环与停靠目标配置，标题栏右侧新增独立书签按钮快速保存当前路线。\r\n- **拟真卫星遥测与 EGM96 大地水准面**：在 `$GPGGA` / `$GPRMC` 报文中引入随时间自然缓慢波动的卫星数、HDOP、微漂移速度/航向与内置 EGM96 全球大地水准面起伏值，并新增 Stash 防回弹代理规则支持。\r\n- **新增阿拉伯语支持与动态 RTL 排版**：新增完整阿拉伯语（`ar`）界面与系统权限本地化（现共支持 6 种语言），修复阿拉伯语与其他语言动态切换后界面及画中画引导页未及时反转排版方向的问题；同步提供中 / 英 / 日 / 阿四语 README 与完整常见问题说明。\r\n\r\n---\r\n\r\n### What's New\r\n\r\n- **Directional Heading Arrow on Internal Maps**: Both Apple Maps and custom Web Mercator tile maps (OSM / ArcGIS / Satellite) now switch to a smoothly rotating directional arrow puck during trajectory simulation, joystick roaming, and mid-route start previews, staying aligned with movement bearing (including when rotating Apple Maps).\r\n- **Freehand Stroke Continuation & Multi-Segment Undo**: Stay in drawing mode after finishing a stroke to pan/zoom with two fingers and magnetically continue drawing from the blue tail dot (or return to the green start dot to close a loop), plus a dedicated Continue button on the route card and a 20-step segment undo stack.\r\n- **Free Pace & Speed Adjustment**: Walking and running modes now use a pace-native slider (`5s/km` steps) with `-` / `+` fine-step buttons; tap the pace/speed pill before or during live simulation to open the custom pace editor with 1-second minute/second controls, quick pace chips, and direct `km/h` input.\r\n- **In-Page One-Tap Preset Switcher**: Added a horizontal saved-presets strip directly inside the route card to switch saved routes (along with their pace, loop, and goal settings) in one tap, plus a direct bookmark button in the card header.\r\n- **Realistic NMEA Telemetry & EGM96 Geoid**: Synthesizes smoothly varying satellite counts, HDOP, subtle velocity/course drift, and accurate EGM96 geoid separation in `$GPGGA` / `$GPRMC` sentences, and adds Stash proxy rules for anti-snapback.\r\n- **Arabic Localization & Dynamic RTL/LTR Switching**: Added full Arabic (`ar`) localization (6 languages total) with live RTL/LTR layout switching across both the app UI and PiP refresh guide, plus synchronized Chinese, English, Japanese, and Arabic READMEs with expanded FAQs."
+        },
+        {
+          "version": "v1.0.6",
           "date": "2026-11-28T17:54:27Z",
           "downloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
           "upstreamAssetURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
@@ -88,7 +102,7 @@
           "releaseChannel": "release",
           "buildVersion": "7",
           "sourceAppName": "Reloc",
-          "localizedDescription": "## Reloc v1.0.6\n\n### 更新\n- 新增**手绘轨迹**模式：支持单指在地图上自由描画路径（靠近起点松手自动平滑闭合绕圈，双指可随时平移与缩放地图），适合操场跑步、公园环线等非道路场景。\n- 新增**虚拟摇杆**模式：独立 360° 悬浮摇杆自由漫游，支持实时推杆转向、4 档快捷速度与无级调速，并支持**锁定航向后台巡航**。\n- 新增 **GPX 导入 / 导出**与 **JSON 整库备份**：支持标准 GPX 1.0 / 1.1 轨迹、路线与航点导入导出，以及收藏与路线的 JSON 一键备份导出和去重合并导入。\n- 增强**轨迹模拟**能力：新增目标里程 / 目标圈数自动停止、步行与跑步 `min/km` 配速显示、模拟红绿灯 / 短暂停顿、中段起跑（0%–95%）以及贴路模式长按拖动途经点微调。\n- 全面升级**收藏与路线**管理：新增跨标签关键词搜索、彩色分组标签与数量筛选、备注及经纬度完整编辑、路线矢量缩略图预览与最近记录一键收藏。\n- 增强**远距离（>15 km）定位与防回弹**：选点前自动测距并预警、支持自定义刷新浮窗倒计时（自动 7s / 18s、7s、15s、30s），内置 Surge / Shadowrocket / Loon / Clash 安全防回弹代理规则（仅屏蔽 `gs-loc`，不影响 Apple 地图与搜索），并优化远距离及飞行模式下的刷新唤醒与二次深度倒计时流程。\n- 扩展**海外搜索与自动化**：新增免 API Key 的 OpenStreetMap（Nominatim）搜索兜底；新增「开始收藏路线」「指定坐标定位」原生快捷指令及浮窗开关，支持 `reloc://` URL Scheme 联动。\n- 新增**繁體中文、日本語、한국어**全量多语言支持（现共支持 5 种语言）。\n- 修复中国大陆外与港澳台区域的 GCJ-02 边界判定偏移问题，改用精确中国大陆多边形边界与系统国家码优先判定，确保海外与港澳台坐标零偏移；同时优化轨迹 `$GPGGA` / `$GPRMC` 运动学一致性以提升稳定性。\n- 提示：超过 15 km 的远距离轨迹或定格定位若配合飞行模式使用，建议同时前往系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会在后台扫描），或搭配设置页内的防回弹规则使用。\n\n---\n\n### What's New\n- **Freehand Route Drawing**: Trace custom paths directly on the map with one finger (release near the start to auto-close smooth loops; pan and zoom with two fingers), ideal for stadium tracks and park circuits.\n- **Virtual Joystick Mode**: Dedicated 360° floating thumb joystick with live steering, 4 speed presets, continuous speed control, and background-safe **Heading Cruise Lock**.\n- **GPX Import/Export & JSON Backup**: Import and export standard GPX 1.0 / 1.1 tracks, routes, and waypoints, plus full JSON backup export and deduplicated merge import for saved places and routes.\n- **Advanced Route Controls**: Added distance/lap auto-stop goals, `min/km` pace display for walking and running, optional simulated brief stops, mid-route start slider (0%–95%), and long-press draggable waypoints on road routes.\n- **Redesigned Saved Places & Routes**: Cross-tab search, color-coded group filter pills, full favorite editor (notes, groups, WGS-84/GCJ-02 coordinates), live vector route thumbnails, one-tap favorite from recents, and quick action menus.\n- **Distant (>15 km) Anti-Snapback & Refresh**: Pre-start distance warning, customizable PiP refresh countdown (`Auto 7s / 18s`, `7s`, `15s`, `30s`), built-in safe proxy rules for Surge / Shadowrocket / Loon / Clash (blocking `gs-loc` only while keeping Apple Maps intact), and improved post-refresh wake-up & Airplane Mode handling.\n- **Search Fallback & Expanded Automation**: Keyless OpenStreetMap (Nominatim) search fallback; new \"Start Saved Route\" and \"Locate at Coordinates\" App Intents with optional PiP toggle, plus `reloc://` URL scheme support.\n- **New Localizations**: Added full Traditional Chinese (`zh-Hant`), Japanese (`ja`), and Korean (`ko`) localizations (5 languages total).\n- **Overseas Coordinate Accuracy & Trajectory Stability**: Replaced the coarse bounding box with an accurate Mainland China polygon + HK/Macau/Kinmen/Matsu exclusions and country-code checks for zero overseas GCJ-02 shift, and aligned `$GPRMC` speed/course with actual `$GPGGA` displacement for smoother tracking.\n- **Tips**: When using Airplane Mode for distant (>15 km) targets, also turn Wi-Fi completely OFF in iOS Settings → Wi-Fi (Control Center still scans in the background), or use the built-in anti-snapback proxy rules."
+          "localizedDescription": "No release notes."
         },
         {
           "version": "v1.0.5",
@@ -125,9 +139,9 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T17:56:11Z",
-        "checkedDownloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.6/Reloc.ipa",
-        "message": "Updated after package verification"
+        "checkedDownloadURL": "https://github.com/Reukix/Reloc/releases/download/v1.0.7/Reloc.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "importSource": {
         "method": "github",
@@ -194,7 +208,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/OpenTTDPad/releases/download/v0.2.1/OpenTTDPad-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -268,7 +282,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/etpad/releases/download/v0.1.1/ETPad-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -342,7 +356,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/padmint/releases/download/v0.6.11/PadMint-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -381,7 +395,21 @@
       "category": "Ports",
       "versions": [
         {
-          "version": "0.3",
+          "version": "0.3.1",
+          "date": "2026-11-29T11:54:38Z",
+          "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
+          "upstreamAssetURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
+          "size": 11600073,
+          "sha256": "85accee38e065dab4e78ae969665ae774ee1475b4f623c003b1a10ea7c9082bb",
+          "ipaBundleIdentifier": "com.nusanx.studio",
+          "sourceAssetName": "NusaNX-0.3.1.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "4",
+          "sourceAppName": "NusaNX",
+          "localizedDescription": "### Fixes & Improvements\r\n    - **Unreal Engine Shader Scanning:** Added support for\r\n    unencrypted UE4 v9 FrozenIndex `.pak` files, raised scan limits\r\n    (512 MB per member / 4 GB total), split archive vs. inline scan\r\n    budgets, and improved IoStore TOC diagnostics.\r\n    - **NVN / OpenGL & Metal Runtime:** Clamped and vertically scaled\r\n    tall 2D/buffer textures to stay within Metal's 16,384 px texture\r\n    height limit, added non-black frame & GL shader/PSO diagnostics,\r\n    and removed false `[RED]` log warnings on missing optional\r\n    pipeline prewarm seed lists.\r\n    - **Service Stubs:** Added host `hid` service session handling\r\n    and per-command log deduplication in `hle_sf`.\r\n    - **Addons & Compatibility UI:** Enabled `Add Update / DLC…` for\r\n    external ports, separated **`Not Verify`** vs **`Not Playable`**\r\n    badges (keeping `Not Verify` titles testable), and added explicit\r\n    **`NusaNX <version>`** badges (`0.3` / `0.3.1`) to the Playable\r\n    list."
+        },
+        {
+          "version": "NusaNX-0.3",
           "date": "2026-11-28T14:35:58Z",
           "downloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
           "upstreamAssetURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
@@ -392,7 +420,7 @@
           "releaseChannel": "release",
           "buildVersion": "3",
           "sourceAppName": "NusaNX",
-          "localizedDescription": "## Fixes\r\n\r\n    - Fixed shader translation and runtime recompile\r\n    crashes on heavy open-world and legacy SDK0 titles.\r\n    - Fixed shader array-pool syntax rewriting and\r\n    added `early_fragment_tests` injection for\r\n    rendering accuracy.\r\n    - Separated packaged texture data from sparse\r\n    allocations to prevent corruption and memory\r\n    stalls.\r\n    - Fixed Base + Update + DLC bundling and merged\r\n    `.xci` + DLC extraction, including package metadata\r\n    classification and mismatch alerts.\r\n    - Improved the direct multi-select file picker so\r\n    base games, updates, and DLC can be queued together\r\n    cleanly.\r\n    - Broadened runtime memory-region handling and\r\n    fixed startup content-filter version checks.\r\n    - Fixed packed filesystem directory ordering and\r\n    added dynamic module packing inside converted\r\n    assets.\r\n    - Isolated iOS frame-pacing tuning for smoother\r\n    pacing on high-refresh titles and preserved\r\n    pre-crash logs for diagnostics.\r\n    - Polished the iPad cockpit column layout,\r\n    tightened the header pill, truncated long share\r\n    subtitles, and standardized English UI strings.\r\n\r\n    ## Experimental\r\n\r\n    - Added on-device shader translation and local SSD\r\n    porting pipeline.\r\n    - Added a Support Me section in the interface and\r\n    beta build hardening.\r\n    - Some shaders, textures, and runtime behaviors may\r\n    still vary depending on title and device.\r\n\r\n    ## Requirements\r\n\r\n    **For running NusaNX & converted games:**\r\n    - **iPad:** Apple A14 Bionic / Apple M1 chip or\r\n    later, running **iPadOS 26.0 or later**.\r\n    - **iPhone:** Apple A14 Bionic chip or later,\r\n    running **iOS 26.0 or later** *(A17 Pro+ uses\r\n    hardware BC textures; A14–A16 uses ASTC/software\r\n    fallback)*.\r\n    - **Architecture & Graphics:** Apple Silicon\r\n    `arm64` with **Metal 4** support.\r\n\r\n    **For conversion and installation:**\r\n    - Your own legally obtained game dumps (`.nsp`,\r\n    `.xci`, `.nsz`, `.xcz`, or `.nup`).\r\n    - Your own `prod.keys` for encrypted containers\r\n    *(not required for `.nup`)*.\r\n    - Sufficient free storage for extraction, staging,\r\n    and IPA generation.\r\n    - **AltStore**, **SideStore**, **LiveContainer**,\r\n    or a personal `.p12` signing setup *(enable\r\n    **Increased Memory Limit** when running larger\r\n    titles)*.\r\n\r\n    ## Installation\r\n\r\n    1. Download `NusaNX.ipa` from the release assets.\r\n    2. Sign and sideload the app using AltStore,\r\n    SideStore, LiveContainer, or your preferred signing\r\n    method.\r\n    3. Import your `prod.keys` (for `.nsp` / `.xci` /\r\n    `.nsz` / `.xcz`) and your legally dumped game file.\r\n    4. Build the game's IPA (or Split IPA + RomFS\r\n    package), then sign and sideload it separately — or\r\n    launch via Direct Play / LiveContainer.\r\n\r\n    ## Known Limitations\r\n\r\n    - This is a release (`v0.3`, Build `3`);\r\n    stability, performance, and compatibility vary by\r\n    game and device memory headroom.\r\n    - Successful conversion does not guarantee that\r\n    every title will boot or render without issues.\r\n    - A14–A16 devices fall back to ASTC/software\r\n    texture handling where hardware BC textures are\r\n    unavailable, which may impact performance or memory\r\n    usage on demanding titles.\r\n    - Both `NusaNX.ipa` and generated output IPA\r\n    packages are unsigned and require user signing.\r\n\r\n\r\n    ## Legal Notice\r\n\r\n    No Nintendo firmware, decryption keys, or game\r\n    assets are included. Use only game dumps and keys\r\n    you are legally authorized to use.\r\n\r\n    This project is not affiliated with or endorsed by\r\n    Nintendo."
+          "localizedDescription": "No release notes."
         },
         {
           "version": "0.1",
@@ -415,9 +443,9 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T14:39:53Z",
-        "checkedDownloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3/NusaNX.0.3.ipa",
-        "message": "Updated after package verification"
+        "checkedDownloadURL": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "importSource": {
         "method": "github",
@@ -505,7 +533,7 @@
       "status": {
         "state": "broken",
         "checkedDownloadURL": "https://github.com/JMillz269/Neroli/releases/download/1.1.0/Neroli-1.1.0-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Neroli-1.1.0.ipa: Download returned HTTP 404"
       },
       "importSource": {
@@ -560,7 +588,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://ipa.cypwn.xyz/ipas/CapCut_12.0_Cracked.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -595,18 +623,60 @@
       "category": "Tools",
       "versions": [
         {
+          "version": "2.9.6",
+          "date": "2026-11-29T16:03:18Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.6/APP_2.9.6.ipa",
+          "upstreamAssetURL": "https://github.com/pxx917144686/APP/releases/download/2.9.6/APP_2.9.6.ipa",
+          "size": 63666249,
+          "sha256": "a07346a94f4bd7325531cbfe6f2869ced4f0c48fe2e35a39fa111bf77e038211",
+          "ipaBundleIdentifier": "com.pxx917144686.App",
+          "sourceAssetName": "APP_2.9.6.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "1",
+          "sourceAppName": "APP",
+          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n新增：一些功能\r\n\r\n```"
+        },
+        {
+          "version": "2.9.5",
+          "date": "2026-11-29T15:02:28Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.5/APP_2.9.5.ipa",
+          "upstreamAssetURL": "https://github.com/pxx917144686/APP/releases/download/2.9.5/APP_2.9.5.ipa",
+          "size": 57011375,
+          "sha256": "4e956d372d23a93e138f4e5cbcfba6e9510b7789f51b0ec5ba0fda3c2b079099",
+          "ipaBundleIdentifier": "com.pxx917144686.App",
+          "sourceAssetName": "APP_2.9.5.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "1",
+          "sourceAppName": "APP",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "2.9.4",
+          "date": "2026-11-29T10:55:15Z",
+          "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.4/APP_2.9.4.ipa",
+          "upstreamAssetURL": "https://github.com/pxx917144686/APP/releases/download/2.9.4/APP_2.9.4.ipa",
+          "size": 54930936,
+          "sha256": "f0447c518d8fd7d04957cd5fddbb26c9466f270c210163841c03a0ceb37489ea",
+          "ipaBundleIdentifier": "com.pxx917144686.App",
+          "sourceAssetName": "APP_2.9.4.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "1",
+          "sourceAppName": "APP",
+          "localizedDescription": "No release notes."
+        },
+        {
           "version": "2.9.3",
-          "date": "2026-11-28T18:01:10Z",
+          "date": "2026-11-28T18:58:57Z",
           "downloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.3/APP_2.9.3.ipa",
           "upstreamAssetURL": "https://github.com/pxx917144686/APP/releases/download/2.9.3/APP_2.9.3.ipa",
-          "size": 54814265,
-          "sha256": "af81c1cf40599dd2b77868c6da763b6fbcf9c1ea16b32e455e411a28ec7ef571",
+          "size": 54932311,
+          "sha256": "121169db8c8b24f9cef95bd6c6160661d0f33176eafc5d5af186d08b2e21e3a0",
           "ipaBundleIdentifier": "com.pxx917144686.App",
           "sourceAssetName": "APP_2.9.3.ipa",
           "releaseChannel": "release",
           "buildVersion": "1",
           "sourceAppName": "APP",
-          "localizedDescription": "#修改\r\n\r\n```js\r\n\r\n1.改进：参考 Google Chrome源代码，新增一些内容\r\n\r\n```"
+          "localizedDescription": "No release notes."
         },
         {
           "version": "2.9.2",
@@ -906,8 +976,8 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T18:02:17Z",
-        "checkedDownloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.3/APP_2.9.3.ipa",
+        "checkedAt": "2026-11-29T16:08:31Z",
+        "checkedDownloadURL": "https://github.com/pxx917144686/APP/releases/download/2.9.6/APP_2.9.6.ipa",
         "message": "Updated after package verification"
       },
       "importSource": {
@@ -967,7 +1037,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/frs0n/GestaltEdit/releases/download/v2.3.1/GestaltEdit-v2.3.1-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1038,7 +1108,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.5.4/Vesper.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1098,7 +1168,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/verback2308/Opaline/releases/download/1.12.0/Opaline_1.12.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1155,7 +1225,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/sasobhabha/Gester/releases/download/v1/Gester-2.4.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1212,7 +1282,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ryanbr/noop/releases/download/testing-latest/NOOP-ios-unsigned-v12.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1297,7 +1367,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios/GameStream-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1357,7 +1427,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/34306/ForceDuoApp/releases/download/1.2/ForceDuo-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "importSource": {
@@ -1497,9 +1567,9 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T15:50:36Z",
         "checkedDownloadURL": "https://github.com/henrywizzrd/zyx/releases/download/v1.2.0/Zyx-unsigned.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "importSource": {
         "method": "github",
@@ -1553,20 +1623,27 @@
       "name": "AnimeFlow",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedDownloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+        "checkedAt": "2026-11-29T14:48:21Z",
+        "message": "Updated from upstream source"
       },
       "subtitle": "AnimeFlow 是一个跨平台动漫视频播放应用，支持 Android、iOS、Windows、macOS 与 Linux。内置多数据源与自定义 XPath 爬虫配置，支持基于 Anime4K 的实时视频 4K 超分辨率，对接 Bangumi 同步收藏与追番数据，并支持多平台弹幕源与丰富的弹幕设置。",
       "updatePolicy": "daily",
       "versions": [
         {
+          "version": "2.7.1",
+          "date": "2026-11-29T12:08:42Z",
+          "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+          "size": 29762308,
+          "localizedDescription": "## 更新内容\n\n## 2.7.1 更新\n\n## 新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n\n## 优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n\n## 修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
+          "buildVersion": "2.7.1"
+        },
+        {
           "version": "2.7.0",
           "date": "2026-11-22T04:50:04Z",
           "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
           "size": 29735422,
-          "localizedDescription": "### 🔄 更新内容\n\n## 2.7.0 更新\n\n## 新增\n\n- 在数据源弹窗右上角点击文件按钮支持导入播放本地视频进行播放\n- android(ExoPlayer)、ios(AVPlayer)原生播放器支持超分辨效率挡\n- 字体库支持多线路下载资源\n\n## 优化\n\n- 优化播放器亮度、音量调节ui效果\n\n## 修复\n\n- 修复切换播放源时没有立即结束当前正在播放的视频\n- 修复播放器亮度、音量调节ui抖动问题\n- 修复Linux平台在NVIDIA上窗口画面偏移问题\n\n---\n\n### 📦 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``",
-          "buildVersion": "2.7.0"
+          "localizedDescription": "No release notes."
         },
         {
           "buildVersion": "2.6.8",
@@ -1625,7 +1702,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LinkPass888/CarCanvas/releases/download/v2.1.2/CarCanvas-v2.1.2-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Replace CarPlay wallpapers with your own photos, with original-cache backup and restore. Powered by worse_query.",
@@ -1757,7 +1834,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Thijs2004/CyPort/releases/download/v1.6.1/CyPort-1.6.1-2.3.1%2B2.5-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: Thijs2004/CyPort.",
@@ -1929,7 +2006,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.3.0/STS2Mobile-1.3.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: MikeMikerson/sts2-ios-launcher-public.",
@@ -2044,7 +2121,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MaxFRdev/MaxPS4/releases/download/v0.5.2-beta/MaxPS4-FEXCore-SideStore.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -2115,7 +2192,7 @@
         "historySyncPending": false,
         "repository": "Sami-Wali/ryP0-automation",
         "configId": "project-89b3469310d84696450242e02fa33d5b",
-        "sourceURL": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.17.0",
+        "sourceURL": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.18.0",
         "workflowPath": ".github/workflows/update-app-project-89b3469310d84696450242e02fa33d5b.yml"
       },
       "backup": {
@@ -2146,15 +2223,57 @@
       "name": "Cartouche",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedDownloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0.ipa",
+        "checkedAt": "2026-11-29T12:54:47Z",
+        "message": "Updated by private automation"
       },
       "subtitle": "Cartouche installs, starts and keeps the Switch games nxnative runs natively on iPhone and iPad, from your own copies.",
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "0.17.0",
+          "version": "0.18.0",
+          "date": "2026-11-29T12:49:50Z",
+          "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0.ipa",
+          "size": 30972513,
+          "sha256": "f90409b1090a08dab0a778a3f845dae600d20aaee7dae602506f77651cec3362",
+          "upstreamAssetURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0.ipa",
+          "sourceAssetName": "Cartouche-0.18.0.ipa",
+          "sourceAppName": "LiveContainer",
+          "ipaBundleIdentifier": "io.github.clabeuhtegrite.cartouche",
+          "releaseChannel": "prerelease",
+          "buildVersion": "0.18.0",
+          "localizedDescription": "Cartouche 0.18.0 brings back the console with both sticks, offers only the languages a game has, guides a copy installed with a signing app, lets Game measurements turn off the shader lists games send and puts nxnative's newest settings in your language.\n\n- Both sticks: from iOS 27, a controller's Home button opens Apple's Games over a game behind the console instead of Cartouche. To come back to Cartouche, press both sticks of the controller in and hold them for a second: the console comes back, the game paused behind it. The game's start and System say so. Not tried on a real iPhone yet.\n- Game language: a game nxnative found no list of languages for, such as a Switch 2 game built from a NUP, now offers only the languages its own files name, and starts in the first of yours it has. Also on your Mac. Not tried on a real iPhone yet.\n- Signing apps: installed with a signing app? Cartouche's first step now says what to do with what you have: the IPA made for your own certificate step by step, and, if you have no .p12 file, where to get the Cartouche Installer. Not tried on a real iPhone yet.\n- Shader lists: System › Game measurements now also turns off the list of the shaders a game prepared, which games built since 27 November send to nxnative by themselves so that everyone's first game stutters less. The page says so under What is sent. Also on your Mac. Not tried on a real iPhone yet.\n- HDR and Switch 2: HDR and its choices, and Switch 2 controllers, the newest settings nxnative gives a game, now read in your language, on your Mac too. And the question your iPhone asks before a game first reaches your Switch 2 controllers by Bluetooth is now in Cartouche's words. Not tried on a real iPhone yet."
+        },
+        {
+          "version": "v0.18.0",
+          "date": "2026-11-29T12:49:50Z",
+          "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0-SideStore.ipa",
+          "size": 30945323,
+          "sha256": "cbb71d7344ecc83918a6c508a603c7d123ccec7a100c40644449c3ed831b1ba9",
+          "upstreamAssetURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0-SideStore.ipa",
+          "sourceAssetName": "Cartouche-0.18.0-SideStore.ipa",
+          "sourceAppName": "LiveContainer",
+          "ipaBundleIdentifier": "io.github.clabeuhtegrite.cartouche",
+          "releaseChannel": "prerelease",
+          "buildVersion": "0.18.0",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "v0.18.0",
+          "date": "2026-11-29T12:49:50Z",
+          "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0-Own-Certificate.ipa",
+          "size": 27248563,
+          "sha256": "8b1873fcdafe1291d507530f127762d2223b38a76dd135546f1e5d011a9e0883",
+          "upstreamAssetURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.18.0/Cartouche-0.18.0-Own-Certificate.ipa",
+          "sourceAssetName": "Cartouche-0.18.0-Own-Certificate.ipa",
+          "sourceAppName": "LiveContainer",
+          "ipaBundleIdentifier": "io.github.clabeuhtegrite.cartouche",
+          "releaseChannel": "prerelease",
+          "buildVersion": "0.18.0",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "v0.17.0",
           "date": "2026-11-27T16:11:32Z",
           "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa",
           "size": 30912903,
@@ -2165,7 +2284,7 @@
           "ipaBundleIdentifier": "io.github.clabeuhtegrite.cartouche",
           "releaseChannel": "prerelease",
           "buildVersion": "0.17.0",
-          "localizedDescription": "Cartouche 0.17.0 adds mods for each game, keeps your music playing, pauses a game when its controller disconnects, lets your Mac renew Cartouche and carries every profile of a game with its saves.\n\n- Mods: on a game's sheet, Mods adds one from Files, as its folder or its ZIP, turns each on or off and sets their order, the one higher up winning. A mod that changes the game's code too is left out, with why. On your iPhone, iPad and Mac. Not tried on a real iPhone yet.\n- Home filter: with games installed and games not installed yet, on your Mac, in a games folder or in Cartouche Cloud, a menu beside My library shows All, Installed or Not installed, and L and R change it with a controller. Cartouche keeps your choice. Also on your Mac. Not tried on a real iPhone yet.\n- Saves folder: once your first game is over, while its saves are on this iPhone alone, the home offers to keep them safe in a folder on iCloud Drive, your Mac or a NAS: a tap opens Storage, and its × takes it off for good. A reinstall then loses nothing. Also on your Mac. Not tried on a real iPhone yet.\n- Your music while playing: turn on Keep other apps’ sound, in System › While a game runs, and the music or podcast you play in another app goes on under the game's sound, from the game's next start. Off until you turn it on. Not tried on a real iPhone yet.\n- Controller lost: a game pauses when its last controller disconnects. 3 seconds later the console comes back and says so, and connecting a controller again brings the game back. A game you play on the screen alone never pauses; System › While a game runs turns it off. Not tried on a real iPhone yet.\n- Renewed by your Mac: signed in once on the iPhone page of Cartouche for Mac, your Mac renews Cartouche on your iPhone in its last two days, by the cable or on your Wi-Fi, with no reinstall, and Cartouche shows its new date. Your password goes to Apple alone, and is asked again only once Apple ends the session. Not tried on a real iPhone yet.\n- Reinstalled by your Mac: when Cartouche's certificate is gone from your Apple Account, your Mac installs the newest Cartouche over it, with its games and saves: by itself once it expires, or at once with Reinstall on the iPhone page of Cartouche for Mac. It never revokes a certificate. Not tried on a real iPhone yet.\n- Every profile and shader: the saves of a game's players 2 to 8 now go and come with the first's, on your iPhone, iPad and Mac, each with the room the game made for it. A save from JKSV keeps the room it had on your console. And the shaders a game prepared come back after a reinstall, a reset or on another device, with those your other devices prepared, so its first games stutter less. Not tried on a real iPhone yet.\n- Back to the start: Put back a copy, on a game's sheet, now also lists the copies the game keeps on this iPhone of the saves each session starts from, even without a saves folder. If a game or a mod went wrong, put back the copy of its start; the saves it replaces are kept too. Not tried on a real iPhone yet.\n- Settings in your language: every setting nxnative gives a game now reads in your language, Rotation, Texture filtering and Microphone among them. Rotation now locks a game sideways or upright behind Cartouche's console too, as soon as you pick it in the game's menu. A game that has Polish or Thai starts in it on an iPhone set to it. Not tried on a real iPhone yet.\n- Prompts in your language: the prompt that waits for more players and the four labels of nxnative's menu over a game now read in Cartouche's language on your iPhone too, as on the Mac, behind the console or in Cartouche's place. The settings in that menu keep nxnative's English names. Not tried on a real iPhone yet.\n- Out of room: when a game stops because your iPhone ran out of room for the memory it keeps in files while it plays, Cartouche now says so and how much was free, instead of only saying the game closed. Before a start that may end that way, it warns you, with Play anyway"
+          "localizedDescription": "No release notes."
         },
         {
           "version": "v0.17.0",
@@ -2795,7 +2914,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Niimahz/Anker_build/releases/download/v1.0.0/Anker-v1.0.0-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Prepare already-installed PC game folders for use with Madeira on iOS.**",
@@ -2867,12 +2986,26 @@
       "name": "HermesEnabler",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.3/HermesEnabler.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedDownloadURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
       "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-11-29T07:34:30Z",
+          "downloadURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa",
+          "upstreamAssetURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.4/HermesEnabler.ipa",
+          "size": 964401,
+          "sha256": "33f44c8b742bbdebf0f1d02d464207377d19962754781882dfbf6fcfd58a3636",
+          "ipaBundleIdentifier": "com.example.HermesEnabler",
+          "sourceAssetName": "HermesEnabler.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "1",
+          "sourceAppName": "HermesEnabler",
+          "localizedDescription": "Added support for watchOS 27.2 RC (24S116)\r\n**NOT 27.3 beta 2**\r\n**NOT 26.x**"
+        },
         {
           "buildVersion": "1",
           "date": "2026-11-19T02:24:27Z",
@@ -2884,8 +3017,8 @@
           "sourceAppName": "HermesEnabler",
           "sourceAssetName": "HermesEnabler.ipa",
           "upstreamAssetURL": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.3/HermesEnabler.ipa",
-          "version": "1.0",
-          "localizedDescription": "Added support for watchOS 27.2 beta 2 (24S5091f). (**NOT 27.3 beta 2**)"
+          "version": "1.6.3",
+          "localizedDescription": "No release notes."
         },
         {
           "buildVersion": "1",
@@ -3125,7 +3258,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/grechucia/gwent-reimagined/releases/download/v1.0.1/GwentReimagined-1.0.1-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: grechucia/gwent-reimagined.",
@@ -3199,7 +3332,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: Lakr233/Asspp.",
@@ -3371,7 +3504,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: oneamendez/crate-ios.",
@@ -3498,7 +3631,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/UT2004-iOS/releases/download/v0.1.0-7/UT2004-iOS-0.1.0-7.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Runs Unreal Tournament 2004 natively on iPhone/iPad using OldUnreal's",
@@ -3555,7 +3688,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/BeatSaber-iOS/releases/download/v1.0.0/BeatSaber.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An unofficial flat-screen port of the PC version of Beat Saber 1.29.1 to iOS and iPadOS, played",
@@ -3612,7 +3745,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/MinecraftStoryMode-iOS/releases/download/v0.1.0/MCSM-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of **Minecraft: Story Mode - The Complete Adventure** (Nintendo Switch) into a native iPhone /",
@@ -3672,7 +3805,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/CesarGarza55/NXHorizon/releases/download/v1.0.3/NXHorizon-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Nintendo Switch Horizon OS frontend running compiled game ports on iPhone.",
@@ -3774,7 +3907,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A PlayStation Vita emulator for iPhone and iPad, built on Vita3K.",
@@ -4030,7 +4163,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.6/Tetherless-1.2.6-Legacy.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: pwnapplehat/TetherlessiOS.",
@@ -4329,7 +4462,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: huamidev/GestaltX.",
@@ -4526,7 +4659,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/hubzzzgr/SideStore-tvOS/releases/download/v0.7.0-tvos.0702/SideTVstore-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "SideTVstore is a fork of SideStore that lets you install and manage compatible tvOS apps on your Apple TV directly from ",
@@ -4583,7 +4716,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/hubzzzgr/TVContainer/releases/download/1.0/TVContainer.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Grab your remote and make room for something new! TVContainer got the same essential features of LiveContainer, but on A",
@@ -4642,7 +4775,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/sytsu/Caterpillar/releases/download/v1.1/Caterpillar.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -4717,7 +4850,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.4/ARMSX3-0.0.4.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Uses the latest RPCS3 upstream code (the recent ARM64 improvements included).",
@@ -5119,7 +5252,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/enmity-mod/tweak/releases/download/v2.2.6/Enmity.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: enmity-mod/tweak.",
@@ -5305,7 +5438,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS-NOEXTENSIONS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Please let us choose the GLASS version of Apollo reborn when an update drops. Kind regards",
@@ -6930,7 +7063,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Yebot32/xenra/releases/download/v0.5.0/xenra-ios-0.5.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: Yebot32/xenra.",
@@ -6990,7 +7123,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/frs0n/placard/releases/download/v2.0.3/placard-v2.0.3-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "PosterBoard Wallpapers for iOS 26 - 27",
@@ -7330,7 +7463,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/pwnapplehat/EscapeOS/releases/download/v0.3.2/EscapeOS-0.3.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "On-device app-data browser, backup and restore for sideloaded iOS. No jailbreak. No Keychain.",
@@ -7544,7 +7677,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Free open-source iPhone location teleport (MIT)",
@@ -7632,7 +7765,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-ios-arm64.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Dusklight brings a classic adventure to PC and mobile platforms with a variety of fixes and improvements.",
@@ -7857,7 +7990,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MakrSas/Monolith/releases/download/v0.3.0-beta.1/Monolith.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Emulate macOS on iOS and iPadOS",
@@ -7914,7 +8047,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MchinaMd57764/WQToolkit/releases/download/v1.0/WQToolkit-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: MchinaMd57764/WQToolkit.",
@@ -7973,15 +8106,29 @@
       "name": "WQManager",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T13:44:37Z",
-        "checkedDownloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
-        "message": "Updated after package verification"
+        "checkedDownloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.1/WQManager-0.6.1.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "subtitle": "iOS 26 app data manager, backup & cache cleaner built with Objective-C",
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "0.6.0",
+          "version": "0.6.1",
+          "date": "2026-11-29T05:25:27Z",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.1/WQManager-0.6.1.ipa",
+          "upstreamAssetURL": "https://github.com/hseons/WQManager/releases/download/v0.6.1/WQManager-0.6.1.ipa",
+          "size": 1057835,
+          "sha256": "4af68eb34c3a7c268457bf8bc96c71f2f9738252d7eac56943b7ba28c08a186b",
+          "ipaBundleIdentifier": "mumu.pduola.WQManager",
+          "sourceAssetName": "WQManager-0.6.1.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "7",
+          "sourceAppName": "WQManager",
+          "localizedDescription": "**共享容器列出全部 App Group**\n\n- 列出本机所有 App Group 容器，每个带真实标识符与大小。\n- 任意可读的容器都能清理：别人的容器会先提示可能被共用，文件进回收站，随时还原。\n- 长按单个文件或文件夹可直接移到回收站。\n\n**安装**\n\n扩展与 App 容器数量在第二次启动后出现（首次启动为索引）。签名里保留 App Group 后重新安装即可。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.6.1.ipa` | 0.6.1 (build 7)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.6.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.6.1-dSYM.zip` | 调试符号 |\n\n```\n4af68eb34c3a7c268457bf8bc96c71f2f9738252d7eac56943b7ba28c08a186b  WQManager-0.6.1.ipa\n```"
+        },
+        {
+          "version": "v0.6.0",
           "date": "2026-11-28T13:39:34Z",
           "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/hseons/WQManager/releases/download/v0.6.0/WQManager-0.6.0-build6-unsigned.ipa",
@@ -7992,7 +8139,7 @@
           "releaseChannel": "release",
           "buildVersion": "6",
           "sourceAppName": "WQManager",
-          "localizedDescription": "## 这次多了什么\n\n- **共享容器可以清理了**（issue #4 的后半）：应用工具 →「共享容器」，只有本构建拥有 App Group 的那个容器标「可清理」。选中文件或文件夹 →「移到回收站」→ 确认。项目进入 WQManager 自己的回收站（设置 → 回收站），随时还原；每次移动都记进「记录」。\n- **无法证明归属的容器仍然只读**：其他 App 的 Group 只给浏览和导出，不提供删除。这是刻意的——拆掉别人正在用的数据是找不回来的。\n- **空间变化折线更好读**：涨红、跌绿，右上直接给本次增量，左上给最新大小；长历史自动抽稀，容器变化处才断开。\n\n## 顺手修掉\n\n- 扫描历史里一条日期越界会让整份历史读不出来（无符号乘法回绕写坏了 plist）。现在记录时拒绝越界日期，加载时跳过坏行。\n\n## 安装\n\n未签名包，需要用自己的描述文件重签，**保留 App Group `group.mumu.wqmanager`**（App 与分享扩展都要）。构建号 6，比 5 大，覆盖安装是升级。\n\n## 验证\n\n- 26 个单元测试程序全过；20 个 UI 用例全过（新增清理全流程：可清理标记 → 选择 → 销毁按钮 → 确认 → 文件离开容器 → 空态）。\n- Release 构建主 App 与扩展均为 0.6.0 / 6。\n\n`WQManager-0.6.0-build6-unsigned.ipa` · `WQManager-0.6.0-build6-dSYM.zip`"
+          "localizedDescription": "No release notes."
         },
         {
           "version": "v0.5.1",
@@ -8191,7 +8338,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MuffinEMU/Muffin-EMU/releases/download/v11.8/MuffinEMU-fakesigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Install ·",
@@ -12772,7 +12919,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -12888,7 +13035,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -13046,7 +13193,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.1/Andarium-1.1-16.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: imxieyi/Kernarium.",
@@ -13133,7 +13280,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0/releases/download/2.3.2/ryP0-2.3.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "New Theme and more",
@@ -13250,7 +13397,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。**",
@@ -13854,9 +14001,9 @@
       "name": "WQFiles",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T15:30:22Z",
         "checkedDownloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "updatePolicy": "daily",
       "versions": [
@@ -14410,7 +14557,7 @@
       "status": {
         "state": "broken",
         "checkedDownloadURL": "https://github.com/ztby/terminal_worse/releases/download/v1.0/Terminal.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Terminal.ipa: Download returned HTTP 404"
       },
       "subtitle": "",
@@ -14418,7 +14565,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ztby/terminal_worse",
           "downloadURL": "https://github.com/ztby/terminal_worse",
           "size": 0
@@ -14458,7 +14605,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "AniBaka 是一个基于 Flutter 的跨平台番剧聚合与媒体播放客户端，支持多番剧源、弹幕、字幕、离线缓存与本地媒体库，并提供动漫实时超分辨率画质增强。",
@@ -14520,7 +14667,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/iamjhe08/VidGrab/releases/download/1.3.6c/VidGrab-1.3.6c.tipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: iamjhe08/VidGrab.",
@@ -14873,9 +15020,9 @@
       "name": "Laya",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T17:55:31Z",
         "checkedDownloadURL": "https://github.com/impin2rex/Laya/releases/download/v1.9.7/Laya-1.9.7-ios.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "subtitle": "GitHub project request: impin2rex/Laya.",
       "updatePolicy": "daily",
@@ -15032,7 +15179,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/leonardob8777-bit/Eagle/releases/download/v1.0.7/Eagle-1.0.7-102.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: leonardob8777-bit/Eagle.",
@@ -15330,13 +15477,55 @@
       "name": "reynard-browser",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.1/Reynard-Jailbroken.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedAt": "2026-11-29T13:43:58Z",
+        "checkedDownloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-Jailbroken.ipa",
+        "message": "Updated after package verification"
       },
       "subtitle": "GitHub project request: minh-ton/reynard-browser.",
       "updatePolicy": "daily",
       "versions": [
+        {
+          "version": "0.23.3",
+          "date": "2026-11-29T13:40:49Z",
+          "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-Jailbroken.ipa",
+          "upstreamAssetURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-Jailbroken.ipa",
+          "size": 115523706,
+          "sha256": "159d74100b889a7b85682a7be20c37c31c2fbaac410edf96fe5ba7fde32e63a5",
+          "ipaBundleIdentifier": "com.minh-ton.Reynard",
+          "sourceAssetName": "Reynard-Jailbroken.ipa",
+          "releaseChannel": "beta",
+          "buildVersion": "337bc70",
+          "sourceAppName": "Reynard",
+          "localizedDescription": "## Changes\r\n\r\n**Full Changelog**: https://github.com/minh-ton/reynard-browser/compare/0.23.1...0.23.3\r\n\r\nThis is a minor release that fixes issues found in 0.23.1. For the complete list of changes, see the [0.23.1 release notes](https://github.com/minh-ton/reynard-browser/releases/tag/0.23.1).\r\n\r\n### Bug Fixes\r\n- Fixed an issue where time labels would flicker in the native full screen video player while scrubbing.\r\n- Fixed an issue where certain video formats, such as AV1, VP8, VP9, 4:4:4, 12-bit, and WebM with transparency, would appear blank in the native full screen video player.\r\n- Fixed a crash on launch on iPadOS 26 and later.\r\n- Fixed a crash when closing tabs on some older iOS versions."
+        },
+        {
+          "version": "0.23.3",
+          "date": "2026-11-29T13:40:49Z",
+          "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-TrollStore.tipa",
+          "upstreamAssetURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard-TrollStore.tipa",
+          "size": 115566145,
+          "sha256": "5ba57df931f90b9d59937ff4de4e7b49fd346896e8327b53799635e1591a44d4",
+          "ipaBundleIdentifier": "com.minh-ton.Reynard",
+          "sourceAssetName": "Reynard-TrollStore.tipa",
+          "releaseChannel": "beta",
+          "buildVersion": "337bc70",
+          "sourceAppName": "Reynard",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "0.23.3",
+          "date": "2026-11-29T13:40:49Z",
+          "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard.ipa",
+          "upstreamAssetURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.23.3/Reynard.ipa",
+          "size": 115468532,
+          "sha256": "adb83d0d2885b591e06ffc130e8cfb32d825a594903914781b9c559417c42316",
+          "ipaBundleIdentifier": "com.minh-ton.Reynard",
+          "sourceAssetName": "Reynard.ipa",
+          "releaseChannel": "beta",
+          "buildVersion": "337bc70",
+          "sourceAppName": "Reynard",
+          "localizedDescription": "No release notes."
+        },
         {
           "version": "0.23.1",
           "date": "2026-11-28T09:07:45Z",
@@ -15349,7 +15538,7 @@
           "releaseChannel": "release",
           "buildVersion": "559d2f4",
           "sourceAppName": "Reynard",
-          "localizedDescription": "## Changes\r\n\r\n**Full Changelog**: https://github.com/minh-ton/reynard-browser/compare/0.22.1...0.23.1\r\n\r\n### New Features\r\n- You can now open multiple browser windows on iPadOS.\r\n- You can now customize the toolbar by adding more buttons or replacing existing ones.\r\n- Videos now play in the native iOS video player when in full screen, with Picture-in-Picture support for videos that allow it.\r\n- Added more DNS over HTTPS providers, including Quad9 and AdGuard (by @SingularHomology).\r\n\r\n### Bug Fixes & Improvements\r\n- Improved GPU performance significantly by launching the GPU process as foreground, in which iOS does not impose GPU resource limits.\r\n- Improved the reliability of iCloud Passwords autofill when switching between fields on a login form.\r\n- The tab overview, tab bar, and sidebar now respect the Reduce Motion accessibility setting.\r\n- Reordering tabs by dragging them in the tab bar is now easier.\r\n- The media controls on the Lock Screen and in Control Center now show a Live status for livestreams.\r\n- Page rendering is no longer throttled when the device is hot, as this was triggered too often.\r\n- Navigating back or forward is now more reliable, and opening a link from a link preview no longer causes the previous page to reload when going back.\r\n- Fixed an issue where swiping from the screen edges to navigate back or forward would show a stale preview, or show the page before the swipe finished.\r\n- Fixed an issue where the crashed page error would appear even after the page was automatically recovered.\r\n- Fixed an issue where the scrollbar thumb would oscillate while scrolling, jump when dragged, or sit beneath the browser toolbars.\r\n- Fixed an issue where an add-on icon that failed to load would make the address bar menu refresh repeatedly, causing high CPU usage.\r\n- Fixed several UI issues.\r\n\r\n### Translations\r\nAdded Korean translation.\r\n\r\n### Engine\r\nUpdated Gecko to [161.0](https://github.com/mozilla-firefox/firefox/commit/FIREFOX_161_0_RELEASE) (released Nov 24, 2026)."
+          "localizedDescription": "No release notes."
         },
         {
           "version": "0.23.1",
@@ -16620,7 +16809,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Ayan4k/Ram-Checker/releases/download/Stable/RamChecker.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Tool to check your ram",
@@ -16681,7 +16870,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.3/Kazumi_ios_v3.1.3_no_sign.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "原生 SwiftUI 实现Kazumi，支持Anskip自动跳过片头片尾，支持番剧更新提醒，原版有的都有，没有的也有。",
@@ -17091,7 +17280,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/tylerkaska112/Porthole/releases/download/v1.4.1/Porthole-1.4.1-983.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Porthole runs Windows PC games on iPhone and iPad. It is the app around the Madeira runtime (Wine, FEX",
@@ -17264,13 +17453,55 @@
       "name": "paper-cut",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.5.1/papercut-0.5.1-eu-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedDownloadURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-eu-ios-unsigned.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Paper Cut is a reverse-engineered reimplementation of the GameCube platform that the decompilation of Paper Mario: The T",
       "updatePolicy": "daily",
       "versions": [
+        {
+          "version": "0.6.0",
+          "date": "2026-11-28T18:23:10Z",
+          "downloadURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-eu-ios-unsigned.ipa",
+          "upstreamAssetURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-eu-ios-unsigned.ipa",
+          "size": 26478028,
+          "sha256": "d24673f76f5e1d501ac6bcac2b2a73122a4b1354443054c17a56fbcb251b18ef",
+          "ipaBundleIdentifier": "io.github.ttyd-port.eu",
+          "sourceAssetName": "papercut-0.6.0-eu-ios-unsigned.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "10",
+          "sourceAppName": "Paper Cut",
+          "localizedDescription": "Paper Cut 0.6.0:\r\n- Super Paper Mario's Pixls join your party (from your own copy). (#38)\r\n- Paper Mario 64's bosses wait in their own chapters, with refights in Star Haven (from your own copy).\r\n- Paper Mario 64's partners in TTYD's paper style (from your own copy). (#58)\r\n- Remake look and sound: characters, menus and soundtrack (from your own copy). (#41)\r\n- New modes: a Roguelike, the Pit of 1000 and more.\r\n- Brothers mode gets seven new Bros. Attacks, and Luigi as a partner.\r\n- Better duo moves: Mario and a partner attack together, played like the Bros. Attacks.\r\n- HD textures made from your own disc.\r\n- A new launcher, with mods by drag and drop.\r\n- Settings regrouped into 13 tabs, with search.\r\n- Each save file keeps its own hero, rules and randomizer seed.\r\n- Menus in 11 languages, or your own language pack.\r\n- Fixes for 17 reported issues.\r\n\r\n**Thank you for playing, reporting and asking for more! 😎**\r\n\r\n**Downloads**\r\n\r\n**Which file?**\r\n- Windows PC: `papercut-0.6.0-windows-x64.zip` (unzip, run `Paper Cut.exe`).\r\n- Steam Deck and Linux: the `.AppImage`.\r\n- Mac: `papercut-0.6.0-macos-universal.zip`.\r\n- Android and iPhone: the file whose name matches your disc's region (`us`, `jp` or `eu`; look at your disc's ID: G8ME01 is US, G8MJ01 JP, G8MP01 EU).\r\n- Everything else below is for other devices; if you're unsure, it isn't the one you need.\r\n\r\n| Platform | File |\r\n| --- | --- |\r\n| Windows (x64) | `papercut-0.6.0-windows-x64.zip` |\r\n| Windows (ARM64) | `papercut-0.6.0-windows-arm64.zip` |\r\n| macOS (Apple silicon and Intel) | `papercut-0.6.0-macos-universal.zip` |\r\n| Linux (x86-64) | `papercut-0.6.0-linux-x64.zip`, `Paper_Cut-0.6.0-x86_64.AppImage` or `papercut-0.6.0-linux-x64.flatpak` (Ubuntu 22.04, SteamOS and newer) |\r\n| Linux (ARM64) | `papercut-0.6.0-linux-arm64.zip`, `Paper_Cut-0.6.0-aarch64.AppImage` or `papercut-0.6.0-linux-arm64.flatpak` |\r\n| Linux handhelds (ARM64) | `papercut-0.6.0-portmaster.zip` (PortMaster; experimental) |\r\n| iPhone and iPad | `papercut-0.6.0-<us/jp/eu>-ios-unsigned.ipa` (AltStore, SideStore or Sideloadly) |\r\n| Android (arm64) | `papercut-0.6.0-<us/jp/eu>-android-arm64.apk` |\r\n\r\nOn a phone, pick the file for your disc's release (US, JP or EU); if you pick the wrong one, Paper Cut says which to get. On a computer, one download plays all three.\r\n\r\n**You need your own copy of the game:** a disc image (`.iso`, `.rvz`, `.gcm`...) made from your own disc (dumped with a Wii and CleanRip, for example). Paper Cut includes no game data. For the Paper Mario 64 features, your own Paper Mario ROM too; for the Pixls, your own Super Paper Mario disc; for the remake's soundtrack and look, your own copy of the remake.\r\n\r\nNothing is code-signed. Windows SmartScreen warns on first run (More info > Run anyway). On macOS, the first time it's blocked: try to open it, then System Settings > Privacy & Security > Open Anyway. On iPhone and iPad, a sideloading tool signs the app.\r\n\r\nQuestions, bug reports and testing: the Paper Cut Discord, https://discord.gg/qkSQuRPzcQ\r\n\r\n**Updating from 0.5.1:** your saves, settings and replays carry over. To play online, everyone needs 0.6.0.\r\n\r\n**What's new**\r\n\r\n*Settings and menus*\r\n- **Settings in 13 tabs:** the game on the left (Adventure, Helpers, Extras, Multiplayer, Games and mods, Tools), this device on the right (Display, Graphics, Audio, Controls, Accessibility, Saves, General).\r\n- **A Modes tab** on the Start menu. The Wardrobe opens from the Mario and Party tabs.\r\n- **Two-page book view:** pick a row on the left page and its contents show on the right. Used by Modes, Settings (Your games and Mods too) and the Journal.\r\n- **The Journal's 13 books are now 8.**\r\n- **Settings search.**\r\n- **Settings apply at once:** anti-aliasing, speakers, music and more no longer wait for a restart or the next room.\r\n- **Things to try** lists features you haven't used, each with Show me.\r\n\r\n*Save files*\r\n- **Each file keeps its own setup:** hero, Mirror mode, Director's Cut, the remake's"
+        },
+        {
+          "version": "v0.6.0",
+          "date": "2026-11-28T18:23:10Z",
+          "downloadURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-jp-ios-unsigned.ipa",
+          "upstreamAssetURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-jp-ios-unsigned.ipa",
+          "size": 26123399,
+          "sha256": "edf8d2ddcfa732fbf322f44e610e2d19f6f91de67ea76a8de96965925e532e13",
+          "ipaBundleIdentifier": "io.github.ttyd-port.jp",
+          "sourceAssetName": "papercut-0.6.0-jp-ios-unsigned.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "10",
+          "sourceAppName": "Paper Cut",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "v0.6.0",
+          "date": "2026-11-28T18:23:10Z",
+          "downloadURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-us-ios-unsigned.ipa",
+          "upstreamAssetURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.6.0/papercut-0.6.0-us-ios-unsigned.ipa",
+          "size": 26146665,
+          "sha256": "52c1d02b9550d76f9b320b56a6bb6a990b1cf5f34be02ae1fe21e0a7e98c1b3b",
+          "ipaBundleIdentifier": "io.github.ttyd-port.us",
+          "sourceAssetName": "papercut-0.6.0-us-ios-unsigned.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "10",
+          "sourceAppName": "Paper Cut",
+          "localizedDescription": "No release notes."
+        },
         {
           "buildVersion": "10",
           "date": "2026-11-15T13:51:06Z",
@@ -17282,8 +17513,8 @@
           "sourceAppName": "Paper Cut",
           "sourceAssetName": "papercut-0.5.1-eu-ios-unsigned.ipa",
           "upstreamAssetURL": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.5.1/papercut-0.5.1-eu-ios-unsigned.ipa",
-          "version": "0.5.1",
-          "localizedDescription": "Paper Cut 0.5.1, a fix release with a few treats:\n- Online holds together: drops heal, rooms come back.\n- Paper Mario 64's Spin Dash, with its spin badges.\n- Run from Paper Mario 64's bosses.\n- Visit Mario's house again from the Journal's map.\n- A quick wheel of eight common paper notes.\n- Wardrobe colour improvements.\n- Smoother at 120 Hz and above.\n- Low on video memory? Graphics step down instead.\n- Paper Mario 64 enemies act out every battle state.\n- Fixes and features for 15 reported issues.\n\n**THANK YOU FOR EVERY REPORT, CLIP AND IDEA SINCE 0.5.0! 😎**\n\n**Downloads**\n\n| | |\n|---|---|\n| Windows (x64) | `papercut-0.5.1-windows-x64.zip` |\n| macOS (Apple silicon) | `papercut-0.5.1-macos-arm64.zip` |\n| Linux (x86-64) | `papercut-0.5.1-linux-x64.zip`, `Paper_Cut-0.5.1-x86_64.AppImage` or `papercut-0.5.1-linux-x64.flatpak` (Ubuntu 22.04, SteamOS and newer) |\n| Linux handhelds (ARM64) | `papercut-0.5.1-portmaster.zip` (PortMaster; experimental) |\n| iPhone and iPad | `papercut-0.5.1-<us\\|jp\\|eu>-ios-unsigned.ipa` (install with AltStore, SideStore or Sideloadly) |\n| Android (arm64) | `papercut-0.5.1-<us\\|jp\\|eu>-android-arm64.apk` |\n\nOn a phone, pick the file for your disc's release (US, JP or EU). On a computer, one download plays all three.\n\n**Updating from 0.5.0:** your saves, settings and replays carry over. To play online, everyone needs 0.5.1.\n\n**What's new**\n\n*Online*\n- **Rooms hold together:** games that drift apart find it and heal it. That covers the room's enemies and items, the story and the battle stage.\n- **Coming back is quick:** a dropped connection reconnects at once, in the same seat. So does a network change or a phone sent to the background.\n- **A host's crash no longer ends the room.** The host can open it again for 15 minutes, with the same code, and the guests wait.\n- **Joining shows each step** and says which one is stuck. Keep waiting, Try again or Copy diagnostics from there.\n- **A connection icon** in the field and in battle, and Reconnecting... while the link is down (Multiplayer settings).\n- **A guest's second controller** presses Start and takes a free seat.\n- **Leave a quiz or card duel** as a guest with Z; players 3 and 4 watch the duel.\n- **An idle dungeon master** hands the enemies to the game after 15 seconds; any press takes them back.\n- **Direct connection:** two games can play straight to each other. The online service stays there to fall back on (Multiplayer, off by default).\n- **Each their own game:** a randomizer, Archipelago or hardcore file never mixes with another kind.\n- **Room codes much harder to guess,** and the online service keeps out squatters and floods.\n\n*Play*\n- **Paper Mario's Spin Dash** in the field, with your Paper Mario ROM linked. Turn it on in the Paper Mario 64 page, then tap L, or press Z on the keyboard. Rowf sells Speedy Spin, Spin Attack and Dizzy Attack. (#51)\n- **Special places** on the Journal's map: Mario's house, with your character and partner; the yard's pipe leads back. It opens once you've seen it, with fast travel on, and the story stays as it was. Bowser's Castle and his stages come in a later version. (#48)\n- **The remake's pipe room** in the sewers, a new remake switch. Pipes to Rogueport's plaza, Glitzville, Twilight Town and Fahr Outpost appear once their Crystal Stars are in.\n- **A second barrel** in the Pirate's Grotto's floodgate room after chapter 5, as in the remake.\n- **Spring Jump from standing only:** no Spring Jump straight out of a landing. In Enhancements, off by default. (#53, #55, #57, #64)\n- **Take back your own paper note** from its balloon, or from the Start menu's notes page. Your notes stay yours on this device, even if your internet address changes.\n- **Paper notes are on by default** again (Multiplayer > Paper notes).\n- **A notes quick wheel:** hold the notes button where no note is near. Pick one of eight common notes.\n\n*Controllers and touch*\n- **Everything the keyboard does, a controller does too,** with Back held. Back + Start g"
+          "version": "v0.5.1",
+          "localizedDescription": "No release notes."
         },
         {
           "buildVersion": "10",
@@ -17592,7 +17823,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/org.openjk.ios.sp/release-44d9e98a7451d9ce960d92c8c1ce95c0214e789722938f010401486cfe4b37f9.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "OpenJK is a community effort to maintain and improve the game and engine powering Jedi Academy and Jedi Outcast, while m",
@@ -17694,7 +17925,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/live-github-backups/weekly-f0109aa8f391f797d5156a0a-4f55a4c7842740c0f1240dfc8655141dd1404859b9db85169c0e1c592fe9eeaf.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "",
@@ -17934,7 +18165,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/flyngmt/Nookery/releases/download/v1.0.0/Nookery-v1.0.0-ios-arm64.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Nookery (formerly known as ACGC-PC-Port) is a native Windows/Linux/macOS/Android/iOS port of Animal Crossing (GameCube),",
@@ -17991,7 +18222,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/SubhanHabib/OpenRAC-iOS/releases/download/v0.1.1/OpenRAC_rac1-ntsc_0.1.1_ios.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Ratchet &amp; Clank on your iPhone and iPad, running natively.",
@@ -18064,7 +18295,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/arjuk95-dot/FNV-iOS-Shim/releases/download/ios-build-20/FNV-iOS-build20-calltrace-comparison-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**A touch optimized port of Fallout: New Vegas that runs locally on your iPhone.**",
@@ -18177,7 +18408,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/WiseManChris/MHGURecomp-iOS/releases/download/v1.0.0-ios/MHGURecomp.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A native iOS and iPadOS port of **Monster Hunter Generations Ultimate** (Nintendo Switch, version 1.4.0), running via st",
@@ -18237,7 +18468,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Leviidev/Henge/releases/download/0.3/Henge.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "On an iPhone 17 Pro, macOS reaches the lock screen in about 15 seconds. Discord installs, opens in about 15 seconds, log",
@@ -18547,7 +18778,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-iOS-v1.20.4.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "PPSSPP - a fast and portable PSP emulator",
@@ -18677,7 +18908,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Dishonored (2012) on iPhone, from your own copy of the PC game.**",
@@ -18886,7 +19117,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.1/iRAM-Plus.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Enable Increased Memory Limit for your sideloaded apps,",
@@ -19344,15 +19575,29 @@
       "name": "AltLoad",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedAt": "2026-11-29T15:58:15Z",
+        "checkedDownloadURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.9.0/AltLoad.ipa",
+        "message": "Updated after package verification"
       },
       "subtitle": "**Install AltStore, SideStore and LiveContainer from your iPhone, signed with your own Apple ID. No computer, no shared ",
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "1.8.1",
+          "version": "1.9.0",
+          "date": "2026-11-29T15:55:34Z",
+          "downloadURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.9.0/AltLoad.ipa",
+          "upstreamAssetURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.9.0/AltLoad.ipa",
+          "size": 13338108,
+          "sha256": "cc29da63b41b05d64e999f762fbe7f6061715a8bf9c10d26b15f1561a9480f56",
+          "ipaBundleIdentifier": "com.mirazbakis.altload",
+          "sourceAssetName": "AltLoad.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "16",
+          "sourceAppName": "AltLoad",
+          "localizedDescription": "## AltLoad 1.9.0\n\nRefreshes that take seconds, a simpler app, and more ways to connect.\n\n### New\n- **Renew in place.** A refresh now gets a new profile instead of downloading and reinstalling the app. Pick how apps are refreshed in Settings › Refreshing, including from the copy AltLoad already has ([#20](https://github.com/mirazbakis/AltLoad/issues/20)).\n- **Mobile data (beta).** Without Wi-Fi, AltLoad connects in Airplane Mode, then goes on with mobile data.\n- **Another iPhone.** Pair a friend's iPhone and install on it from yours.\n- **Install from a link.** Paste a link to an IPA, or open `altload://install?url=…`.\n- **My Apps.** Every sideloaded app and when it expires.\n- **Export your certificate** as a password-protected .p12.\n- **Location:** saved places and GPX routes.\n- **Paid developer accounts.** A paid team is picked by itself, apps stay on the team that signed them, and reminders fit a one-year signing.\n\n### Changed\n- **Simpler Install and Tools screens.**\n- **Faster installs.** Sign-in and the device link run at the same time, files are uploaded over four connections, and AltLoad no longer waits for slow servers and lookups.\n- **Works from iOS 17.4.** Before iOS 27, import a pairing file made once on a computer. From iOS 26.4 it has to be a remote pairing file. Earlier versions of AltLoad needed iOS 18.\n- **Real icons** for UTM, MeloNX and LiveContainer.\n- **altpair runs in one app.** rootshell isn't needed any more, and there is a build for iSH. Pairing no longer uses multicast, which failed with ENETUNREACH ([#21](https://github.com/mirazbakis/AltLoad/issues/21)).\n- **Apple ID Install is off for now**, because Open Minis was removed from the App Store.\n\n### Fixed\n- **Pairing can be cancelled**, and gives up by itself when the device stalls.\n- **The pairing file goes into StikDebug** under the name it reads.\n- **Sign-in prefers anisette servers Apple accepts.**\n- **Apps with ExtensionKit extensions install.** Those extensions are left out.\n- **Pairing survives calls and AirPods connecting**, and Local Network turned off is noticed in seconds.\n- **An internal error shows a message** instead of closing AltLoad.\n\n### Thanks\nRenewing in place was inspired by hsallyyy's Reloader, and the combined pairing file by nab138's iloader."
+        },
+        {
+          "version": "v1.8.1",
           "date": "2026-11-25T16:11:37Z",
           "downloadURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa",
           "upstreamAssetURL": "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa",
@@ -19363,7 +19608,7 @@
           "releaseChannel": "release",
           "buildVersion": "13",
           "sourceAppName": "AltLoad",
-          "localizedDescription": "## AltLoad 1.8.1\n\nA fix release for AltLoad crashing when LocalDevVPN is on.\n\n### Fixed\n- **AltLoad crashed a few seconds after opening, or during an install, while LocalDevVPN was on.** Setting up the connection to the iPhone ran out of stack space in 1.8.0. It now runs on a thread with a larger stack. If you installed 1.6.1 to work around this, you can update now.\n- **Clearer connection errors.** When AltLoad can't connect to the iPhone, the error now lists what to try, in order: turn LocalDevVPN off and on, turn off other VPN or proxy apps, use Wi-Fi instead of mobile data, check Developer Mode, reopen AltLoad, and create a new pairing file. When the iPhone rejects the pairing file, it lists how to make a new one.\n\nIf something still fails, open Settings › Logs, tap Copy and paste it into an issue.\n\n### Changed\n- **altpair has its own repository.** Its source is now at [mirazbakis/AltPair](https://github.com/mirazbakis/AltPair), and AltLoad includes it as a submodule. The tools and the install line are unchanged, and their downloads stay on AltLoad's releases. Its readme has a new troubleshooting section with fixes to try in order."
+          "localizedDescription": "No release notes."
         },
         {
           "version": "v1.8.0",
@@ -19688,7 +19933,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/open-ani/animeko/releases/download/v6.4.1/ani-6.4.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Animeko 是一个 Kotlin/Compose Multiplatform 打造的一站式弹幕追番平台，集找番、追番、看番于一体，支持 Bangumi 云同步观看记录、多视频数据源聚合（含 BitTorrent、Jellyfin、Emby）、离线缓存与弹幕云过滤。",
@@ -19749,7 +19994,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.0/Breeze-iOS-v3.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: deretame/Breeze.",
@@ -20481,7 +20726,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/kodjodevf/mangayomi/releases/download/v0.9.97/Mangayomi-v0.9.97-ios.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: kodjodevf/mangayomi.",
@@ -21257,7 +21502,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://archive.org/download/super-mario-64_202409/SuperMario64_60FPS_1.2.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "super mario 64 on ios with 60fps!",
@@ -21313,7 +21558,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Leviidev/Utsuro/releases/download/0.1.0/Utsuro.tipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An Xbox One (Durango) translation layer for macOS, later iOS. It does not emulate the console's",
@@ -21415,7 +21660,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/project-4a1a129c09874263ac2e03acc0269a61-76d37591586f6c468e5b626f5cdafa137259ff76-d7b07f2a1f2c.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A work-in-progress Sega Saturn emulator ported to iOS. This port is supported by myself and I am not affiliated with the",
@@ -23650,7 +23895,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A PlayStation Vita emulator for iPhone and iPad, built on Vita3K.",
@@ -23911,7 +24156,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/varunsalian/debrify/releases/download/v0.11.3-alpha.1/debrify-v0.11.3-alpha.1-tvos-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Add source for direct download please, is like Stremio",
@@ -25410,7 +25655,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -25515,7 +25760,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/hugeBlack/GetMoreRam/releases/download/nightly/GetMoreRam.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "",
@@ -25619,7 +25864,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Kelly-Inc/horizon-ios/releases/download/ios-build-109.1/Horizon-iOS-0.1.65-build109.1-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -26265,7 +26510,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/stossy11/MeloCafe/releases/download/1.1/MeloCafe.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "This is the code repository of MeloCafe, a Cemu based Wii U emulator that is able to run most Wii U games and homebrew i",
@@ -26336,7 +26581,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/yashjain8824/better-xcloud/releases/download/v0.24.2/BetterXCloud_iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Welcome to the official GitHub Pages portal for **Better xCloud**.",
@@ -26396,7 +26641,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/shplash/ModShelf/releases/download/v1.1.3/ModShelf-v1.1.3.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: shplash/ModShelf.",
@@ -26512,7 +26757,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/grayankit/Dartotsu-Downloader/releases/download/46438e9/Dartotsu-iOS-main.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: grayankit/Dartotsu-Downloader.",
@@ -29113,7 +29358,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://unc0ver.dev/downloads/8.1.0/fc07a4f8b3417ef92ebe10440c2fa5a645d0453f/unc0ver_Release_8.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "unc0ver is a jailbreak tool by Pwn20wnd for iOS 11.0 to 14.8. It installs Cydia so you can add tweaks, and its RootFS Restore turns your device back to stock. It works on iOS 11.0 to 14.8 only, and each version supports the iOS versions of its time, so newer isn't always what a device needs: every version here lists what it added. All of them are here, back to v2.0.0, downloaded straight from unc0ver.dev and unc0ver's GitHub releases.",
@@ -29277,7 +29522,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://repo.getzeus.app/assets/apps/zcontainer/zContainer-1.3-11.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "zContainer runs as many apps as you like inside one app, so a free Apple Account's 3 slots stop being a limit. It looks and works like your Home Screen, with pages, a dock, search and its own Settings. Install it from Zeus and it comes with Zeus's certificate, ready to sign the apps you add. Apps in zContainer can't send notifications or use extensions, and they share files. zContainer is built on LiveContainer and is free software under the AGPL. Source: https://github.com/getzeusapp/LiveContainer/tree/zcontainer",
@@ -29369,7 +29614,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.4-23.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Zeus signs apps with your Apple Account and installs them on this iPhone, then keeps them going: a countdown shows when each one runs out, and Refresh All renews every app, and Zeus itself, in one go.",
@@ -29561,7 +29806,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://ipogo.app/download/ipogo-4.7.7.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "iPoGo is Pokémon GO with a full set of extra tools built in. Teleport anywhere in the world, walk routes on their own or with an on-screen joystick, browse nearby and global lists of Pokémon, raids, and quests, preview IVs right on the encounter screen, and land excellent curveballs every time. VIP adds Auto Catch and Spin, Release on Catch, a one-tap bag cleaner, and blocking every Pokémon that isn't shiny. This is iPoGo 4.4.2, built on Pokémon GO 0.433.0.",
@@ -29634,7 +29879,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2.6-jitless/MeloNX-20261029-2253-lemonx-integ2-picker.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Nintendo Switch emulation for iPhone and iPad. Requires JIT and your own game dumps, keys, and firmware.",
@@ -29699,7 +29944,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/mcpebd/ipa-wo-hynis-jutsu/releases/download/v26.60/Minecraft-Hynis%2BHyniSwizzleFPS-26.60.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -29815,7 +30060,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/P4G-iOS/releases/download/build2_1/Persona4Golden-iOS-0.1.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of **Persona 4 Golden** (Nintendo Switch) into a native iPhone / iPad app. The game's own",
@@ -29903,7 +30148,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/nathanialf/ico-pc/releases/download/v0.11.16/ico-pc-v0.11.16-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "This is **ICO** (Sony Computer Entertainment, 2001) made to run as a normal",
@@ -30940,7 +31185,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/77emul/77U-BETA/releases/download/v0.1.0-beta.3/77U-iOS-iPadOS-0.1.0-1056.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A Wii U emulator for iPhone and iPad, based on Cemu and rendering with Metal.",
@@ -31028,7 +31273,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "iDeck brings Valve's real Steam client in Big Picture to your iPhone and iPad,",
@@ -31154,7 +31399,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/iSVG4/Bai/releases/download/Release/Bai.tipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Only TrollStore",
@@ -31214,7 +31459,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/project-89132ca96fefd86ded3d81da828fffa6-65c7f75de0638ed3cf6eafccbede356e024644c3-eed51337ae78.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Olympus** (project name **gow3-ios**) brings **God of War III Remastered (PS4)** to the **iPhone**, without jailbreak,",
@@ -31454,7 +31699,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "LinuxRunner",
@@ -31570,7 +31815,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/huzaifahshahid71-ops/Strata/releases/download/v4.0.0/Strata-4.0%2BSideStore.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A customizable launcher built on LiveContainer, with three interfaces and bundled SideStore support.",
@@ -31669,7 +31914,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/Skate2-iOS/releases/download/v1.0.0/Skate2-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of *Skate 2* (Xbox 360, 2009) for iOS. The game's PowerPC code is",
@@ -31726,7 +31971,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/SonicGenerations-iOS/releases/download/v1.0.0/Sonic-Generations-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of *Sonic Generations* (Xbox 360, 2011) for iOS, based on",
@@ -31786,7 +32031,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/roothide/Dopamine-roothide/releases/download/30/Dopamine-roothide-3.0.13-30.tipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: roothide/Dopamine-roothide.",
@@ -32270,7 +32515,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9934/LSX4-JIT-128.9934.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "LSX4 is an open-source PlayStation 4/5 emulator for Android and iOS. Both platforms support PS4 and PS5 gameplay.",
@@ -32534,7 +32779,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/SonicFreeRiders-iOS/releases/download/v1.0.0/SonicFreeRiders-iOS-1.0.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of *Sonic Free Riders* (Xbox 360 Kinect, 2010) for iOS, based on",
@@ -32594,7 +32839,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Download 0.0.11 · Build 721** · **IPA download** · **SideStore / AltStore source** · **Credits and licenses**",
@@ -32805,7 +33050,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/MarathonRecompilediOS/releases/download/ios-2026-10-16-c/Sonic06-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "> [!CAUTION]",
@@ -32974,7 +33219,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/ProjectReignition-iOS/releases/download/1.0.9/ProjectReignition-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An iPhone and iPad port of **Project Reignition**, the fan remake of *Sonic and the Secret Rings* made with Godot 4.7 an",
@@ -33031,7 +33276,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/TheChoicerVoicer-iOS/releases/download/1.0.0/TheChoicerVoicer-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An unofficial iPhone and iPad port of **The Choicer Voicer**, YeahMaybe's voice-matching party game made with Godot 4. T",
@@ -33088,7 +33333,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/UT3-iOS/releases/download/v0.1.0/UT3-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of *Unreal Tournament 3* (Xbox 360, 2008) for iOS. The game's PowerPC code",
@@ -33146,9 +33391,9 @@
       "name": "layers",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T15:35:59Z",
         "checkedDownloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "updatePolicy": "daily",
       "versions": [
@@ -33305,9 +33550,9 @@
       "name": "tendiemaker",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T14:36:50Z",
         "checkedDownloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.1/TendieMaker-1.1.1.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "updatePolicy": "daily",
       "versions": [
@@ -33492,9 +33737,9 @@
       "name": "buildbox-ios",
       "status": {
         "state": "healthy",
-        "checkedAt": "2026-11-28T15:00:48Z",
         "checkedDownloadURL": "https://github.com/mikevillarroel/buildbox-ios/releases/download/v2.1.9/BuildBox-2.1.9.ipa",
-        "message": "Updated after package verification"
+        "checkedAt": "2026-11-29T12:23:13Z",
+        "message": "Download is available"
       },
       "updatePolicy": "daily",
       "versions": [
@@ -33800,7 +34045,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "He’s",
@@ -34161,7 +34406,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/huzaifahshahid71-ops/hollow-games-ios-builder/releases/download/phone-v1.1.0-rc.1/Hollow-Builder-1.1.0-RC1-Unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Build a private iPhone IPA from **your own GOG Mac copy** of Hollow Knight or Hollow Knight: Silksong. Includes touch co",
@@ -34278,7 +34523,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1%2B5655.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "此项目（PiliPlus）是个人为了兴趣而开发，仅用于学习和测试，请于下载后24小时内删除。",
@@ -36590,7 +36835,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/CHANG-JUI-LIN/Yuedu-reader/releases/download/v1.0.4-2/YueduReader.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: CHANG-JUI-LIN/Yuedu-reader.",
@@ -36658,7 +36903,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/TouchFriend/BiliBiliMApp/releases/download/3.2.0/BiliBiliMApp_8.89.0.v3.2.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: TouchFriend/BiliBiliMApp.",
@@ -36776,7 +37021,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/ReCoD4/releases/download/R6-beta.1/COD4iOS-1.0.4-build13-performance_stats_enabled-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Call of Duty 4: Modern Warfare on iPhone and iPad, based on KisakCOD.",
@@ -36976,7 +37221,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.9/YTKACE_1.1.9_YouTube_21.47.6.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: itzzace/ytkace.",
@@ -37494,15 +37739,28 @@
       "name": "Mori",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedDownloadURL": "https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: coflyn/Mori.",
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "4.6.1",
+          "version": "4.7.0",
+          "date": "2026-11-28T23:55:44Z",
+          "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa",
+          "upstreamAssetURL": "https://github.com/coflyn/Mori/releases/download/v4.7.0/Mori-v4.7.0-iOS-Unsigned.ipa",
+          "size": 2257092,
+          "sha256": "cc01b50d5ad7f3486395d075fb883334f6e840c0d9808bc4d072f29a715bb6b0",
+          "ipaBundleIdentifier": "com.mori.downloader",
+          "sourceAssetName": "Mori-v4.7.0-iOS-Unsigned.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "26",
+          "localizedDescription": "# What's New in Mori 4.7.0\r\n\r\n### New Features & Enhancements\r\n\r\n* **Multi-Link Destination Resolver**: Upgraded resolver into universal Link Resolver supporting Safelinku (`sfl.gl`, `sfl.ink`), Move2Link (`move2link.co`, `move2link.com`), Boost.ink, and generic `.ink` shortlinks with instant direct extraction and client-side base64 decoding.\r\n* **Images to PDF Tool (`img2pdf`)**: Combine multiple photos (JPG, PNG, WebP) into a single PDF with Fit (Original) and A4 presets via `pdf-lib`.\r\n* **PDF to Images Tool (`pdf2img`)**: Render PDF document pages into high-resolution JPG or PNG images with 1.5x and 2.0x HD scale presets via `pdf.js`.\r\n* **Offline Video Compressor Tool**: 100% client-side video compressor using Canvas 2D downscaling and MediaRecorder bitrate regulation (Low, Medium, High, and Custom presets) with zero WASM/FFmpeg dependencies and accurate MP4/WebM duration header patching (`patchMediaDuration`).\r\n* **Offline Video FPS Converter Tool**: Hardware-accelerated video frame rate converter supporting 15, 24, 30, 60, and custom 1–120 FPS via canvas stream recording with Web Audio API pass-through.\r\n* **Copy Caption Button**: Added `#copyCaptionBtn` next to result title to copy full raw post captions/titles (including hashtags and emojis) directly to clipboard with visual checkmark feedback.\r\n* **Central Kurdish (ckb) Localization (#34)**: Added Central Kurdish (کوردی / Sorani) translation across 680+ keys with full RTL (Right-to-Left) layout support.\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **TikTok Server 1 (TikTokIO) Endpoint**: Migrated deprecated TikTokIO endpoint `/api/v1/tk/html` to new `/api-tik/html`.\r\n* **Facebook SnapSave Parser**: Removed render row filtering in SnapSave scraper so direct download links with class `render` are properly extracted.\r\n* **YouTube Server 2 (ytmp3.gl) HTTP 403**: Updated Server 2 default API key to resolve 403 authorization error.\r\n* **Settings & Language Dropdown Viewport Clipping (#33)**: Added maximum height limit with scrollable container to language dropdown to prevent off-screen flip and layout clipping.\r\n\r\n### Performance & Reliability\r\n\r\n* **Scrapers Bundle v8**: Upgraded core scrapers bundle with browser CORS preflight headers sanitization and live hot-reload support.\r\n* **Duration Header Injection**: Native seekable duration header patching (`patchMediaDuration`) for MP4 (`mvhd`/`tkhd`/`mdhd`) and WebM (EBML Segment Info Duration) ensuring proper seekable metadata in system galleries and video players.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.1...v4.7.0"
+        },
+        {
+          "version": "v4.6.1",
           "date": "2026-11-20T23:44:31Z",
           "downloadURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
           "upstreamAssetURL": "https://github.com/coflyn/Mori/releases/download/v4.6.1/Mori-v4.6.1-iOS-Unsigned.ipa",
@@ -37512,7 +37770,7 @@
           "sourceAssetName": "Mori-v4.6.1-iOS-Unsigned.ipa",
           "releaseChannel": "release",
           "buildVersion": "25",
-          "localizedDescription": "# What's New in Mori 4.6.1\r\n\r\n### New Features & Enhancements\r\n\r\n* **Direct iOS Camera Roll Save (#27)**: Added native Photos framework integration (`saveToCameraRoll`) in AppDelegate to save downloaded videos and photos directly to iOS Camera Roll without third-party dialogs.\r\n* **Full Spanish (es) Localization (#30)**: Added complete Spanish language translation across app UI, tools, settings, and documentation.\r\n* **Chinese Share Link Extraction (#26)**: Added parser preserving extraction codes from Chinese cloud drive and media share captions (Quark, UC, Baidu, 115, Lanzou).\r\n* **Multilingual Documentation**: Added localized README and installation guides for Indonesian (`id`), Simplified Chinese (`zh-CN`), and Spanish (`es`) with interactive language switchers.\r\n* **Full i18n Key Synchronization**: Synchronized all 9 locale dictionaries to 630 translation keys and added native Android Indonesian string resources (`values-in`).\r\n\r\n### Bug Fixes & Scraper Repairs\r\n\r\n* **iOS Auto-Zoom on Input Focus (#31)**: Enforced 16px font sizing and locked viewport scale to prevent WebKit auto-zooming when tapping the input or paste bar.\r\n* **Bilibili Akamai 403 & Stream Headers (#31)**: Injected required Referer (`https://www.bilibili.com/`) and User-Agent headers on Akamai CDN streams, removed universal byte-range header to prevent broken HTTP 206 responses, and added HTML error page detection to stop saving corrupt error responses.\r\n* **Mori CLI Playlist Downloads**: Fixed playlist downloads and dynamic version resolution in `@coflyn/mori` (v1.2.2).\r\n\r\n### Performance & Reliability\r\n\r\n* **History & Gallery Memory Optimization**: Cached video thumbnails directly to disk via Filesystem, added paginated progressive rendering for large media lists, and removed redundant background scanning loops.\r\n\r\n**Full Changelog**: https://github.com/coflyn/Mori/compare/v4.6.0...v4.6.1"
+          "localizedDescription": "No release notes."
         },
         {
           "buildVersion": "24",
@@ -37742,7 +38000,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-09d8f1ab279d40c38882e11adad1af01-65478f0f1dc4c469ec0d0035d46b4861197110c1-337e066ef4e6.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: YiHoooong/AirliftSilence-iOS.",
@@ -38015,7 +38273,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/celia-sh/Hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "使用 SwiftUI 构建的 Hanime1 客户端，面向 iOS、iPadOS 与 macOS。",
@@ -38069,7 +38327,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/bep1s69/nfsmw-ios/releases/download/v0.6.2/NFSMW.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "This is the static recompilation port for NFSMW 2005 I’m actively working on and maintaining on GitHub",
@@ -38224,7 +38482,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-615d86a9e61e488c9803deb087829c90-c4797387ca9a81f31fdcdd2723ec1050ca35fdb3-c4e03c185919.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "> [!IMPORTANT]",
@@ -38510,7 +38768,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Taylen-chud/Amethyst-iOS/releases/download/1.2.0/Amethyst-1.2.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -38601,7 +38859,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/v6.5.5/com.prisma-devs.prisma-6.5.5-ios.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Prisma",
@@ -38682,7 +38940,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/imports/org.angelauramc.amethyst-f98c4133c72d39e06ceac42b57cc4477c52105fc-9e934826b921.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "This repository contains the code for our iOS and iPadOS port of Amethyst. Looking for Android?",
@@ -38760,7 +39018,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-5d25dc266a154f1e9274170b8280263a-9f0b082ddce2d912322b04910b8a8dd964bf45a8-c271bf5e4dc0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -39193,7 +39451,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-X_7.3.1_12.39.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -39333,7 +39591,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -39460,7 +39718,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -39871,7 +40129,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -40316,7 +40574,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.18/WrapPin-Standard-1.0.18-build61-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: suversal/WrapPin.",
@@ -40388,7 +40646,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/zzanehip/The-OldOS-Project/releases/download/2.0_8/OldOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "OldOS is a testament to the days of yesteryear, showcasing what iOS once was ten years ago. The ethos of the app is to merge the technologies of today with a pixel-perfect recreation of the user experience of the past. The vast majority of apps in OldOS are fully functional — meaning they seamlessly integrate with the data on your phone to deliver a live, emulator-esque experience. What does this mean? Well, you can play your music in iPod, get directions in Maps, surf the web in Safari, view the current weather in Weather, and much more. By the same token, no shortcuts were taken in fully fleshing out the operating system. You can change your background, adjust settings, search apps, et cetera. There are a few apps still not ready for primetime but don't worry, they're coming soon. With OldOS, you no longer need to worry about securing a legacy iPhone to experience nostalgia — it's available on your daily driver. Part of the goal with OldOS is to enable anyone to understand how iOS works and demonstrate just how powerful SwiftUI truly is. For that reason, the entire app is open-sourced — enabling developers to learn about, modify, and add to the app. I thought building this over my last six or so months in high school and sharing it with the world would be a fun and productive endeavor.",
@@ -40524,7 +40782,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.1/AnymeX-iOS-v3.2.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: RyanYuuki/AnymeX.",
@@ -40709,7 +40967,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/125hz/Tsubomi/releases/download/0.47.0/Tsubomi.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Vita emulator with jit",
@@ -40766,7 +41024,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/wsvn53/scrcpy-mobile/releases/download/v4.6.0/Scrcpy-Remote-v4.6.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: wsvn53/scrcpy-mobile.",
@@ -40834,7 +41092,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/EduAlexxis/ByeTunes/releases/download/v2.6/ByeTunes.v2.6.-.Version.fix.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: EduAlexxis/ByeTunes.",
@@ -40902,7 +41160,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/bluewake/releases/download/v0.12.0/BlueWake-v0.12.0-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "The Legend of Zelda: The Wind Waker iOS port",
@@ -41088,7 +41346,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0/Cyanide-1.40.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: kolbicz/Cyanide.",
@@ -41691,7 +41949,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: infinityf4p/TiebaPure-iOS.",
@@ -41913,7 +42171,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/daimiaopeng/coolapk-desktop/releases/download/v1.35.0/coolapk-v1.35.0-ios-arm64-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: daimiaopeng/coolapk-desktop.",
@@ -42863,7 +43121,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/UMK3-0.4.2-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Native iPhone, iPad and Windows ports of five classic games, each running its original program through an embedded emula",
@@ -42992,7 +43250,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/THPS2-0.4.3-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Native iPhone, iPad and Windows ports of five classic games, each running its original program through an embedded emula",
@@ -43121,7 +43379,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/SlamJam96-0.4.2-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Native iPhone, iPad and Windows ports of five classic games, each running its original program through an embedded emula",
@@ -43249,7 +43507,7 @@
       "status": {
         "state": "broken",
         "checkedDownloadURL": "https://github.com/EspressU/EspressU-Emu/releases/download/v1.5/EspressU-1.5.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "EspressU-1.5.ipa: Download returned HTTP 404"
       },
       "subtitle": "A free, open-source Wii U emulator for iPhone and iPad.",
@@ -43419,7 +43677,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/NativePorts/releases/download/v0.4.6/SSF2T-0.4.2-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Native iPhone, iPad and Windows ports of five classic games, each running its original program through an embedded emula",
@@ -43546,7 +43804,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/MegaMan64Recompiled-Mobile/releases/download/v0.9.1-mobile.1/MegaMan64-iOS-v0.9.1-mobile.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: DevZer0D4Y/MegaMan64Recompiled-Mobile.",
@@ -43611,7 +43869,7 @@
       "status": {
         "state": "broken",
         "checkedDownloadURL": "https://github.com/onlyknt/pziOS/releases/download/pziOS/pziOS-0.9.0-beta.5-b42.21.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "pziOS-0.9.0-beta.4-b42.21.ipa: Download returned HTTP 404"
       },
       "subtitle": "GitHub project request: onlyknt/pziOS.",
@@ -43704,7 +43962,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.0/MiniWatts-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: ResistanceTo/MiniWatts.",
@@ -44025,7 +44283,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: Predidit/Kazumi.",
@@ -45012,7 +45270,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Balackburn/Apollo/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Apollo is an app for Reddit built for customizability, smoothness, gestures, and taking advantage of everything iOS has to offer. Apollo is a beautiful Reddit app built for fast navigation with an incredibly powerful set of features. Thanks to features like the Jump Bar, fully customizable gestures, and a super-charged Media Viewer, browsing Reddit has never been this amazing. It's created specifically with iOS design guidelines in mind, so it fits right at home on your device, and with input from thousands of Redditors helping sculpt and perfect it over several years before launching: • Jump Bar, for super-fast hopping between subreddits • Super-charged Media Viewer for an amazing experience viewing images, GIFs, videos, albums, and more from a variety of sources. • Tabbed interface for easy navigating • Incredibly powerful Markdown composer for writing comments and posts • Full inline Imgur uploading, both images and albums • Large or compact posts depending on your preference • Dark mode (can be automatic) • Fully customizable gestures • Safari View Controller for browsing articles and links • Inline previews of media in comments • 3D Touch support • Beautifully organized Inbox • Filtering and blocking • Face ID / Touch ID / Passcode lock • Moderator features • Tons of settings to tweak • GIF scrubbing to go backward and forward in time • Multiple accounts • Powerful search • Full Markdown rendering • Unobtrusive Volume Indicator As well as much, much more and it's constantly evolving. If you have anything you'd specifically like to see, come to the ApolloApp subreddit and we'd love to hear it! Apollo is an unofficial app, and side effects may include an incredible browsing experience.",
@@ -45094,7 +45352,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-aidoku-aidoku-c3112316-95d1468d599a154f03d6a1dd06bf839d3ff3f7bd-7e9e832b37d6.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Manga reading app",
@@ -45417,7 +45675,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/shplash/IPAID/releases/download/v2.0/IPAID-2.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: shplash/IPAID.",
@@ -45508,7 +45766,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: seanhowarthdev/Roam-Control.",
@@ -45583,7 +45841,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/SegaSuperstarsTennis-iOS/releases/download/1.0.0/SEGA-Superstars-Tennis-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A native iPhone and iPad port of **SEGA Superstars Tennis (Xbox 360, 2008)**, built by statically recompiling the origin",
@@ -45634,7 +45892,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/kartpad/releases/download/v0.8.13/KartPad-v0.8.13-ios-for-padmint.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "GitHub project request: chrissotraidis/kartpad.",
@@ -45801,7 +46059,7 @@
       "status": {
         "state": "update-error",
         "checkedDownloadURL": "https://ipa.cypwn.xyz/ipas/CloverPit-1.4.8.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Private updater: No repository app matched the configured selector with a usable IPA version."
       },
       "subtitle": "A rogue-lite slot machine nightmare",
@@ -45851,7 +46109,7 @@
       "status": {
         "state": "update-error",
         "checkedDownloadURL": "https://ipa.cypwn.xyz/ipas/Vesc_Tool_6.06.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Private updater: No repository app matched the configured selector with a usable IPA version."
       },
       "subtitle": "Configure your VESC Ecosystem",
@@ -45903,7 +46161,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/g8row/PhotosBackup/releases/download/0.4.1/PhotosBackup.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Backs up photos to Google Photos without counting against your Google storage using the Google pixel 1 unlimited storage api",
@@ -46174,7 +46432,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/creeper4004/The-Simpsons-Hit-and-Run-iOS/releases/download/v0.2/Simpsons-Hit-and-Run-iOS-0.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An unofficial community port of *The Simpsons: Hit & Run* for iPhone and iPad, adapted from the Android port. Bring your",
@@ -46247,7 +46505,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Leviidev/Podium/releases/download/0.1.0/Podium_v0.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Podium is an multi **iPod Touch** emulator for iOS. Currently, these are the supported iOS versions:",
@@ -46298,7 +46556,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v2.5.2/airbeep-v2.5.2-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "https://github.com/LinkPass888/AirBeep/releases",
@@ -46689,7 +46947,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/NBAHangtime-iOS/releases/download/v0.4.4/NBA-Hangtime-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -46784,7 +47042,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/crypticplank/flappybird/releases/download/4.3/org.brandonplank.flappybird.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "This Flappy Bird is a revival of the original Flappy Bird by Dong Nguyen. There are a many new features to enhance gameplay as well! • Tap to flap • Avoid the hitting the pipes • Flap for infinity!",
@@ -46854,7 +47112,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "All-in-one retro game emulation for iOS, with a clean interface and broad platform support.",
@@ -46917,7 +47175,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/imports/com.clickgamer.AngryBirds-1.0-cdea1290dcaa.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "static",
@@ -46956,7 +47214,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://archive.org/download/deer_hunter_2014_2.2.0_ios_5.1/Deer_Hunter_2014_2.2.0_ios_5.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "static",
@@ -47005,7 +47263,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/KoreanSeats1/Theft4/releases/download/v0.3.2/Theft4-0.3.2-144-ios-arm64.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -47153,7 +47411,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/TheSimpsonsGame-iOS/releases/download/v0.2.4/TheSimpsonsGame-v0.2.4.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A native iPhone and iPad port of **The Simpsons Game (Xbox 360, 2007)**, built by statically recompiling the original Po",
@@ -47213,7 +47471,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/XITRIX/iTorrent/releases/download/v2.2.0-1/iTorrent.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "iTorrent officially in the AltStore! It is an ordinary torrent client for iOS with Files app support and much more. What can this app do: • Download in the background • Live Activity and Dynamic Island progress bar • Downloading on external drives • Sequential download (use VLC to watch films while loading) • Add torrent files from Share menu (Safari and other apps) • Add magnet links directly from Safari • Store files in Files app • File sharing directly from app • Download torrent by url • Download torrent by magnet • Show progress in Dynamic Island • Send notification on torrent downloaded • Web/WebDav Server • Select files download priority • Change UI to dark theme • Color personalization • RSS Feed • ???",
@@ -47373,7 +47631,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "> AltStore is an alternative app store for non-jailbroken iOS devices.",
@@ -47436,7 +47694,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Nouvborne/Ketamine/releases/download/1.2.1/Ketamine-1.2.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -47513,7 +47771,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/andrewnakas/skate3-ios-setup/releases/download/v2.7.1/skate3.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A static recompilation of Skate 3 for iOS, rendering through Vulkan on MoltenVK. Runs at a locked 60fps on an iPhone 13 mini (A15): median frame 16.7ms, 95th percentile 16.8-17.8ms. YOU MUST SUPPLY THE GAME. This app contains no game content and will not start without it. AFTER INSTALLING: 1. Connect your iPhone to a computer and open Finder > your iPhone > Files > Skate 3 (on Windows, iTunes > File Sharing). 2. Drop in a 'game' folder containing your own disc files. That is about 6GB, so allow a few minutes. 3. Add Title Update 3, the free update EA published on Xbox Live - it is not on the disc and the game will not run without it. The app can download it for you: choose \"Install the title update\" and then Download. If you would rather supply it yourself, copy the package into the same Skate 3 folder and it is found automatically. The setup screens walk you through steps 2 and 3. On-screen touch controls appear when no controller is attached; MFi and Bluetooth controllers are picked up automatically. Press Start + Select together for a performance menu that shows your frame rate and what is limiting it. Requires iOS 16.0 or later.",
@@ -47690,7 +47948,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MyNameIsArko/FactorioPad/releases/download/v2.3.0/FactorioPad-template.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Play Factorio on your iPhone or iPad. You need iOS 17 or iPadOS 17 or newer. Use touch controls, a gamepad, or a keyboar",
@@ -47914,7 +48172,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LeoManrique/sm64coopdx-ios/releases/download/v151.1.0/sm64coopdx.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -48143,7 +48401,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/chrissotraidis/meleepad/releases/download/v0.3.1/MeleePad-v0.3.1-ios-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Super Smash Bros. Melee on iPhone, iPad, and Apple Silicon Mac.**",
@@ -48294,7 +48552,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Website · Download · Game compatibility · Architecture · ❤️ Support on Ko-fi",
@@ -48427,7 +48685,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/org-emexlabs-nyxian-c609773b-9236c22f146a0f63bb597e629573e151ae4d4df7-1a9a666b9fee.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Nyxian",
@@ -48596,7 +48854,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/com-nadotv-nadotv-014a4e4a/current.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -48639,7 +48897,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/com-animecloud-rm-aae34788/current.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Anime Arabic Sub",
@@ -48685,7 +48943,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Feather is a free on-device iOS application manager/installer built with UIKit for quality.",
@@ -48844,15 +49102,28 @@
       "name": "Madeira",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
-        "message": "Download is available"
+        "checkedAt": "2026-11-29T17:19:52Z",
+        "checkedDownloadURL": "https://github.com/camhoc/Madeira/releases/download/0.2.181-og/Madeira.Nightly.181.og.ipa",
+        "message": "Updated after package verification"
       },
       "subtitle": "Madeira runs Windows PC games on an iPhone, with no jailbreak. Games run as they",
       "updatePolicy": "daily",
       "versions": [
         {
-          "version": "0.2.180",
+          "version": "0.2.181",
+          "date": "2026-11-29T17:15:13Z",
+          "downloadURL": "https://github.com/camhoc/Madeira/releases/download/0.2.181-og/Madeira.Nightly.181.og.ipa",
+          "upstreamAssetURL": "https://github.com/camhoc/Madeira/releases/download/0.2.181-og/Madeira.Nightly.181.og.ipa",
+          "size": 235710936,
+          "sha256": "214439737d6efe9cfd46248b723b59a94bb7f92f267080723f00a7846fdae852",
+          "ipaBundleIdentifier": "com.willfaust.madeora",
+          "sourceAssetName": "Madeira.Nightly.181.og.ipa",
+          "releaseChannel": "nightly",
+          "buildVersion": "181",
+          "localizedDescription": "**Install with FlekStore:** https://flekstore.com/madeira\n**Support me:** [Buy Me a Coffee](https://buymeacoffee.com/camhawk)\n\n---\n\n**Madeira Nightly 0.2.181**\nEverything since 0.2.180. This is a test build and most of it has not been tested on a device yet: please send a log with Get Help for anything that breaks.\nSo far the iPhone build is untested on a device; on iPad it has passed launch and game checks (LEGO Star Wars passed, more in progress).\n\n**What's New**\n• **Steam online status:** Madeira no longer says you're offline while the JIT shortcut has mobile data switched off (not yet tested on cellular)\n• **Library:** Select several games and delete them at once; touch and hold a game to Uninstall\n• **Stores:** a Windows Desktop button, with Add a Free Game and Steam Workshop in the + menu; sign-in is in Settings\n• **Add a Free Game:** a new sheet\n• **Quit game:** if a game is still running 30 seconds later, Madeira closes itself (not for games started through Madeira Dock)\n• **Storage:** rows open their folder in Files; the recycle bins can be emptied\n• **Steam Big Picture:** off by default, in Settings > Appearance\n• **Steam:** import a controller layout\n• **Downloads:** optionally use Wi-Fi and cellular together (off by default, uses mobile data)\n• **Graphics packages (experimental):** import a .wcp package for one game\n• **Get Help:** tidier screens and a \"Game stuck? Get Help\" row in the in-game menu\n\n**Games (not yet tested on a device)**\n• **Brown Dust II:** fix for the installer's \"Path not found\" error and for the white screen\n• Other 32-bit Delphi programs and Unity games get those two fixes automatically\n• New recommended settings: Halo: The Master Chief Collection, Euro Truck Simulator 2, Resident Evil 5, The Planet Crafter, Welcome to Elderfield, Yume Nikki\n• Updated: Cyberpunk 2077, Project Zomboid, Subnautica 2\n• Halo: MCC can start without Easy Anti-Cheat (offline only)\n\n**Steam client**\n• The desktop Steam client no longer updates itself to a build Madeira Dock can't use\n• Optional repair for an unsupported client (`env.MADEIRA_DOCK_CLIENT_RESEED = 1`)\n\n**Engine**\n• Many crash and stability fixes in Direct3D, FEX, Wine and the iOS layer\n• Updated KosmicKrisp, DXVK and vkd3d-proton\n• Bad audio samples are silenced instead of playing as noise\n\nThanks to BOR1NG (Avery Felts), MetalSharp-Wine, Playport, Valve's Wine, Mullion, Mesa/KosmicKrisp, DXVK, vkd3d-proton and DXMT. Full source for this build is attached.\n\n---\n\n**Support me:** [Buy Me a Coffee](https://buymeacoffee.com/camhawk)"
+        },
+        {
+          "version": "0.2.180-og",
           "date": "2026-11-27T00:55:21Z",
           "downloadURL": "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa",
           "upstreamAssetURL": "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa",
@@ -48862,7 +49133,7 @@
           "sourceAssetName": "Madeira.Nightly.180.og.ipa",
           "releaseChannel": "nightly",
           "buildVersion": "180",
-          "localizedDescription": "[![Install from FlekSt0re](https://raw.githubusercontent.com/camhoc/Madeira/main/docs/assets/install-flekstore.png)](https://flekstore.com/madeira)\n\nNeed help installing or setting up JIT? Use FlekStore: https://flekstore.com/madeira\nWith FlekStore you don't need to refresh every 7 days: it lasts a year.\n\n☕ **Support Madeira:** https://buymeacoffee.com/camhawk\n\n---\n\n**Madeira Nightly 0.2.180**\nEverything since 0.2.101 (the version number now matches the build number). This is a test build and has not been tested on a device yet: please send a log with Get Help for anything that breaks.\n\n**App**\n• **Storage screen:** see what uses space, remove several games at once, and choose whether their files go too\n• **Store pages:** Install and Update work from the sheet, and it no longer reopens after you close it\n• **Remove from Library:** the confirmation now appears on the page you are on\n• **Steam:** pick the download server in Settings\n• **About:** shows the version and whether a newer build exists\n• Clearer default resolution label; overlays follow the screen's orientation\n\n**Controls**\n• Attempted fix for controllers that did nothing in Madeira but worked in other apps\n• Option to swap A/B and X/Y on any controller\n• The mouse stick can be turned off from the config\n\n**Game fixes (not yet tested on a device)**\n• **Baldur's Gate 3:** Madeira Dock starts the game without Larian's launcher\n• **Grounded:** recommended settings start the game program directly\n• **Stray and other Unreal games:** fix for the \"Microsoft Visual C++ Runtime\" box\n• **Resident Evil Requiem:** new memory settings (turn off with `pool-low = 0`)\n• **Subnautica 2:** settings against an early crash\n• **Fallout 4:** fix for a crash shortly after Play\n• **RimWorld:** attempt at the blank menu text\n• **Garry's Mod:** opt-in fix for its folder check (`env.MADEIRA_PLAIN_DIR_LINKS = 1`)\n• **Madeira Dock:** retries instead of failing with error 41; games whose program sits in a subfolder find their DLLs\n• **Elden Ring:** can start without Easy Anti-Cheat (offline only)\n• **GTA IV:** opt-in wait for its Rockstar launcher pipe\n• Extra logging for Halo: MCC, R.E.P.O. and some crashes\n\n**Optional font:** the app includes Liberation Sans (SIL Open Font License), renamed to \"Arial\", for games that show no text without it. It is off; turn it on with `env.MADEIRA_ARIAL_FONT = 1`.\n\nThanks to BOR1NG (Avery Felts), MetalSharp-Wine (LGPL-2.1, FEX parts MIT), Mesa/KosmicKrisp (MIT) and the Liberation Fonts project. Full source for this build is attached.\n\n---\n\nNeed help installing or setting up JIT? Use FlekStore: https://flekstore.com/madeira\nWith FlekStore you don't need to refresh every 7 days: it lasts a year.\n\n☕ **Support Madeira:** https://buymeacoffee.com/camhawk"
+          "localizedDescription": "No release notes."
         },
         {
           "version": "0.2.101-og",
@@ -50096,7 +50367,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/MCX360-EDITION/releases/download/R2/MCX360Edition.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -50171,7 +50442,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/DevZer0D4Y/UnleashedRecompilediOS/releases/download/v1.1.0/SonicUnleashed_iOS_v1.1.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -50248,7 +50519,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Mak5er/AirCard-iOS/releases/download/v1.3.2/AirCard-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "updatePolicy": "daily",
@@ -50335,7 +50606,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "**Status: beta 0.5.** Real games boot and play. This is not a",
@@ -50434,7 +50705,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/XITRIX/RPCS3-iOS-Releases/releases/download/v0.10.1/RPCS3-VisionOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "",
@@ -50504,7 +50775,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Original Xbox emulation for iOS and macOS, built from xemu with a native Swift interface.",
@@ -50635,13 +50906,26 @@
       "name": "Nuvio",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.3/nuvio-1.1.0-beta.3-full-release.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedDownloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.4/nuvio-1.1.0-beta.4-full-release.ipa",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A free, open-source media app for your phone, your desktop, and the TV you already own.",
       "updatePolicy": "daily",
       "versions": [
+        {
+          "version": "1.1.0-beta.4",
+          "date": "2026-11-28T21:58:29Z",
+          "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.4/nuvio-1.1.0-beta.4-full-release.ipa",
+          "upstreamAssetURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.4/nuvio-1.1.0-beta.4-full-release.ipa",
+          "size": 84760048,
+          "sha256": "9e71fe795137cb150e871ef58d629c9d07a0fa09321d8a9b97cd7a3102d81d7c",
+          "ipaBundleIdentifier": "com.nuvio.media",
+          "sourceAssetName": "nuvio-1.1.0-beta.4-full-release.ipa",
+          "releaseChannel": "beta",
+          "buildVersion": "162",
+          "localizedDescription": "> [!IMPORTANT]\r\n> **Beta builds are for testing purposes and may contain bugs, regressions, or unexpected issues.** If you prefer a reliable experience, we recommend staying on the **Stable** channel.\r\n\r\n- [feat(player): audio night mode on Android (#2809)](https://github.com/NuvioMedia/NuvioMobile/pull/2809) @kernexshadow  \r\n- [i18n: add French strings for audio sync and ASS styling, fix wording (#2783)](https://github.com/NuvioMedia/NuvioMobile/pull/2783) @SK-Gits  \r\n- [Add built-in Usenet sources on Android (#2725)](https://github.com/NuvioMedia/NuvioMobile/pull/2725) @kernexshadow  \r\n- de46440d fix(profiles): switch profiles behind a shared launch screen @tapframe  \r\n- [fix(ios): drop the libmpv option mpv does not have (#2803)](https://github.com/NuvioMedia/NuvioMobile/pull/2803) @WhiteGiso  \r\n- [i18n(vi): add audio_sync strings and update autosync toast + strings.xml (#2800)](https://github.com/NuvioMedia/NuvioMobile/pull/2800) @blueocean2308  \r\n- [fix(player): retry the ExoPlayer chapter read after a transient failure (#2799)](https://github.com/NuvioMedia/NuvioMobile/pull/2799) @kernexshadow  \r\n- [perf(subtitles): bump nuvio-libass to v0.0.15 (#2798)](https://github.com/NuvioMedia/NuvioMobile/pull/2798) @skoruppa  \r\n- [Update Hungarian translations (#2767)](https://github.com/NuvioMedia/NuvioMobile/pull/2767) @emgeje  \r\n- [i18n(el): sync the Greek locale with 1.1.0-beta.3 (downloads, Plex/Silo servers, playback fallback) (#2791)](https://github.com/NuvioMedia/NuvioMobile/pull/2791) @nosvasedis  \r\n- [feat(player): add audio-based subtitle sync fallback (#2732)](https://github.com/NuvioMedia/NuvioMobile/pull/2732) @DavidVamaiotu  \r\n- [Use shorter dates in Continue Watching and horizontal episode cards (#2782)](https://github.com/NuvioMedia/NuvioMobile/pull/2782) @skoruppa  \r\n- [Add a memory-only torrent cache option (#2781)](https://github.com/NuvioMedia/NuvioMobile/pull/2781) @skoruppa  \r\n- [perf(autosync): faster, more reliable embedded-subtitle sync across mobile (#2779)](https://github.com/NuvioMedia/NuvioMobile/pull/2779) @DavidVamaiotu  \r\n- [fix(debrid): match ampersand filename variants (#2768)](https://github.com/NuvioMedia/NuvioMobile/pull/2768) @ofers  \r\n- [perf(subtitles): render ASS with Laskco's libass fork (nuvio-libass v0.0.14) (#2764)](https://github.com/NuvioMedia/NuvioMobile/pull/2764) @skoruppa  \r\n- [fix(player): restore ASS styling and sizing (#2698)](https://github.com/NuvioMedia/NuvioMobile/pull/2698) @Laskco  \r\n- [fix(player): addon subtitles load when Nuvio's server is unreachable and auto-select when addons are slow (#2734)](https://github.com/NuvioMedia/NuvioMobile/pull/2734) @DavidVamaiotu"
+        },
         {
           "version": "1.1.0-beta.3",
           "date": "2026-11-24T04:39:03Z",
@@ -50653,7 +50937,7 @@
           "sourceAssetName": "nuvio-1.1.0-beta.3-full-release.ipa",
           "releaseChannel": "beta",
           "buildVersion": "161",
-          "localizedDescription": "> [!IMPORTANT]\r\n> **Beta builds are for testing purposes and may contain bugs, regressions, or unexpected issues.** If you prefer a reliable experience, we recommend staying on the **Stable** channel.\r\n\r\n- 4f11b15f fix(i18n): add missing traditional chinese import @tapframe  \r\n- [feat(player): show a format badge for styled subtitles instead of the codec (#2750)](https://github.com/NuvioMedia/NuvioMobile/pull/2750) @skoruppa  \r\n- [Update Media3 common and extractor AARs with NuvioTV MKV, DTS, and AV M2TS fixes (#2747)](https://github.com/NuvioMedia/NuvioMobile/pull/2747) @halibiram  \r\n- [i18n: use lowercase mpv in French strings (#2737)](https://github.com/NuvioMedia/NuvioMobile/pull/2737) @SK-Gits  \r\n- [fix(ui): prevent Arabic title wrapping in the details hero (#2735)](https://github.com/NuvioMedia/NuvioMobile/pull/2735) @i7xre  \r\n- c5a73772 fix(android): mark wifi as optional @tapframe  \r\n- c31c30e1 fix(player): ignore gesture insets for bottom controls on android @skoruppa  \r\n- 4baf886e fix(ios): keep downloads out of iCloud and computer backups @claude  \r\n- f81edc65 fix(debrid): match TorBox alternative-hash cache answers @WhiteGiso  \r\n- 103c5e07 fix(trakt): prevent unbounded library refresh queue @enricopro  \r\n- [Update Hungarian translations- #2341 (#2689)](https://github.com/NuvioMedia/NuvioMobile/pull/2689) @emgeje  \r\n- [i18n(he): add values-iw so the Hebrew translation loads on Android (#2720)](https://github.com/NuvioMedia/NuvioMobile/pull/2720) @Yosi-Brown  \r\n- [i18n(vi): update translations for strings.xml and strings_servers.xml (#2683)](https://github.com/NuvioMedia/NuvioMobile/pull/2683) @blueocean2308  \r\n- [feat(player): show addon's subtitle label in the subtitle list (#2714)](https://github.com/NuvioMedia/NuvioMobile/pull/2714) @skoruppa  \r\n- [i18n: add missing French strings for downloads, servers and tracking (#2687)](https://github.com/NuvioMedia/NuvioMobile/pull/2687) @SK-Gits  \r\n- [fix(android): raise subtitle font size maximum to 60sp (#2709)](https://github.com/NuvioMedia/NuvioMobile/pull/2709) @Joe00011  \r\n- [Translation improvements and adjustments for Slovak language (#2707)](https://github.com/NuvioMedia/NuvioMobile/pull/2707) @mmsw91  \r\n- [feat(i18n): sync Turkish localization with latest additions (#2706)](https://github.com/NuvioMedia/NuvioMobile/pull/2706) @stuntsnakee  \r\n- [fix(servers): keep Jellyfin and Emby sign-ins separate per profile (#2705)](https://github.com/NuvioMedia/NuvioMobile/pull/2705) @skoruppa  \r\n- [i18n(zh): Add chinese translation (#1973)](https://github.com/NuvioMedia/NuvioMobile/pull/1973) @raymondlo88  \r\n- [Update strings to Title Case for consistency with Discovery Page (#2696)](https://github.com/NuvioMedia/NuvioMobile/pull/2696) @ZXXII  \r\n- [fix(addons): cap android addon text responses (#2490)](https://github.com/NuvioMedia/NuvioMobile/pull/2490) @Hemanth-Yarlagadda  \r\n- [fix: restore declared series type at JS plugin invocation (#2080)](https://github.com/NuvioMedia/NuvioMobile/pull/2080) @WhiteGiso  \r\n- [i18n(es): fix mistranslated brand names and terminology, translate missing strings (#2033)](https://github.com/NuvioMedia/NuvioMobile/pull/2033) @Mangel-CC  \r\n- [fix(addons): skip cloud sync for guest sessions (#1846)](https://github.com/NuvioMedia/NuvioMobile/pull/1846) @ofers"
+          "localizedDescription": "No release notes."
         },
         {
           "version": "1.0.1",
@@ -51035,7 +51319,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Sideload with SideStore, AltStore, or TrollStore. iOS 15.5 or later.",
@@ -51408,7 +51692,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/software-iridium-b8778bc6-ecb4a63ea25d7b0f66715ef7a7cb1afd62a10d87-d1e9c02cfdc9.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Play Windows and console games on iPhone and iPad. Import games you own into one",
@@ -51802,7 +52086,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/StikDebug/StikPair/releases/download/v1.2.0/StikPair.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "A simple SwiftUI iOS app that creates a pairing file on-device, using iOS 27+ wireless pairing. Note: Requires iOS 27+.",
@@ -51861,7 +52145,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "An on-device debugger and developer toolbox for iOS versions 17.4+ powered by idevice. Note: Requires LocalDevVPN, cannot be natively used inside LiveContainer to enable JIT for the same LiveContainer.",
@@ -51956,7 +52240,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Leviidev/AetherPS4/releases/download/v1.0.1_release/AetherPS4-iOS.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "PS4 Emulator",
@@ -51998,7 +52282,7 @@
       "status": {
         "state": "broken",
         "checkedDownloadURL": "https://starforgejo.dev/projects/MeloNX/releases/download/2.7/MeloNX.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download did not return an IPA/TIPA package"
       },
       "tintColor": "#f8566f",
@@ -52073,7 +52357,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/dolphinios.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#007AFF",
@@ -52310,7 +52594,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/ipsx2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#1B1280",
@@ -52362,7 +52646,7 @@
       "name": "Xenios",
       "status": {
         "state": "update-error",
-        "checkedAt": "2026-11-28T14:46:53Z",
+        "checkedAt": "2026-11-29T14:50:32Z",
         "message": "Private updater: GitHub release upload returned HTTP 422."
       },
       "tintColor": "#FF5733",
@@ -52670,7 +52954,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "",
@@ -52803,7 +53087,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/minecraft/current.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#4B8B3B",
@@ -52859,7 +53143,7 @@
       "status": {
         "state": "update-error",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/sideinstaller-v2.1.0-5b69089fa88d.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Private updater: GitHub release upload returned HTTP 422."
       },
       "tintColor": "#FF2D55",
@@ -53401,7 +53685,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/YangJiiii/EnsWilde/releases/download/EnsWilde3.1.3/EnsWilde.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#FF9900",
@@ -53510,7 +53794,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/YangJiiii/3105/releases/download/v2.0/3105-2.0-build8-20260914-125906-unsigned.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#007AFF",
@@ -53629,7 +53913,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/jailbreakdotparty/PancakeStore/releases/download/1.3.1/PancakeStore_v1.3.1.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#E2B974",
@@ -53759,7 +54043,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/iOSv2.6.0/ARMSX2-iOS-2.6.0.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#1B1280",
@@ -53935,7 +54219,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/armsx2-nightly-Nightly-2026.11.20-73c26362521f.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#1B1280",
@@ -54238,7 +54522,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Baconium/JESSI/releases/download/1.1.2/JESSI.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#4A90E2",
@@ -54422,7 +54706,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/mond-development-9ad223103e7f.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "tintColor": "#000000",
@@ -54604,7 +54888,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://repo.ballermc.com/tubevault/YouTube_v21.38.2_YTPlus_v5.2.2_cracked%5Btg%40tubevault%5D.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Cracked by Zarzel (shinewake), updated by BallerMC to 21.36.6",
@@ -54676,7 +54960,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://repo.ballermc.com/tubevault/MaxMusic_2.4.1_9.45.2.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Mod by Mark02-2012",
@@ -54798,7 +55082,7 @@
       "status": {
         "state": "healthy",
         "checkedDownloadURL": "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/com-frontierdesign-videostar-e776c460/current.ipa",
-        "checkedAt": "2026-11-28T12:06:03Z",
+        "checkedAt": "2026-11-29T12:23:13Z",
         "message": "Download is available"
       },
       "subtitle": "Video Editor",
@@ -54831,7 +55115,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/muguet",
           "downloadURL": "https://github.com/c22dev/muguet",
           "size": 0
@@ -54854,7 +55138,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mianmuhammadse/nxnative",
           "downloadURL": "https://github.com/mianmuhammadse/nxnative",
           "size": 0
@@ -54877,7 +55161,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/herrtenma/tomodachi-life-ios",
           "downloadURL": "https://github.com/herrtenma/tomodachi-life-ios",
           "size": 0
@@ -54900,7 +55184,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/mush8",
           "downloadURL": "https://github.com/c22dev/mush8",
           "size": 0
@@ -54923,7 +55207,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/LNPANDY/NX2Apple",
           "downloadURL": "https://github.com/LNPANDY/NX2Apple",
           "size": 0
@@ -54946,7 +55230,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ly05010419/MacNativeGames",
           "downloadURL": "https://github.com/ly05010419/MacNativeGames",
           "size": 0
@@ -54969,7 +55253,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/seedds/nxnative",
           "downloadURL": "https://github.com/seedds/nxnative",
           "size": 0
@@ -54992,7 +55276,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/chrissotraidis/utp",
           "downloadURL": "https://github.com/chrissotraidis/utp",
           "size": 0
@@ -55015,7 +55299,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ThatGuyMcd/DKR-R",
           "downloadURL": "https://github.com/ThatGuyMcd/DKR-R",
           "size": 0
@@ -55038,7 +55322,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/plumber-racer-2",
           "downloadURL": "https://github.com/cheemu21/plumber-racer-2",
           "size": 0
@@ -55061,7 +55345,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mempage4k/glue5",
           "downloadURL": "https://github.com/mempage4k/glue5",
           "size": 0
@@ -55084,7 +55368,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/kid-with-sword-remake",
           "downloadURL": "https://github.com/cheemu21/kid-with-sword-remake",
           "size": 0
@@ -55107,7 +55391,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/dsi-hub/HookLink",
           "downloadURL": "https://github.com/dsi-hub/HookLink",
           "size": 0
@@ -55129,7 +55413,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/NightSightProductions/DOOM-Recomp",
           "downloadURL": "https://github.com/NightSightProductions/DOOM-Recomp",
           "size": 0
@@ -55151,7 +55435,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-11-28T18:04:25Z",
+          "date": "2026-11-29T17:48:35Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/Alextechgamer/bo2-ios",
           "downloadURL": "https://github.com/Alextechgamer/bo2-ios",
           "size": 0
