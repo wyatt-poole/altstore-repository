@@ -17,6 +17,12 @@
 "ok": true,
 "version": "2.6"
 },
+"https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.01-232/LemoNX-20261201-1723-mods232.ipa": {
+"build": "232",
+"bundle": "com.ltchipotle.LemoNX",
+"ok": true,
+"version": "2026.12.1"
+},
 "https://github.com/125hz/Tsubomi/releases/download/0.47.0/Tsubomi.ipa": {
 "build": "470",
 "bundle": "org.vita3k.experimental.ios",
@@ -46,6 +52,12 @@
 "bundle": "com.armsx3.ARMSX3",
 "ok": true,
 "version": "0.0.4"
+},
+"https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa": {
+"build": "13",
+"bundle": "com.armsx3.ARMSX3",
+"ok": true,
+"version": "0.0.5"
 },
 "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa": {
 "build": "2",
@@ -351,6 +363,12 @@
 "ok": true,
 "version": "3.1.3"
 },
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.4/Kazumi_ios_v3.1.4_no_sign.ipa": {
+"build": "30104",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.1.4"
+},
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
 "bundle": "com.kdt.livecontainer",
@@ -551,6 +569,48 @@
 "ok": true,
 "version": "0.46.0"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-aidoku-aidoku-c3112316-40e3311a597e2debfb1b530da63b883248a68a04-98ecc4e5da53.ipa": {
+"build": "2",
+"bundle": "app.aidoku.Aidoku",
+"ok": true,
+"version": "0.9.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/armsx2-nightly-Nightly-2026.12.02-5e8755158cc3.ipa": {
+"build": "261",
+"bundle": "com.armsx2.ios.nightly",
+"ok": true,
+"version": "2.6.1-nightly.20261202.0456"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/armsx2-stable-iOSv2.6.1-bc656ab8376e.ipa": {
+"build": "261",
+"bundle": "com.armsx2.ios",
+"ok": true,
+"version": "2.6.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-8eac0b0d6266886e0dd20cbaa2bf68ac97f3a46f-09aa026ab449.ipa": {
+"build": "20407",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.4.7"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-df4524a3aa26109d3ec8fd5ad36d748ead444989-a5f2a2f257e4.ipa": {
+"build": "0",
+"bundle": "org.jmillz269.neroli",
+"ok": true,
+"version": "df4524a"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/sideinstaller-v2.4.0-197548951227.ipa": {
+"build": "1",
+"bundle": "com.frizzlem.sideinstaller",
+"ok": true,
+"version": "2.4.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.3.5-build-12326-d5f30d9cf8d7.ipa": {
+"build": "12326",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.3.5"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-09d8f1ab279d40c38882e11adad1af01-65478f0f1dc4c469ec0d0035d46b4861197110c1-337e066ef4e6.ipa": {
 "build": "4",
 "bundle": "com.yihoooong.airliftsilence",
@@ -713,6 +773,12 @@
 "ok": true,
 "version": "2.2.0"
 },
+"https://github.com/XITRIX/iTorrent/releases/download/v2.3.0-1/iTorrent.ipa": {
+"build": "1",
+"bundle": "com.xitrix.iTorrent2",
+"ok": true,
+"version": "2.3.0"
+},
 "https://github.com/YangJiiii/3105/releases/download/v2.0/3105-2.0-build8-20260914-125906-unsigned.ipa": {
 "build": "8",
 "bundle": "com.apple.mobile.MobileHouseArrest",
@@ -773,6 +839,12 @@
 "ok": true,
 "version": "3.1.1"
 },
+"https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa": {
+"build": "2226",
+"bundle": "com.zephyr.breeze",
+"ok": true,
+"version": "3.1.2"
+},
 "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa": {
 "build": "180",
 "bundle": "com.willfaust.madeora",
@@ -797,6 +869,12 @@
 "ok": true,
 "version": "0.18.0"
 },
+"https://github.com/cartouche-app/Cartouche/releases/download/v0.19.0/Cartouche-0.19.0.ipa": {
+"build": "0.19.0",
+"bundle": "io.github.clabeuhtegrite.cartouche",
+"ok": true,
+"version": "0.19.0"
+},
 "https://github.com/celia-sh/Hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa": {
 "build": "45",
 "bundle": "sh.celia.hana",
@@ -814,6 +892,12 @@
 "bundle": "dev.bluewake.BlueWake",
 "ok": true,
 "version": "0.12.0"
+},
+"https://github.com/chrissotraidis/bluewake/releases/download/v0.13.0/BlueWake-v0.13.0-ios-unsigned.ipa": {
+"build": "15",
+"bundle": "dev.bluewake.BlueWake",
+"ok": true,
+"version": "0.13.0"
 },
 "https://github.com/chrissotraidis/etpad/releases/download/v0.1.1/ETPad-unsigned.ipa": {
 "build": "2",
@@ -843,6 +927,12 @@
 "ok": true,
 "version": "0.4.0"
 },
+"https://github.com/chrissotraidis/meleepad/releases/download/v0.4.1/MeleePad-v0.4.1-ios-unsigned.ipa": {
+"build": "47",
+"bundle": "com.meleepad.MeleePad",
+"ok": true,
+"version": "0.4.1"
+},
 "https://github.com/chrissotraidis/padmint/releases/download/v0.6.10/PadMint-ios-unsigned.ipa": {
 "bundle": "com.chrissotraidis.padmintlibrary",
 "ok": true
@@ -852,6 +942,12 @@
 "bundle": "com.chrissotraidis.padmintlibrary",
 "ok": true,
 "version": "0.6.11"
+},
+"https://github.com/chrissotraidis/padmint/releases/download/v0.6.12/PadMint-ios-unsigned.ipa": {
+"build": "18",
+"bundle": "com.chrissotraidis.padmintlibrary",
+"ok": true,
+"version": "0.6.12"
 },
 "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa": {
 "build": "1",
@@ -969,6 +1065,12 @@
 "ok": true,
 "version": "0.6.1"
 },
+"https://github.com/hseons/WQManager/releases/download/v0.6.2/WQManager-0.6.2.ipa": {
+"build": "8",
+"bundle": "mumu.pduola.WQManager",
+"ok": true,
+"version": "0.6.2"
+},
 "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa": {
 "build": "11140102",
 "bundle": "com.huami.gestultx",
@@ -1033,6 +1135,12 @@
 "ok": true,
 "version": "1.1"
 },
+"https://github.com/imxieyi/Kernarium/releases/download/andarium-1.2/Andarium-1.2-19.ipa": {
+"build": "19",
+"bundle": "com.imxieyi.andarium",
+"ok": true,
+"version": "1.2"
+},
 "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa": {
 "build": "59",
 "bundle": "dev.infinityf4p.tiebapure",
@@ -1065,6 +1173,12 @@
 },
 "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0-test1/Cyanide-1.40.0.ipa": {
 "build": "1040001",
+"bundle": "com.zeroxjf.ios-cyanide1",
+"ok": true,
+"version": "1.40.0"
+},
+"https://github.com/kolbicz/Cyanide/releases/download/v1.40.0-test3/Cyanide-1.40.0.ipa": {
+"build": "1040003",
 "bundle": "com.zeroxjf.ios-cyanide1",
 "ok": true,
 "version": "1.40.0"
@@ -1217,14 +1331,32 @@
 "ok": true,
 "version": "1.6.2"
 },
+"https://github.com/oledz-i/Hinoki/releases/download/v1.7.0/Hinoki-1.7.0.ipa": {
+"build": "330",
+"bundle": "org.vita3k.ios",
+"ok": true,
+"version": "1.7.0"
+},
 "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa": {
 "build": "6",
 "bundle": "com.amendez.crate",
 "ok": true,
 "version": "0.1.5"
 },
+"https://github.com/oneamendez/crate-ios/releases/download/v0.2.1/crate-unsigned.ipa": {
+"build": "8",
+"bundle": "com.amendez.crate",
+"ok": true,
+"version": "0.2.1"
+},
 "https://github.com/onlyknt/pziOS/releases/download/pziOS/pziOS-0.9.0-beta.5-b42.21.ipa": {
 "build": "4",
+"bundle": "com.knt.pzios",
+"ok": true,
+"version": "0.9.0"
+},
+"https://github.com/onlyknt/pziOS/releases/download/pziOS/pziOS-0.9.0-beta.6-b42.22.2.ipa": {
+"build": "6",
 "bundle": "com.knt.pzios",
 "ok": true,
 "version": "0.9.0"
@@ -1327,6 +1459,12 @@
 "ok": true,
 "version": "3.0.1"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.0.4/APP_3.0.4.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.0.4"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -1367,6 +1505,12 @@
 "ok": true,
 "version": "1.1.1"
 },
+"https://github.com/shopifygav222/horizon-pocket-edition-ios/releases/download/v1.1.3/HorizonPE-1.1.3.ipa": {
+"build": "347",
+"bundle": "dev.horizon.pocketedition",
+"ok": true,
+"version": "1.1.3"
+},
 "https://github.com/shplash/IPAID/releases/download/v2.0/IPAID-2.0.ipa": {
 "build": "112",
 "bundle": "com.shplash.ipaid",
@@ -1390,6 +1534,12 @@
 "bundle": "com.suversal.wrappin",
 "ok": true,
 "version": "1.0.18"
+},
+"https://github.com/swaggyP36000/TrollStore-IPAs/releases/download/07-17-2023/NineAnimator-1.3.0-3.ipa": {
+"build": "3",
+"bundle": "com.marcuszhou.NineAnimator",
+"ok": true,
+"version": "1.3.0"
 },
 "https://github.com/sytsu/Caterpillar/releases/download/v1.1/Caterpillar.ipa": {
 "build": "3",
@@ -1474,6 +1624,12 @@
 "version": "6.06.2"
 },
 "https://ipogo.app/download/ipogo-4.7.7.ipa": {
+"build": "2",
+"bundle": "com.nianticlabs.pokemongo",
+"ok": true,
+"version": "0.439.0"
+},
+"https://ipogo.app/download/ipogo-4.7.8.ipa": {
 "build": "2",
 "bundle": "com.nianticlabs.pokemongo",
 "ok": true,
