@@ -267,6 +267,12 @@
 "ok": true,
 "version": "6.5.5"
 },
+"https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios-beta/GameStream-unsigned.ipa": {
+"build": "938",
+"bundle": "com.gamestream.app",
+"ok": true,
+"version": "2.1.226"
+},
 "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios/GameStream-unsigned.ipa": {
 "build": "922",
 "bundle": "com.gamestream.app",
@@ -284,6 +290,12 @@
 "bundle": "dev.horizon.game",
 "ok": true,
 "version": "0.1.65"
+},
+"https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.8/Erosion_v1.0.8_Bilingual.ipa": {
+"build": "33",
+"bundle": "com.jbdotparty.Erosion",
+"ok": true,
+"version": "1.0.8"
 },
 "https://github.com/KoreanSeats1/Theft4/releases/download/v0.3.2/Theft4-0.3.2-144-ios-arm64.ipa": {
 "build": "144",
@@ -575,6 +587,18 @@
 "ok": true,
 "version": "0.9.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-d4f5309c64c94e4ea74bfcf1f0032d33-ec23253da44fd9f6ac39db172e20c57604627baf-c5c945df0692.ipa": {
+"build": "3.8.14",
+"bundle": "com.kdt.livecontainer",
+"ok": true,
+"version": "3.8.14"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-f2abe97caae34e08b24fc5f72e7db77f-ec23253da44fd9f6ac39db172e20c57604627baf-492b1c4fd13d.ipa": {
+"build": "3.8.14",
+"bundle": "com.kdt.livecontainer",
+"ok": true,
+"version": "3.8.14"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/armsx2-nightly-Nightly-2026.12.02-5e8755158cc3.ipa": {
 "build": "261",
 "bundle": "com.armsx2.ios.nightly",
@@ -586,6 +610,12 @@
 "bundle": "com.armsx2.ios",
 "ok": true,
 "version": "2.6.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-7154a568e80fa0e6c7d2f3d431afbc846c23a31a-8c0e2807091a.ipa": {
+"build": "20407",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.4.7"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-8eac0b0d6266886e0dd20cbaa2bf68ac97f3a46f-09aa026ab449.ipa": {
 "build": "20407",
@@ -779,6 +809,12 @@
 "ok": true,
 "version": "2.3.0"
 },
+"https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa": {
+"build": "1",
+"bundle": "com.beans.app",
+"ok": true,
+"version": "1.6.6"
+},
 "https://github.com/YangJiiii/3105/releases/download/v2.0/3105-2.0-build8-20260914-125906-unsigned.ipa": {
 "build": "8",
 "bundle": "com.apple.mobile.MobileHouseArrest",
@@ -803,6 +839,12 @@
 "ok": true,
 "version": "2.3.1"
 },
+"https://github.com/amiamii1983/iosdm/releases/download/v1.0/iosdm.ipa": {
+"build": "1",
+"bundle": "com.iosdm.downloader",
+"ok": true,
+"version": "1.0"
+},
 "https://github.com/andrewnakas/skate3-ios-setup/releases/download/v2.7.1/skate3.ipa": {
 "build": "2.7.1",
 "bundle": "com.nakas.skate3",
@@ -814,6 +856,12 @@
 "bundle": "dev.fnvshim.game",
 "ok": true,
 "version": "0.1"
+},
+"https://github.com/asac123/BrogueCE-1.15.1-zh-ios/releases/download/v1.15.1-ios-zh1/BrogueCE-1.15.1-zh-ios-unsigned.ipa": {
+"build": "1",
+"bundle": "com.broguece.ios-zh",
+"ok": true,
+"version": "1.15.1"
 },
 "https://github.com/bep1s69/nfsmw-ios/releases/download/v0.6.2/NFSMW.ipa": {
 "build": "13",
@@ -948,6 +996,12 @@
 "bundle": "com.chrissotraidis.padmintlibrary",
 "ok": true,
 "version": "0.6.12"
+},
+"https://github.com/chrissotraidis/padmint/releases/download/v0.6.13/PadMint-ios-unsigned.ipa": {
+"build": "19",
+"bundle": "com.chrissotraidis.padmintlibrary",
+"ok": true,
+"version": "0.6.13"
 },
 "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa": {
 "build": "1",
@@ -1153,6 +1207,12 @@
 "ok": true,
 "version": "21.47.6"
 },
+"https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_21.47.6.ipa": {
+"build": "21.47.6",
+"bundle": "com.google.ios.youtube",
+"ok": true,
+"version": "21.47.6"
+},
 "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa": {
 "build": "1",
 "bundle": "com.jbdotparty.Erosion",
@@ -1222,6 +1282,12 @@
 "bundle": "com.llayerlinux.LSX4RuntimeProbe",
 "ok": true,
 "version": "128.9934"
+},
+"https://github.com/marioparaschiv/unbound/releases/download/loader-latest/Unbound.ipa": {
+"build": "124114",
+"bundle": "com.hammerandchisel.discord",
+"ok": true,
+"version": "355.0_1.13.1"
 },
 "https://github.com/mcpebd/ipa-wo-hynis-jutsu/releases/download/v26.60/Minecraft-Hynis%2BHyniSwizzleFPS-26.60.ipa": {
 "build": "1.26.60.04",
@@ -1465,6 +1531,12 @@
 "ok": true,
 "version": "3.0.4"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.0.6/APP_3.0.6.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.0.6"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -1511,6 +1583,12 @@
 "ok": true,
 "version": "1.1.3"
 },
+"https://github.com/shopifygav222/horizon-pocket-edition-ios/releases/download/v1.1.4/HorizonPE-1.1.4.ipa": {
+"build": "357",
+"bundle": "dev.horizon.pocketedition",
+"ok": true,
+"version": "1.1.4"
+},
 "https://github.com/shplash/IPAID/releases/download/v2.0/IPAID-2.0.ipa": {
 "build": "112",
 "bundle": "com.shplash.ipaid",
@@ -1528,6 +1606,12 @@
 "bundle": "com.stossy11.MeloCafe",
 "ok": true,
 "version": "1.1"
+},
+"https://github.com/stremio-origin/ios/releases/download/v1.2.2/stremio-origin-ios-1.2.2.ipa": {
+"build": "10202",
+"bundle": "app.stremioorigin.ios",
+"ok": true,
+"version": "1.2.2"
 },
 "https://github.com/suversal/WrapPin/releases/download/v1.0.18/WrapPin-Standard-1.0.18-build61-unsigned.ipa": {
 "build": "61",
