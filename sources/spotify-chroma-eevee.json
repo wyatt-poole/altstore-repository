@@ -11,12 +11,22 @@
     {
       "bundleIdentifier": "com.spotify.client",
       "developerName": "Chroma",
-      "subtitle": "Chroma 1.2.0-beta.3 · Spotify 9.1.98",
+      "subtitle": "Chroma 1.1.0 · Spotify 9.1.98",
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/b5/1c/ceb51c33-0a63-56fb-db99-5d345728ae9e/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "1DB954",
       "category": "entertainment",
       "screenshots": [],
       "versions": [
+        {
+          "version": "9.1.98",
+          "buildVersion": "9.1.98.17",
+          "date": "2026-12-04T07:33:13Z",
+          "localizedDescription": "Spotify 9.1.98 + Chroma 1.1.0 + EeveeSpotify SideloadLabs/EeveeSpotifyReincarnated@7.5.1. Older Chroma: the newest (Chroma 1.2.0 for Spotify 9.2.4) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-spotify-9.1.98-build17/Spotify-Chroma-Eevee.ipa",
+          "size": 157771458,
+          "sha256": "601213f23b9db87ccf9b173c9be721d8fcfa62a7c5dc6bf04caa868f57f9e16d",
+          "minOSVersion": "16.1"
+        },
         {
           "version": "9.1.98",
           "buildVersion": "9.1.98.8",
@@ -42,14 +52,14 @@
         "entitlements": [],
         "privacy": {}
       },
-      "name": "Spotify + Chroma + Eevee (Chroma 1.2.0-beta.3)",
+      "name": "Spotify + Chroma + Eevee (Chroma 1.1.0)",
       "localizedDescription": "Spotify patched with Chroma (chroma.pw): shaders behind the player, word-by-word lyrics, lock-screen lyrics and more. EeveeSpotify is included. Rebuilt automatically when Chroma updates.",
       "version": "9.1.98",
-      "versionDate": "2026-11-28T08:13:07Z",
-      "versionDescription": "Spotify 9.1.98 + Chroma 1.2.0-beta.3 + EeveeSpotify SideloadLabs/EeveeSpotifyReincarnated@v7.5.0.",
-      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.2.0-beta.3-spotify-9.1.98/Spotify-Chroma-Eevee.ipa",
-      "size": 157200801,
-      "sha256": "8fec92d6a0424b7a404299f55325e726d2250c83c3e22a39fb25efabad115f5c"
+      "versionDate": "2026-12-04T07:33:13Z",
+      "versionDescription": "Spotify 9.1.98 + Chroma 1.1.0 + EeveeSpotify SideloadLabs/EeveeSpotifyReincarnated@7.5.1. Older Chroma: the newest (Chroma 1.2.0 for Spotify 9.2.4) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-spotify-9.1.98-build17/Spotify-Chroma-Eevee.ipa",
+      "size": 157771458,
+      "sha256": "601213f23b9db87ccf9b173c9be721d8fcfa62a7c5dc6bf04caa868f57f9e16d"
     }
   ],
   "news": []

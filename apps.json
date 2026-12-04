@@ -44,12 +44,22 @@
     {
       "bundleIdentifier": "com.spotify.client",
       "developerName": "Chroma",
-      "subtitle": "Chroma 1.2.0-beta.3 · Spotify 9.1.98",
+      "subtitle": "Chroma 1.1.0 · Spotify 9.1.98",
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/b5/1c/ceb51c33-0a63-56fb-db99-5d345728ae9e/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "1DB954",
       "category": "entertainment",
       "screenshots": [],
       "versions": [
+        {
+          "version": "9.1.98",
+          "buildVersion": "9.1.98.17",
+          "date": "2026-12-04T07:33:13Z",
+          "localizedDescription": "Spotify 9.1.98 + Chroma 1.1.0. Older Chroma: the newest (Chroma 1.2.0 for Spotify 9.2.4) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-spotify-9.1.98-build17/Spotify-Chroma.ipa",
+          "size": 156294923,
+          "sha256": "0711954516895627b2abcceaad8e260b268ccf04066597dcf18706f75b688246",
+          "minOSVersion": "16.1"
+        },
         {
           "version": "9.1.98",
           "buildVersion": "9.1.98.8",
@@ -69,30 +79,20 @@
           "size": 177460059,
           "sha256": "734da85bf0e0f8b7fd8e7660f2c18f3e462a546701a46d9e59428036de8d8164",
           "minOSVersion": "16.1"
-        },
-        {
-          "version": "9.1.90",
-          "buildVersion": "9.1.90.3",
-          "date": "2026-11-28T00:44:04Z",
-          "localizedDescription": "Spotify 9.1.90 + Chroma 1.1.0-beta.2 + Watch app. Older Chroma: the newest (Chroma 1.2.0-beta.3 for Spotify 9.1.98) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
-          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-beta.2-spotify-9.1.90/Spotify-Chroma-Watch.ipa",
-          "size": 164328367,
-          "sha256": "08caff89d5fba09560be0f6921672943d953fe6ac72c9070693bee641f32e37b",
-          "minOSVersion": "16.1"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
       },
-      "name": "Spotify + Chroma (Chroma 1.2.0-beta.3)",
+      "name": "Spotify + Chroma (Chroma 1.1.0)",
       "localizedDescription": "Spotify patched with Chroma (chroma.pw): shaders behind the player, word-by-word lyrics, lock-screen lyrics and more. Rebuilt automatically when Chroma updates.",
       "version": "9.1.98",
-      "versionDate": "2026-11-28T08:13:07Z",
-      "versionDescription": "Spotify 9.1.98 + Chroma 1.2.0-beta.3.",
-      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.2.0-beta.3-spotify-9.1.98/Spotify-Chroma.ipa",
-      "size": 156129756,
-      "sha256": "40440ed3f33f029bf81f9695a5c3d4884d3d958f5138c0e60c133ca12ed3a6ca"
+      "versionDate": "2026-12-04T07:33:13Z",
+      "versionDescription": "Spotify 9.1.98 + Chroma 1.1.0. Older Chroma: the newest (Chroma 1.2.0 for Spotify 9.2.4) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-spotify-9.1.98-build17/Spotify-Chroma.ipa",
+      "size": 156294923,
+      "sha256": "0711954516895627b2abcceaad8e260b268ccf04066597dcf18706f75b688246"
     }
   ],
   "news": []
