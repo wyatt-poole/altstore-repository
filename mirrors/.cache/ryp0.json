@@ -267,6 +267,12 @@
 "ok": true,
 "version": "6.5.5"
 },
+"https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/GameStream-unsigned.ipa": {
+"build": "938",
+"bundle": "com.gamestream.app",
+"ok": true,
+"version": "2.1.226"
+},
 "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios-beta/GameStream-unsigned.ipa": {
 "build": "938",
 "bundle": "com.gamestream.app",
@@ -380,6 +386,12 @@
 "bundle": "com.linkpass.kazumi",
 "ok": true,
 "version": "3.1.4"
+},
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.5/Kazumi_ios_v3.1.5_no_sign.ipa": {
+"build": "30105",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.1.5"
 },
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
@@ -587,7 +599,19 @@
 "ok": true,
 "version": "0.9.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-d4f5309c64c94e4ea74bfcf1f0032d33-d1d40a318a93849938d82428c93941da7751b1e5-480cc8bfb700.ipa": {
+"build": "3.8.14",
+"bundle": "com.kdt.livecontainer",
+"ok": true,
+"version": "3.8.14"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-d4f5309c64c94e4ea74bfcf1f0032d33-ec23253da44fd9f6ac39db172e20c57604627baf-c5c945df0692.ipa": {
+"build": "3.8.14",
+"bundle": "com.kdt.livecontainer",
+"ok": true,
+"version": "3.8.14"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-f2abe97caae34e08b24fc5f72e7db77f-d1d40a318a93849938d82428c93941da7751b1e5-f4156f58eb24.ipa": {
 "build": "3.8.14",
 "bundle": "com.kdt.livecontainer",
 "ok": true,
@@ -623,6 +647,24 @@
 "ok": true,
 "version": "2.4.7"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-9a6ea95989f43ecce0b498ef7645afb939cfe834-69140ed7a4f7.ipa": {
+"build": "20407",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.4.7"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-8626e5db6200db4e70c0ff2cdbd9a479-00538721cd181e6bec5adda48ba1a7a40a759d43-c77cdaef9c46.ipa": {
+"build": "13",
+"bundle": "com.armsx3.ARMSX3",
+"ok": true,
+"version": "0.0.5"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-9452be9542b601f10cb20703c887b1e7-0e405cbffda16b5d176ee51b2f626d503b219d82-d324455a7436.ipa": {
+"build": "3",
+"bundle": "com.chrissotraidis.openttdpad",
+"ok": true,
+"version": "0.2.1"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-df4524a3aa26109d3ec8fd5ad36d748ead444989-a5f2a2f257e4.ipa": {
 "build": "0",
 "bundle": "org.jmillz269.neroli",
@@ -634,6 +676,12 @@
 "bundle": "com.frizzlem.sideinstaller",
 "ok": true,
 "version": "2.4.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/sideinstaller-v2.4.1-620a204073f9.ipa": {
+"build": "1",
+"bundle": "com.frizzlem.sideinstaller",
+"ok": true,
+"version": "2.4.1"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.3.5-build-12326-d5f30d9cf8d7.ipa": {
 "build": "12326",
@@ -1003,6 +1051,12 @@
 "ok": true,
 "version": "0.6.13"
 },
+"https://github.com/chrissotraidis/padmint/releases/download/v0.6.14/PadMint-ios-unsigned.ipa": {
+"build": "20",
+"bundle": "com.chrissotraidis.padmintlibrary",
+"ok": true,
+"version": "0.6.14"
+},
 "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa": {
 "build": "1",
 "bundle": "thewonderofyou.Feather",
@@ -1062,6 +1116,12 @@
 "bundle": "me.ssus.placard",
 "ok": true,
 "version": "2.0.3"
+},
+"https://github.com/fslalhaitham-crypto/harbor-on-ios-/releases/download/3rdrelease/Harbor.2.ipa": {
+"build": "1.0.4",
+"bundle": "app.harbor.ios",
+"ok": true,
+"version": "1.0.4"
 },
 "https://github.com/g8row/PhotosBackup/releases/download/0.4.1/PhotosBackup.ipa": {
 "build": "18",
@@ -1283,6 +1343,12 @@
 "ok": true,
 "version": "128.9934"
 },
+"https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9954/LSX4-JIT-128.9954.ipa": {
+"build": "128.9954",
+"bundle": "com.llayerlinux.LSX4RuntimeProbe",
+"ok": true,
+"version": "128.9954"
+},
 "https://github.com/marioparaschiv/unbound/releases/download/loader-latest/Unbound.ipa": {
 "build": "124114",
 "bundle": "com.hammerandchisel.discord",
@@ -1391,6 +1457,12 @@
 "ok": true,
 "version": "0.11.16"
 },
+"https://github.com/nathanialf/ico-pc/releases/download/v0.12.0/ico-pc-v0.12.0-ios-unsigned.ipa": {
+"build": "0.12.0",
+"bundle": "com.defnf.icopc",
+"ok": true,
+"version": "0.12.0"
+},
 "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa": {
 "build": "304",
 "bundle": "org.vita3k.ios",
@@ -1402,6 +1474,12 @@
 "bundle": "org.vita3k.ios",
 "ok": true,
 "version": "1.7.0"
+},
+"https://github.com/oledz-i/Hinoki/releases/download/v1.7.1/Hinoki-1.7.1.ipa": {
+"build": "360",
+"bundle": "org.vita3k.ios",
+"ok": true,
+"version": "1.7.1"
 },
 "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa": {
 "build": "6",
@@ -1537,6 +1615,12 @@
 "ok": true,
 "version": "3.0.6"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.0.7/APP_3.0.7.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.0.7"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -1631,6 +1715,12 @@
 "ok": true,
 "version": "1.1"
 },
+"https://github.com/thebcd69/bcd-games/releases/download/v0.1.1000/BCD.ipa": {
+"build": "1000",
+"bundle": "com.thebcd69.bcd",
+"ok": true,
+"version": "0.1.1000"
+},
 "https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa": {
 "build": "721",
 "bundle": "com.thebcd69.bcd",
@@ -1719,6 +1809,12 @@
 "ok": true,
 "version": "0.439.0"
 },
+"https://ipogo.app/download/ipogo-4.7.9.ipa": {
+"build": "2",
+"bundle": "com.nianticlabs.pokemongo",
+"ok": true,
+"version": "0.439.0"
+},
 "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/com-animecloud-rm-aae34788/current.ipa": {
 "build": "1",
 "bundle": "com.animecloud.rm",
@@ -1765,6 +1861,12 @@
 "bundle": null,
 "ok": true
 },
+"https://repo.getzeus.app/assets/apps/zcontainer/zContainer-1.6-16.ipa": {
+"build": "16",
+"bundle": "app.reiko.zcontainer",
+"ok": true,
+"version": "1.6"
+},
 "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.4-23.ipa": {
 "bundle": null,
 "ok": true
@@ -1774,6 +1876,12 @@
 "bundle": "app.reiko.zeus",
 "ok": true,
 "version": "3.5"
+},
+"https://repo.getzeus.app/assets/apps/zeus/Zeus-3.6-25.ipa": {
+"build": "25",
+"bundle": "app.reiko.zeus",
+"ok": true,
+"version": "3.6"
 },
 "https://starforgejo.dev/projects/MeloNX/releases/download/2.7/MeloNX.ipa": {
 "bundle": null,
