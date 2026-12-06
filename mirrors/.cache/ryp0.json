@@ -417,6 +417,12 @@
 "ok": true,
 "version": "3.1.6"
 },
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.7/Kazumi_ios_v3.1.7_no_sign.ipa": {
+"build": "30107",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.1.7"
+},
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
 "bundle": "com.kdt.livecontainer",
@@ -573,6 +579,12 @@
 "ok": true,
 "version": "1.7.0"
 },
+"https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.1/MiniWatts-unsigned.ipa": {
+"build": "23",
+"bundle": "org.zhaohe.MiniWatts",
+"ok": true,
+"version": "1.7.1"
+},
 "https://github.com/Reukix/Reloc/releases/download/v1.0.4/Reloc.ipa": {
 "bundle": "dev.reloc.ios",
 "ok": true
@@ -695,7 +707,19 @@
 "ok": true,
 "version": "2.4.7"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-e041ccd0bcaa0375c9a2acddea0e7026d6b77277-9632d8825ed5.ipa": {
+"build": "20408",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.4.8"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-8626e5db6200db4e70c0ff2cdbd9a479-00538721cd181e6bec5adda48ba1a7a40a759d43-c77cdaef9c46.ipa": {
+"build": "13",
+"bundle": "com.armsx3.ARMSX3",
+"ok": true,
+"version": "0.0.5"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-8626e5db6200db4e70c0ff2cdbd9a479-7473ffc7f8d76ad58b5918361b7d5263ebbff16e-269d6028f665.ipa": {
 "build": "13",
 "bundle": "com.armsx3.ARMSX3",
 "ok": true,
@@ -712,6 +736,18 @@
 "bundle": "com.chrissotraidis.openttdpad",
 "ok": true,
 "version": "0.2.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-a1255b6935dfb53d078e4968cad0b510-350e5c33886946707912d23804814d51e235d648-57587937800b.ipa": {
+"build": "1",
+"bundle": "dev.dios.dishonored",
+"ok": true,
+"version": "0.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-471591c47a4e18a61ae0c2c0b86236fc47cb9305-7bdfa5e184af.ipa": {
+"build": "0",
+"bundle": "org.jmillz269.neroli",
+"ok": true,
+"version": "471591c"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-49f6c0d1606abc7ad1025d670f8f8a7e0e9b3cf2-963a3bec7862.ipa": {
 "build": "0",
@@ -995,6 +1031,12 @@
 "ok": true,
 "version": "3.1.2"
 },
+"https://github.com/breeze-project-org/Breeze/releases/download/v3.1.3/Breeze-iOS-v3.1.3.ipa": {
+"build": "2226",
+"bundle": "com.zephyr.breeze",
+"ok": true,
+"version": "3.1.3"
+},
 "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa": {
 "build": "180",
 "bundle": "com.willfaust.madeora",
@@ -1223,6 +1265,12 @@
 "ok": true,
 "version": "1.2.0"
 },
+"https://github.com/henrywizzrd/zyx/releases/download/v1.3.0/Zyx-unsigned.ipa": {
+"build": "355",
+"bundle": "com.henrywizzrd.zyx",
+"ok": true,
+"version": "1.3.0"
+},
 "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-iOS-v1.20.4.ipa": {
 "build": "1.20.4",
 "bundle": "org.ppsspp.ppsspp",
@@ -1292,6 +1340,12 @@
 "bundle": "com.t4mag0.vidgrab",
 "ok": true,
 "version": "1.3.6c"
+},
+"https://github.com/ibuhs/Lintra/releases/download/v1.5/Lintra-v1.5-SideStore.ipa": {
+"build": "12",
+"bundle": "com.kc.ibuhs.ubuntuios",
+"ok": true,
+"version": "1.5"
 },
 "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa": {
 "build": "1",
@@ -1493,6 +1547,12 @@
 "ok": true,
 "version": "0.23.3"
 },
+"https://github.com/minh-ton/reynard-browser/releases/download/0.24.2/Reynard-Jailbroken.ipa": {
+"build": "d9ef102",
+"bundle": "com.minh-ton.Reynard",
+"ok": true,
+"version": "0.24.2"
+},
 "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa": {
 "build": "13",
 "bundle": "com.mirazbakis.altload",
@@ -1558,6 +1618,12 @@
 "bundle": "org.vita3k.ios",
 "ok": true,
 "version": "1.7.1"
+},
+"https://github.com/oledz-i/Hinoki/releases/download/v2.0.0/Hinoki-2.0.0.ipa": {
+"build": "407",
+"bundle": "org.vita3k.ios",
+"ok": true,
+"version": "2.0.0"
 },
 "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa": {
 "build": "6",
@@ -1698,6 +1764,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.0.7"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.0.8/APP_3.0.8.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.0.8"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
@@ -1950,6 +2022,12 @@
 "bundle": "app.reiko.zcontainer",
 "ok": true,
 "version": "1.7"
+},
+"https://repo.getzeus.app/assets/apps/zcontainer/zContainer-2.0-19.ipa": {
+"build": "19",
+"bundle": "app.reiko.zcontainer",
+"ok": true,
+"version": "2.0"
 },
 "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.4-23.ipa": {
 "bundle": null,
