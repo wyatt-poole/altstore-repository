@@ -43,9 +43,9 @@ The source shows the Chroma version in the app's name (e.g. *Spotify + Chroma (C
 
 | | |
 |---|---|
-| **Spotify version** | 9.1.98 |
-| **Chroma version** | 1.1.0 |
-| **Spotify last built** | December 4, 2026 |
+| **Spotify version** | 9.2.4 |
+| **Chroma version** | 1.2.0 |
+| **Spotify last built** | December 6, 2026 |
 
 ---
 
