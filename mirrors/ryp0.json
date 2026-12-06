@@ -1136,7 +1136,35 @@
       "category": "EMU",
       "versions": [
         {
-          "version": "471591c",
+          "version": "1.2.1",
+          "date": "2026-12-06T18:20:14Z",
+          "downloadURL": "https://github.com/JMillz269/Neroli/releases/download/1.2.1/Neroli-1.2.1.ipa",
+          "upstreamAssetURL": "https://github.com/JMillz269/Neroli/releases/download/1.2.1/Neroli-1.2.1.ipa",
+          "size": 12494921,
+          "sha256": "4ce01bbeb70105cc604b86229bb4f060d0e0ece7620cbb06393d2a3610fc2013",
+          "ipaBundleIdentifier": "org.jmillz269.neroli",
+          "sourceAssetName": "Neroli-1.2.1.ipa",
+          "releaseChannel": "prerelease",
+          "buildVersion": "1.2.1",
+          "sourceAppName": "Neroli",
+          "localizedDescription": "## Neroli 1.2.1\r\n\r\n### Highlights\r\n- **MetalFX Temporal upscaling.** New Upscaling option that renders the top screen's 3D at the internal resolution and upscales it to the screen with MetalFX, using the game's own depth and motion. Sharper than spatial upscaling at the same cost.\r\n- **Temporal Anti-Aliasing.** Smooths jagged edges and shimmering lines on the top screen's 3D with MetalFX. Text and HUDs are left untouched. New **TAA Sharpening** slider (50% by default), also available per game.\r\n- **Game Motion Vectors for frame generation.** MetalFX frame interpolation can now use how the game's 3D actually moved, instead of guessing from the picture. That means far less smearing on characters and edges. It works with hardware shaders and MSAA.\r\n- **Much better frame generation.**\r\n  - Text boxes, menus and HUDs no longer get scrambled.\r\n  - It keeps going through hitches.\r\n  - It restarts cleanly when the screen layout changes.\r\n  - It has sharper frames.\r\n  - New **Game Depth** and **Optical Flow Motion** options for MetalFX interpolation (optical flow covers 2D games and the bottom screen).\r\n- **Restart** in the ⋯ menu restarts the game (it asks first).\r\n- **Export and import** save states, and game saves as a ZIP file.\r\n\r\n### Performance\r\n- **Fastmem** (on by default): with JIT, the CPU reads and writes game memory directly, saving CPU time in CPU-heavy games.\r\n- **Code Warm-Up** (formerly JIT Warm-Up) now works without JIT too, preparing code ahead of time for the interpreter.\r\n- **Faster interpreter without JIT:** tail-call dispatch, a bigger block cache, cheaper handling of new code, and code decoded ahead of time.\r\n- **Defer Clears** (on by default): fewer GPU render passes, so less memory traffic and heat.\r\n- **Early Pixel Discard** (on by default): skips lighting work for invisible pixels of grass, leaves and smoke.\r\n- No anisotropic filtering on alpha-tested draws (a big saving on grass-heavy scenes).\r\n- Fewer shader variants (from Azahar): draws that differ only in lighting or color-combiner settings now share one shader, so fewer new shaders are compiled while you play.\r\n- Faster software vertex processing (a vertex cache).\r\n- Large textures are decoded, games are compressed, and preloaded games are decompressed on multiple threads.\r\n- Save states are compressed and written in the background.\r\n- The app is built with ThinLTO.\r\n\r\n### Interface\r\n- **RAM in the performance overlay:** how much memory is used and how much iOS still allows.\r\n- Graphics and per-game settings have been reorganized, with a Diagnostics section.\r\n- Game Info shows the game's size.\r\n- Fast W-Buffer Depth, Fastmem and Defer Clears are no longer marked experimental.\r\n\r\n### Graphics & emulation fixes from Azahar\r\n- **Viewport wrap:** 3D that runs past the edge of the 3DS's drawing area now wraps around to the other side like on hardware, instead of being cut off.\r\n- **SEGA 3D Classics** (3D Out Run, 3D Space Harrier, 3D After Burner II, 3D Super Hang-On, 3D Thunder Blade, 3D Galaxy Force II, 3D Power Drift and the collections): colors are now cut to the exact bits the 3DS keeps, and 16-bit color buffers are converted correctly, fixing wrong colors in these games.\r\n- **Audio stops while paused**, instead of only being muted.\r\n- CIA installation fixes.\r\n- App jumps keep their parameters across a reboot.\r\n- Software renderer: fixed an out-of-bounds read in procedural textures.\r\n\r\n### Fixes\r\n- Pokémon X/Y: character models no longer flicker with TAA or temporal upscaling on.\r\n- Game hacks that force accurate multiplication now take effect.\r\n- Save states still work after reinstalling the app.\r\n\r\n### Removed\r\n- The *W-Buffer Depth: Vertices Only* option. It caused visual glitches in games.\r\n\r\n### Notes\r\n- The shader cache rebuilds once per game on the first run of this version, so expect some stutter the first time, then it loads normally.\r\n- Fastmem, Defer Clears, Early Pixel Discard and Code Warm-Up are turned on once at the first launch of this ve"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06T17:53:45Z",
+          "downloadURL": "https://github.com/JMillz269/Neroli/releases/download/1.2.0/Neroli-1.2.0.ipa",
+          "upstreamAssetURL": "https://github.com/JMillz269/Neroli/releases/download/1.2.0/Neroli-1.2.0.ipa",
+          "size": 12281603,
+          "sha256": "c537c8769adf21d3cec2ab9d7ffc6b31e974fe9ceedecb04c42bd8995ff31c5a",
+          "ipaBundleIdentifier": "org.jmillz269.neroli",
+          "sourceAssetName": "Neroli-1.2.0.ipa",
+          "releaseChannel": "release",
+          "buildVersion": "1.2.0",
+          "sourceAppName": "Neroli",
+          "localizedDescription": "No release notes."
+        },
+        {
+          "version": "471591c47a4e18a61ae0c2c0b86236fc47cb9305",
           "date": "2026-12-06T16:00:13Z",
           "downloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-471591c47a4e18a61ae0c2c0b86236fc47cb9305-7bdfa5e184af.ipa",
           "size": 12503747,
@@ -1455,9 +1483,9 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-471591c47a4e18a61ae0c2c0b86236fc47cb9305-7bdfa5e184af.ipa",
-        "checkedAt": "2026-12-06T16:29:33Z",
-        "message": "Updated by private automation"
+        "checkedAt": "2026-12-06T18:25:13Z",
+        "checkedDownloadURL": "https://github.com/JMillz269/Neroli/releases/download/1.2.1/Neroli-1.2.1.ipa",
+        "message": "Updated after package verification"
       },
       "importSource": {
         "method": "github",
@@ -2381,7 +2409,21 @@
       "category": "Games",
       "versions": [
         {
-          "version": "2.1.226",
+          "version": "2.1.239",
+          "date": "2026-12-06T18:21:33Z",
+          "downloadURL": "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/Arcveil-unsigned.ipa",
+          "size": 24792293,
+          "sha256": "ddb4c116cd28b9844a08aed6a86610aebc3f5c79bf3dedc05e985fe2d8bcd427",
+          "upstreamAssetURL": "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/Arcveil-unsigned.ipa",
+          "sourceAssetName": "Arcveil-unsigned.ipa",
+          "sourceAppName": "Arcveil",
+          "ipaBundleIdentifier": "com.gamestream.app",
+          "releaseChannel": "beta",
+          "buildVersion": "961",
+          "localizedDescription": "## iOS Beta 2.1.226 (build 938)\n\n**This is a beta build.** It is published to the beta channel only and does not replace any stable release.\n\n### Changes\n\n- Beta: restore Better xCloud legacy player integration (#54) (f789145)\n\n### Detailed changelog\n\nThe stream starts and keeps running, the account stays signed in, and the\napp has been made to work in the orientation and with the hands it is\nactually used with.\n\n### Streaming\n\n- The session is negotiated on `play.xbox.com`, where the player lives,\n  so the stream finds the token it needs and starts. It launches from\n  `play.xbox.com/play/launch/…`, presses Xbox's own \"Play with cloud\"\n  button, and answers the controller gate with \"Connect later\".\n- The session is asked for the resolution, the bitrate ceiling and\n  hardware decoding where the service reads them, so \"use less data on a\n  cellular connection\" and \"prefer H.265\" work whether or not the\n  enhancement script is installed.\n- The cloud servers the account can be served by are shown before a game\n  starts, with the ping measured live and the queue as it was last time,\n  and the one that is picked is the one the session is created against.\n- A title that is in the cloud but not yet in the catalogue can be\n  started by its product id, and the catalogue is read from Xbox's own\n  pages as well as the subscription feed.\n- The page is given a gamepad it can see: the app mirrors the attached\n  controller into it, so the game stops asking for one and the buttons,\n  sticks and triggers arrive in the game.\n- The session is asked for HEVC, for the GPU rather than the processor,\n  and for the on-screen controls, in the request the server reads.\n- Better xCloud's menu opens with a tab selected and is styled to match\n  the app; its fullscreen prompt is answered for you.\n- The diagnostics log records what the page itself reports: its address,\n  whether it believes it is a standalone app, the buttons and dialogs it\n  has, and the state of every video element.\n\n### Interface\n\n- The player works sideways: the launch screen shrinks and scrolls so\n  Cancel is always reachable, and the controls are two rows on a phone\n  held upright.\n- Settings has a grid of categories instead of a scroller, and every\n  switch, picker and heading carries an icon.\n- The Library opens on what you have, with the time the queue will take,\n  and the shelf in use kept in view.\n- Touch targets are at least forty-four points, and what a picture means\n  is said aloud.\n\n### Fixed\n\n- The launch failed with Xbox's own \"Something went wrong\" page. Two\n  fields had been added to the session request that the service does not\n  have, and it answered with an error. The resolution is asked for where\n  the service reads it, and the bitrate is written into the session\n  description, which is the only place it is decided.\n- A request made as an object lost its own headers, and one made with\n  XMLHttpRequest was rewritten with an address that was not in scope - so\n  the settings that ask the session for touch input, for hardware decoding\n  and for a resolution were quietly doing nothing.\n- The controller's sticks were upside down, and the trigger was always\n  full. The stick can also be turned over, or used as the direction pad,\n  from the settings.\n- The rumble went to the virtual pad the enhancement script makes for\n  mouse and keyboard, which has no motors, so the controller stayed still.\n- The app no longer signs you out when a check runs too early or fails.\n- A cancelled catalogue refresh is no longer logged as a failure.\n- A game taken off the queue and never started goes back on the queue.\n- The recorder says what went wrong instead of writing an empty clip.\n- Long game names, favourite tiles and the search spinner say what they\n  are.\n\n### Performance\n\n- The page stops looking for the video once the game is playing, and\n  reads itself half as often.\n- The launch screen draws a lighter blur, less often, and the log no\n  longer fills the disk.\n\n### Appearance\n\n- Seven b"
+        },
+        {
+          "version": "latest-ios-beta",
           "date": "2026-12-06T17:22:19Z",
           "downloadURL": "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/GameStream-unsigned.ipa",
           "size": 23941868,
@@ -2391,8 +2433,8 @@
           "sourceAppName": "Arcveil",
           "ipaBundleIdentifier": "com.gamestream.app",
           "releaseChannel": "beta",
-          "buildVersion": "938",
-          "localizedDescription": "## iOS Beta 2.1.226 (build 938)\n\n**This is a beta build.** It is published to the beta channel only and does not replace any stable release.\n\n### Changes\n\n- Beta: restore Better xCloud legacy player integration (#54) (f789145)\n\n### Detailed changelog\n\nThe stream starts and keeps running, the account stays signed in, and the\napp has been made to work in the orientation and with the hands it is\nactually used with.\n\n### Streaming\n\n- The session is negotiated on `play.xbox.com`, where the player lives,\n  so the stream finds the token it needs and starts. It launches from\n  `play.xbox.com/play/launch/…`, presses Xbox's own \"Play with cloud\"\n  button, and answers the controller gate with \"Connect later\".\n- The session is asked for the resolution, the bitrate ceiling and\n  hardware decoding where the service reads them, so \"use less data on a\n  cellular connection\" and \"prefer H.265\" work whether or not the\n  enhancement script is installed.\n- The cloud servers the account can be served by are shown before a game\n  starts, with the ping measured live and the queue as it was last time,\n  and the one that is picked is the one the session is created against.\n- A title that is in the cloud but not yet in the catalogue can be\n  started by its product id, and the catalogue is read from Xbox's own\n  pages as well as the subscription feed.\n- The page is given a gamepad it can see: the app mirrors the attached\n  controller into it, so the game stops asking for one and the buttons,\n  sticks and triggers arrive in the game.\n- The session is asked for HEVC, for the GPU rather than the processor,\n  and for the on-screen controls, in the request the server reads.\n- Better xCloud's menu opens with a tab selected and is styled to match\n  the app; its fullscreen prompt is answered for you.\n- The diagnostics log records what the page itself reports: its address,\n  whether it believes it is a standalone app, the buttons and dialogs it\n  has, and the state of every video element.\n\n### Interface\n\n- The player works sideways: the launch screen shrinks and scrolls so\n  Cancel is always reachable, and the controls are two rows on a phone\n  held upright.\n- Settings has a grid of categories instead of a scroller, and every\n  switch, picker and heading carries an icon.\n- The Library opens on what you have, with the time the queue will take,\n  and the shelf in use kept in view.\n- Touch targets are at least forty-four points, and what a picture means\n  is said aloud.\n\n### Fixed\n\n- The launch failed with Xbox's own \"Something went wrong\" page. Two\n  fields had been added to the session request that the service does not\n  have, and it answered with an error. The resolution is asked for where\n  the service reads it, and the bitrate is written into the session\n  description, which is the only place it is decided.\n- A request made as an object lost its own headers, and one made with\n  XMLHttpRequest was rewritten with an address that was not in scope - so\n  the settings that ask the session for touch input, for hardware decoding\n  and for a resolution were quietly doing nothing.\n- The controller's sticks were upside down, and the trigger was always\n  full. The stick can also be turned over, or used as the direction pad,\n  from the settings.\n- The rumble went to the virtual pad the enhancement script makes for\n  mouse and keyboard, which has no motors, so the controller stayed still.\n- The app no longer signs you out when a check runs too early or fails.\n- A cancelled catalogue refresh is no longer logged as a failure.\n- A game taken off the queue and never started goes back on the queue.\n- The recorder says what went wrong instead of writing an empty clip.\n- Long game names, favourite tiles and the search spinner say what they\n  are.\n\n### Performance\n\n- The page stops looking for the video once the game is playing, and\n  reads itself half as often.\n- The launch screen draws a lighter blur, less often, and the log no\n  longer fills the disk.\n\n### Appearance\n\n- Seven b"
+          "buildVersion": "957",
+          "localizedDescription": "No release notes."
         },
         {
           "version": "latest-ios-beta",
@@ -2443,8 +2485,8 @@
       "appType": "Daily Update",
       "status": {
         "state": "healthy",
-        "checkedDownloadURL": "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/GameStream-unsigned.ipa",
-        "checkedAt": "2026-12-06T17:24:06Z",
+        "checkedDownloadURL": "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/Arcveil-unsigned.ipa",
+        "checkedAt": "2026-12-06T18:24:19Z",
         "message": "Updated by private automation"
       },
       "importSource": {
@@ -16229,7 +16271,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ztby/terminal_worse",
           "downloadURL": "https://github.com/ztby/terminal_worse",
           "size": 0
@@ -57773,7 +57815,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/muguet",
           "downloadURL": "https://github.com/c22dev/muguet",
           "size": 0
@@ -57796,7 +57838,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mianmuhammadse/nxnative",
           "downloadURL": "https://github.com/mianmuhammadse/nxnative",
           "size": 0
@@ -57819,7 +57861,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/herrtenma/tomodachi-life-ios",
           "downloadURL": "https://github.com/herrtenma/tomodachi-life-ios",
           "size": 0
@@ -57842,7 +57884,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/c22dev/mush8",
           "downloadURL": "https://github.com/c22dev/mush8",
           "size": 0
@@ -57865,7 +57907,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/LNPANDY/NX2Apple",
           "downloadURL": "https://github.com/LNPANDY/NX2Apple",
           "size": 0
@@ -57888,7 +57930,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ly05010419/MacNativeGames",
           "downloadURL": "https://github.com/ly05010419/MacNativeGames",
           "size": 0
@@ -57911,7 +57953,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/seedds/nxnative",
           "downloadURL": "https://github.com/seedds/nxnative",
           "size": 0
@@ -57934,7 +57976,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/chrissotraidis/utp",
           "downloadURL": "https://github.com/chrissotraidis/utp",
           "size": 0
@@ -57957,7 +57999,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/ThatGuyMcd/DKR-R",
           "downloadURL": "https://github.com/ThatGuyMcd/DKR-R",
           "size": 0
@@ -57980,7 +58022,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/plumber-racer-2",
           "downloadURL": "https://github.com/cheemu21/plumber-racer-2",
           "size": 0
@@ -58003,7 +58045,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/mempage4k/glue5",
           "downloadURL": "https://github.com/mempage4k/glue5",
           "size": 0
@@ -58026,7 +58068,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/cheemu21/kid-with-sword-remake",
           "downloadURL": "https://github.com/cheemu21/kid-with-sword-remake",
           "size": 0
@@ -58049,7 +58091,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/dsi-hub/HookLink",
           "downloadURL": "https://github.com/dsi-hub/HookLink",
           "size": 0
@@ -58071,7 +58113,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/NightSightProductions/DOOM-Recomp",
           "downloadURL": "https://github.com/NightSightProductions/DOOM-Recomp",
           "size": 0
@@ -58093,7 +58135,7 @@
       "versions": [
         {
           "version": "0",
-          "date": "2026-12-06T17:51:06Z",
+          "date": "2026-12-06T18:49:56Z",
           "localizedDescription": "Source code only, no IPA to install. Build it yourself: https://github.com/Alextechgamer/bo2-ios",
           "downloadURL": "https://github.com/Alextechgamer/bo2-ios",
           "size": 0
