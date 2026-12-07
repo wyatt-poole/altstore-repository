@@ -113,6 +113,39 @@
       "versionDescription": "Planner 1.1.0 (build 3).",
       "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-1.1.0/Planner.ipa",
       "size": 339753
+    },
+    {
+      "name": "SideStoreBridge",
+      "bundleIdentifier": "com.wyattpoole.sidestorebridge",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-07",
+          "localizedDescription": "SideStoreBridge 1.0 (build 1).",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/sidestorebridge-1.0/SideStoreBridge.ipa",
+          "size": 124861,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "developerName": "Wyatt",
+      "subtitle": "Tap IPA and source links, open straight in SideStore",
+      "localizedDescription": "Tap an .ipa, AltSource .json or altstore:// link in Safari and it opens straight in SideStore: no popup, no file in Downloads. Also adds an Open in SideStore share action.",
+      "iconURL": "https://raw.githubusercontent.com/wyatt-poole/altstore-repository/main/apps/sidestorebridge/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "3b6ef5",
+      "category": "utilities",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.associated-domains"
+        ],
+        "privacy": {}
+      },
+      "version": "1.0",
+      "versionDate": "2026-12-07",
+      "versionDescription": "SideStoreBridge 1.0 (build 1).",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/sidestorebridge-1.0/SideStoreBridge.ipa",
+      "size": 124861
     }
   ],
   "news": []
