@@ -80,11 +80,11 @@
       "versions": [
         {
           "version": "2.0.0",
-          "buildVersion": "4",
+          "buildVersion": "5",
           "date": "2026-12-07",
-          "localizedDescription": "Planner 2.0.0 (build 4).",
+          "localizedDescription": "Planner 2.0.0 (build 5).",
           "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-2.0.0/Planner.ipa",
-          "size": 366199,
+          "size": 384581,
           "minOSVersion": "17.0"
         },
         {
@@ -119,9 +119,9 @@
       },
       "version": "2.0.0",
       "versionDate": "2026-12-07",
-      "versionDescription": "Planner 2.0.0 (build 4).",
+      "versionDescription": "Planner 2.0.0 (build 5).",
       "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-2.0.0/Planner.ipa",
-      "size": 366199
+      "size": 384581
     },
     {
       "name": "SideStoreBridge",
