@@ -93,6 +93,37 @@
       "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.2.0-spotify-9.2.4-build25/Spotify-Chroma.ipa",
       "size": 161509155,
       "sha256": "6f905a621c333dc24d235da717c0be85be9c984222e542aac8c46bd1339cb549"
+    },
+    {
+      "name": "Planner",
+      "bundleIdentifier": "com.wyattpoole.planner",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "2",
+          "date": "2026-12-07",
+          "localizedDescription": "Planner 1.0.0 (build 2).",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-1.0.0/Planner.ipa",
+          "size": 103543,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "developerName": "Wyatt",
+      "subtitle": "Native shell for my planner",
+      "localizedDescription": "A small native app around my planner web app: full screen, pull to refresh, haptics, app badge and an offline banner. Set it up by opening your setup link.",
+      "iconURL": "https://raw.githubusercontent.com/wyatt-poole/altstore-repository/main/apps/planner/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "c8371e",
+      "category": "productivity",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "version": "1.0.0",
+      "versionDate": "2026-12-07",
+      "versionDescription": "Planner 1.0.0 (build 2).",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-1.0.0/Planner.ipa",
+      "size": 103543
     }
   ],
   "news": []
