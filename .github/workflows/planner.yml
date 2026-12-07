@@ -9,6 +9,10 @@ on:
       - 'apps/planner/**'
       - '.github/workflows/planner.yml'
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner label (Intel is the default; arm64 queues were stuck on 2026-12-07)
+        default: macos-15-intel
 
 permissions:
   contents: write
@@ -19,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     defaults:
       run:
         working-directory: apps/planner
