@@ -40,6 +40,22 @@ action, with Reload, Clear cache, Reset setup and Run test hook.
 - `config.kill = true` shows only `config.kill_message` with a Retry button.
 - The last good screen is cached on disk and shown offline with a red sync dot.
 
+## Extras (2.1)
+
+- Widgets (small, medium, lock screen rectangular and inline) read
+  `GET {base}api/widget`. The app saves it to the App Group on each refresh and
+  reloads the widgets; the widget also fetches on its own every 15 minutes.
+  SideStore adds the team ID to the group (`group.com.wyattpoole.planner.<TEAM>`),
+  so the group id is worked out at runtime from the bundle id.
+- Siri and Shortcuts: "Mark current task done" (op `tick_now`), "What's next in
+  Planner" (reads api/widget), "Add a Planner task" (op `add` with `title`, `m`),
+  "Open Planner".
+- Live Activity for the current task (title, countdown, next), from api/widget
+  on each refresh, or a `{"type":"live_activity"}` hook.
+- Local notifications from `GET {base}api/notifications`
+  (`[{"id","at_ms","title","body"}]`), replaced whenever the list changes.
+- `config.flags` (scripts, widgets, live_activity, notifications) switch each off.
+
 ## Building
 
 CI does it: `.github/workflows/planner.yml` runs on pushes that touch
