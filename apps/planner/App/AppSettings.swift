@@ -20,7 +20,7 @@ final class AppSettings: ObservableObject {
 
     func reset() {
         UserDefaults.standard.removeObject(forKey: Self.key)
-        PlannerStore.clearCache()
+        ScreenStore.clearCache()
         serverURL = nil
     }
 

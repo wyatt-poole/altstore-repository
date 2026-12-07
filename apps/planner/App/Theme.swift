@@ -1,0 +1,96 @@
+import SwiftUI
+import UIKit
+
+// Colors come from config.colors on the server. Palette holds the built-in
+// warm stone values used before the first config arrives (and on the setup screen).
+enum Palette {
+    static let bg = dynamic("#e7e4df", "#171513")
+    static let card = dynamic("#ffffff", "#221f1c")
+    static let ink = dynamic("#141210", "#f1ede8")
+    static let mute = dynamic("#5f5a54", "#a9a29a")
+    static let brick = dynamic("#c8371e", "#c8371e")
+    static let green = dynamic("#2f6b3a", "#7fc58b")
+    static let line = dynamic("#d6d1ca", "#34302b")
+
+    /// A Color that switches with light and dark mode.
+    static func dynamic(_ light: String, _ dark: String) -> Color {
+        let lightColor = UIColor(hex: light)
+        let darkColor = UIColor(hex: dark)
+        return Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark ? darkColor : lightColor
+        })
+    }
+}
+
+/// Resolves the server's color names and {"light","dark"} pairs.
+struct Theme {
+    var colors: [String: Color] = [:]
+
+    init(config: JSON?) {
+        for (name, value) in config["colors"].object ?? [:] {
+            if let c = Theme.pair(value) { colors[name] = c }
+        }
+    }
+
+    var bg: Color { colors["bg"] ?? Palette.bg }
+    var card: Color { colors["card"] ?? Palette.card }
+    var ink: Color { colors["ink"] ?? Palette.ink }
+    var mute: Color { colors["mute"] ?? Palette.mute }
+    var brick: Color { colors["brick"] ?? Palette.brick }
+    var green: Color { colors["green"] ?? Palette.green }
+    var line: Color { colors["line"] ?? Palette.line }
+
+    /// colorRef = a key of config.colors, a hex string, or {"light","dark"}.
+    func color(_ ref: JSON?) -> Color? {
+        guard let ref else { return nil }
+        if let name = ref.string {
+            if let named = colors[name] { return named }
+            switch name {
+            case "bg": return bg
+            case "card": return card
+            case "ink": return ink
+            case "mute": return mute
+            case "brick", "red": return brick
+            case "green": return green
+            case "line": return line
+            default: return name.hasPrefix("#") ? Palette.dynamic(name, name) : nil
+            }
+        }
+        return Theme.pair(ref)
+    }
+
+    private static func pair(_ value: JSON) -> Color? {
+        let light = value["light"].string
+        let dark = value["dark"].string
+        guard light != nil || dark != nil else { return nil }
+        return Palette.dynamic(light ?? dark!, dark ?? light!)
+    }
+}
+
+private struct ThemeKey: EnvironmentKey {
+    static let defaultValue = Theme(config: nil)
+}
+
+extension EnvironmentValues {
+    var theme: Theme {
+        get { self[ThemeKey.self] }
+        set { self[ThemeKey.self] = newValue }
+    }
+}
+
+extension UIColor {
+    /// "#rrggbb" (or "rrggbb") to a color. Anything unreadable comes out gray.
+    convenience init(hex: String) {
+        var text = hex.trimmingCharacters(in: .whitespaces)
+        if text.hasPrefix("#") { text.removeFirst() }
+        var value: UInt64 = 0
+        guard text.count == 6, Scanner(string: text).scanHexInt64(&value) else {
+            self.init(white: 0.5, alpha: 1)
+            return
+        }
+        self.init(red: CGFloat((value >> 16) & 0xff) / 255,
+                  green: CGFloat((value >> 8) & 0xff) / 255,
+                  blue: CGFloat(value & 0xff) / 255,
+                  alpha: 1)
+    }
+}

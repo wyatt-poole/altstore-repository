@@ -1,11 +1,13 @@
 # Planner
 
-A native SwiftUI client (iOS 17+) for my planner. Bundle id `com.wyattpoole.planner`,
-installed with SideStore from this repo's source (`apps.json`).
+A native SwiftUI app (iOS 17+) that draws whatever my planner server tells it to.
+Bundle id `com.wyattpoole.planner`, installed with SideStore from this repo's
+source (`apps.json`).
 
-All planner logic lives on my server, so it can change without a rebuild. The app
-fetches a ready-made view as JSON and draws it with native SwiftUI: lists, swipe
-actions, drag to reorder, sheets and haptics. No web view.
+The server sends whole screens as JSON blocks (text, cards, rows, buttons,
+toggles, steppers, pickers...) plus hooks (haptics, toasts, sheets, open URL...)
+and optional JavaScript snippets. The app renders them with native SwiftUI, so
+the planner can change without a rebuild. Unknown block or hook types are skipped.
 
 ## Setup (deep link)
 
@@ -23,23 +25,20 @@ The URL is saved in UserDefaults; a new setup link replaces it.
 Fallback: copy the base URL (or the whole setup link), then long-press the
 "Planner" title on the setup screen to paste it.
 
-Settings (server host and "Reset setup"): three-finger long press anywhere, or
-More > Server settings.
+Debug panel: long-press the title for 2 seconds, or three-finger long press.
+It shows the config version, server host (never the path), last error and last
+action, with Reload, Clear cache, Reset setup and Run test hook.
 
-## Server contract
+## Server contract (short)
 
-- `GET {base}api/view` returns the whole screen: title, banner, progress, now card,
-  days with items, trash.
-- `POST {base}api/action` with `{"op": ..., ...}` (tick, untick, delete, restore,
-  empty_trash, minutes, reset_minutes, rename, lock, unlock, set_time, merge, split,
-  move, add, reorder, replan) returns the new view. A 409 means "refetch".
-- `POST {base}api/ask` with `{"text": ...}` returns `{"ok": true}`. The app then copies
-  the text, shows "Copied: paste it in the chat" and opens the chat.
-
-The app refetches every 15 s while open, when it comes back to the foreground,
-after each action (using the response) and on pull to refresh. If the server is
-down the last view stays on screen (also cached on disk for cold starts), the sync
-dot turns red and actions show an error instead of being queued.
+- `GET {base}api/screen?name=home` (or `name=<sheet>&args=<url-encoded JSON>`)
+  returns `{"config", "screen": {"title", "subtitle", "toolbar", "blocks", "fab"}, "hooks", "scripts"}`.
+- `POST {base}api/action` with `{"op", "args"}` returns
+  `{"screen"?, "sheet"?, "close_sheet"?, "hooks"?}`. A 409 means "refetch".
+- Hooks in a polled home screen only run when they differ from the previous poll,
+  so a toast isn't replayed every refresh. Hooks in action responses always run.
+- `config.kill = true` shows only `config.kill_message` with a Retry button.
+- The last good screen is cached on disk and shown offline with a red sync dot.
 
 ## Building
 

@@ -1,0 +1,376 @@
+import SwiftUI
+import UIKit
+import UserNotifications
+
+// The one store behind the app. The server sends whole screens as JSON
+// (see README for the contract); this fetches them, sends actions, runs
+// hooks and keeps the last good screen on disk for offline starts.
+@MainActor
+final class ScreenStore: ObservableObject {
+    let base: URL
+
+    /// Last home Screen envelope: {"config", "screen", "hooks", "scripts"}.
+    @Published private(set) var home: JSON?
+    /// Last config seen (also cached, so colors survive a cold offline start).
+    @Published private(set) var config: JSON?
+    @Published var sheet: SheetState?
+    @Published private(set) var online = true
+    @Published var toast: ToastState?
+    @Published var scrollTarget: String?
+    @Published var showDebug = false
+
+    // Shown in the debug panel.
+    @Published private(set) var lastError: String?
+    @Published private(set) var lastAction: String?
+    @Published private(set) var debugLog: [String] = []
+
+    var theme: Theme { Theme(config: config) }
+    var killed: Bool { config["kill"].bool ?? false }
+
+    /// Called after every successful home refresh (widgets etc. hang off this).
+    var afterRefresh: ((ScreenStore) -> Void)?
+
+    private(set) lazy var scripts = ScriptEngine(store: self)
+    private var poller: Task<Void, Never>?
+    private var lastPolledHooks: JSON?
+
+    // Every request gets a ticket. A response older than what's already on
+    // screen is dropped, so a slow poll can't undo a fresh action.
+    private var nextTicket = 0
+    private var shownTicket = -1
+
+    private let session: URLSession = {
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 12
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        return URLSession(configuration: config)
+    }()
+
+    init(base: URL) {
+        self.base = base
+        // Show the last good screen right away, even before the first fetch.
+        if let data = try? Data(contentsOf: Self.cacheFile), let cached = JSON.parse(data) {
+            home = cached
+            config = cached["config"]
+        }
+    }
+
+    // MARK: Polling
+
+    /// Refreshes now, then every config.refresh_s seconds (15 by default).
+    func startPolling() {
+        poller?.cancel()
+        poller = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                await self.refreshHome(polled: true)
+                let seconds = max(5, self.config["refresh_s"].double ?? 15)
+                try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            }
+        }
+    }
+
+    func stopPolling() {
+        poller?.cancel()
+        poller = nil
+    }
+
+    // MARK: Fetching
+
+    func refreshHome(polled: Bool = false) async {
+        let ticket = takeTicket()
+        do {
+            let screen = try await fetchScreen(name: "home", args: nil)
+            setHome(screen, ticket: ticket, polled: polled)
+            afterRefresh?(self)
+        } catch {
+            if isCancellation(error) { return }
+            online = false
+            note(error: "home: \(error.localizedDescription)")
+        }
+    }
+
+    /// Refetches the open sheet (pull to refresh inside a sheet).
+    func refreshSheet() async {
+        guard let current = sheet else { return }
+        do {
+            let screen = try await fetchScreen(name: current.name, args: current.args)
+            if sheet?.id == current.id {
+                sheet?.screen = screen
+                absorb(screen)
+                runHooks(screen["hooks"].array ?? [])
+            }
+        } catch {
+            if isCancellation(error) { return }
+            note(error: "sheet: \(error.localizedDescription)")
+        }
+    }
+
+    func fetchScreen(name: String, args: JSON?) async throws -> JSON {
+        var parts = URLComponents(url: endpoint("api/screen"), resolvingAgainstBaseURL: false)!
+        var query = "name=" + Self.encode(name)
+        if let args, !(args.object?.isEmpty ?? true) {
+            query += "&args=" + Self.encode(args.text)
+        }
+        parts.percentEncodedQuery = query
+        let (data, response) = try await session.data(from: parts.url!)
+        guard status(response) == 200 else { throw PlannerError.http(status(response)) }
+        guard let json = JSON.parse(data), json["screen"] != nil || json["config"] != nil else {
+            throw PlannerError.badJSON
+        }
+        online = true
+        return json
+    }
+
+    // MARK: Actions
+
+    /// Runs a server Action: {"op","args"}, {"sheet","args"} or {"hook"}.
+    /// Controls pass their new value, which is added to args as "value".
+    func perform(_ action: JSON?, value: JSON? = nil) {
+        guard let action else { return }
+        var args = action["args"] ?? .object([:])
+        if let value { args = args.merging(["value": value]) }
+
+        if let op = action["op"].string {
+            Task { await send(op: op, args: args) }
+        } else if let name = action["sheet"].string {
+            openSheet(name: name, args: args)
+        } else if let hook = action["hook"] {
+            run(hook)
+        }
+    }
+
+    /// POST api/action {"op","args"} and applies whatever comes back.
+    func send(op: String, args: JSON) async {
+        lastAction = "\(op) \(args.text)"
+        let ticket = takeTicket()
+        do {
+            var request = URLRequest(url: endpoint("api/action"))
+            request.httpMethod = "POST"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = JSON.object(["op": .string(op), "args": args]).data
+            let (data, response) = try await session.data(for: request)
+            let code = status(response)
+            if code == 409 {
+                // The plan changed under us: just load the fresh one.
+                await refreshHome()
+                return
+            }
+            guard (200..<300).contains(code) else { throw PlannerError.http(code) }
+            online = true
+            applyActionResponse(JSON.parse(data) ?? .object([:]), ticket: ticket)
+        } catch {
+            if isCancellation(error) { return }
+            note(error: "\(op): \(error.localizedDescription)")
+            showToast("Couldn't do that. The planner didn't answer.")
+            Haptics.play("error")
+        }
+    }
+
+    /// {"screen"?, "sheet"?, "close_sheet"?, "hooks"?}
+    private func applyActionResponse(_ response: JSON, ticket: Int) {
+        if let screen = response["screen"], !screen.isNull {
+            setHome(screen, ticket: ticket, polled: false)
+        }
+        if let next = response["sheet"], !next.isNull {
+            absorb(next)
+            if sheet != nil {
+                sheet?.screen = next
+                if let name = next["name"].string { sheet?.name = name }
+            } else {
+                sheet = SheetState(name: next["name"].string ?? "sheet", args: .object([:]), screen: next)
+            }
+            runHooks(next["hooks"].array ?? [])
+        }
+        if response["close_sheet"].bool == true {
+            sheet = nil
+        }
+        runHooks(response["hooks"].array ?? [])
+    }
+
+    func openSheet(name: String, args: JSON?) {
+        let args = args ?? .object([:])
+        if sheet == nil {
+            sheet = SheetState(name: name, args: args, screen: nil)
+        } else {
+            // Replace what the open sheet shows instead of stacking another.
+            sheet?.name = name
+            sheet?.args = args
+            sheet?.screen = nil
+        }
+        Task { await refreshSheet() }
+    }
+
+    /// Drag to reorder: the full new id order of one drag group.
+    func reorder(group: String, ids: [String]) {
+        Haptics.play("light")
+        Task { await send(op: "reorder", args: .object(["group": .string(group), "ids": .array(ids.map { .string($0) })])) }
+    }
+
+    // MARK: Hooks
+
+    func runHooks(_ hooks: [JSON]) {
+        for hook in hooks { run(hook) }
+    }
+
+    /// One hook from the server (or a script / action). Unknown types are logged and skipped.
+    func run(_ hook: JSON) {
+        let type = hook["type"].string ?? ""
+        switch type {
+        case "haptic":
+            Haptics.play(hook["style"].string)
+        case "toast":
+            showToast(hook["text"].string ?? "", actionLabel: hook["action_label"].string, action: hook["action"])
+        case "open_url":
+            if let text = hook["url"].string, let url = URL(string: text) {
+                UIApplication.shared.open(url)
+            }
+        case "clipboard":
+            UIPasteboard.general.string = hook["text"].string ?? ""
+        case "badge":
+            setBadge(Int(hook["count"].double ?? 0))
+        case "open_sheet":
+            openSheet(name: hook["name"].string ?? "sheet", args: hook["args"])
+        case "close_sheet":
+            sheet = nil
+        case "scroll_to":
+            scrollTarget = hook["id"].string
+        case "reload":
+            Task {
+                await refreshHome()
+                await refreshSheet()
+            }
+        case "script":
+            scripts.run(name: hook["name"].string ?? "", args: hook["args"])
+        default:
+            if let extra = extraHook, extra(hook) { return }
+            log("skipped hook \(type.isEmpty ? "(no type)" : type)")
+        }
+    }
+
+    /// Lets later features handle more hook types. Returns true when handled.
+    var extraHook: ((JSON) -> Bool)?
+
+    /// Sets the icon badge, but only if badges are already allowed. Never prompts here.
+    func setBadge(_ count: Int) {
+        let center = UNUserNotificationCenter.current()
+        center.getNotificationSettings { settings in
+            guard settings.badgeSetting == .enabled else { return }
+            center.setBadgeCount(max(0, count)) { _ in }
+        }
+    }
+
+    // MARK: Toasts and debug
+
+    func showToast(_ text: String, actionLabel: String? = nil, action: JSON? = nil) {
+        guard !text.isEmpty else { return }
+        let new = ToastState(text: text, actionLabel: actionLabel, action: action)
+        withAnimation(.snappy) { toast = new }
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 4_500_000_000)
+            guard let self, self.toast?.id == new.id else { return }
+            withAnimation(.snappy) { self.toast = nil }
+        }
+    }
+
+    func log(_ line: String) {
+        let stamp = Date().formatted(date: .omitted, time: .standard)
+        debugLog.insert("\(stamp) \(line)", at: 0)
+        if debugLog.count > 60 { debugLog.removeLast(debugLog.count - 60) }
+    }
+
+    func note(error: String) {
+        lastError = error
+        log("error: \(error)")
+    }
+
+    func clearCache() {
+        Self.clearCache()
+        log("cache cleared")
+    }
+
+    // MARK: Internals
+
+    private func setHome(_ screen: JSON, ticket: Int, polled: Bool) {
+        guard ticket > shownTicket else { return }
+        shownTicket = ticket
+        withAnimation(.snappy) {
+            home = screen
+            if let newConfig = screen["config"], !newConfig.isNull { config = newConfig }
+        }
+        absorb(screen)
+        try? screen.data.write(to: Self.cacheFile, options: .atomic)
+
+        // A poll that returns the same hooks again doesn't replay them
+        // (otherwise a toast would pop every 15 s). Action responses always run.
+        let hooks = screen["hooks"] ?? .array([])
+        if polled && hooks == lastPolledHooks { return }
+        lastPolledHooks = hooks
+        runHooks(hooks.array ?? [])
+    }
+
+    /// Picks up scripts a screen brings and refreshes native.screen for scripts.
+    private func absorb(_ screen: JSON) {
+        if let more = screen["scripts"].object { scripts.add(more) }
+        if let home { scripts.setScreen(home) }
+    }
+
+    private func endpoint(_ path: String) -> URL {
+        base.appendingPathComponent(path)
+    }
+
+    private func takeTicket() -> Int {
+        nextTicket += 1
+        return nextTicket
+    }
+
+    private func status(_ response: URLResponse) -> Int {
+        (response as? HTTPURLResponse)?.statusCode ?? 0
+    }
+
+    private func isCancellation(_ error: Error) -> Bool {
+        error is CancellationError || (error as? URLError)?.code == .cancelled
+    }
+
+    /// Strict query encoding: everything but letters, digits and -._~ is escaped.
+    private static func encode(_ text: String) -> String {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        return text.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+    }
+
+    nonisolated private static var cacheFile: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("planner-screen.json")
+    }
+
+    nonisolated static func clearCache() {
+        try? FileManager.default.removeItem(at: cacheFile)
+    }
+}
+
+enum PlannerError: LocalizedError {
+    case http(Int)
+    case badJSON
+
+    var errorDescription: String? {
+        switch self {
+        case .http(let code): return "server answered \(code)"
+        case .badJSON: return "server sent something that isn't a screen"
+        }
+    }
+}
+
+struct SheetState: Identifiable {
+    let id = UUID()
+    var name: String
+    var args: JSON
+    var screen: JSON?
+}
+
+struct ToastState: Identifiable, Equatable {
+    let id = UUID()
+    let text: String
+    let actionLabel: String?
+    let action: JSON?
+}

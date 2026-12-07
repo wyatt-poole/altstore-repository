@@ -26,7 +26,7 @@ struct RootView: View {
     var body: some View {
         if let server = settings.serverURL {
             // .id makes a fresh web view if a new setup link changes the server.
-            PlannerScreen(server: server)
+            HomeView(server: server)
                 .id(server)
         } else {
             SetupView()
