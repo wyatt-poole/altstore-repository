@@ -10,8 +10,17 @@ rm -rf Payload Planner.ipa
 mkdir Payload
 cp -R "$APP" Payload/
 
-# Fake-sign the binary so it has a code signature at all; SideStore re-signs anyway.
-ldid -S Payload/Planner.app/Planner
+# Signing is off in CI, which also drops the entitlements. SideStore reads them
+# from the binaries to decide which capabilities to register (the App Group
+# here), so put them back with an ldid fake-sign: extension first, then the app.
+WIDGET="Payload/Planner.app/PlugIns/PlannerWidget.appex"
+if [ -d "$WIDGET" ]; then
+  ldid -SWidget/PlannerWidget.entitlements "$WIDGET/PlannerWidget"
+fi
+ldid -SApp/Planner.entitlements Payload/Planner.app/Planner
+
+echo "Entitlements in the app binary:"
+ldid -e Payload/Planner.app/Planner
 
 zip -qry Planner.ipa Payload
 ls -lh Planner.ipa

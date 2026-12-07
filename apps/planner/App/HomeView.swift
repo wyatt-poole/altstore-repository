@@ -56,7 +56,10 @@ struct HomeView: View {
                 .presentationDetents([.medium, .large])
         }
         .background(ThreeFingerPress { openDebug() })
-        .onAppear { store.startPolling() }
+        .onAppear {
+            Features.shared.attach(store)
+            store.startPolling()
+        }
         .onDisappear { store.stopPolling() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

@@ -10,7 +10,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.0.0"
+    MARKETING_VERSION: "2.1.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: N228KQ7JL6
     TARGETED_DEVICE_FAMILY: "1,2"
@@ -22,11 +22,32 @@ targets:
     platform: iOS
     sources:
       - App
+      - Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wyattpoole.planner
         INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Planner.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: PlannerWidget
+
+  # Home screen / lock screen widgets and the Live Activity UI.
+  PlannerWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wyattpoole.planner.widget
+        INFOPLIST_FILE: Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Widget/PlannerWidget.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
 
 schemes:
   Planner:
