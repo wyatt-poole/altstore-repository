@@ -28,7 +28,7 @@ final class ScreenStore: ObservableObject {
     var killed: Bool { config["kill"].bool ?? false }
 
     /// Called after every successful home refresh (widgets etc. hang off this).
-    var afterRefresh: ((ScreenStore) -> Void)?
+    var afterRefresh: (@MainActor (ScreenStore) -> Void)?
 
     private(set) lazy var scripts = ScriptEngine(store: self)
     private var poller: Task<Void, Never>?
@@ -241,6 +241,10 @@ final class ScreenStore: ObservableObject {
                 await refreshSheet()
             }
         case "script":
+            guard config["flags"]["scripts"].bool ?? true else {
+                log("scripts are switched off")
+                return
+            }
             scripts.run(name: hook["name"].string ?? "", args: hook["args"])
         default:
             if let extra = extraHook, extra(hook) { return }
@@ -249,7 +253,7 @@ final class ScreenStore: ObservableObject {
     }
 
     /// Lets later features handle more hook types. Returns true when handled.
-    var extraHook: ((JSON) -> Bool)?
+    var extraHook: (@MainActor (JSON) -> Bool)?
 
     /// Sets the icon badge, but only if badges are already allowed. Never prompts here.
     func setBadge(_ count: Int) {

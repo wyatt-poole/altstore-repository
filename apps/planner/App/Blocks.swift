@@ -64,7 +64,8 @@ struct BlockView: View {
         case "spacer": Spacer(minLength: CGFloat(block["size"].double ?? 8))
         case "image": ImageBlock(block: block)
         case "hstack":
-            HStack(spacing: spacing) { children }
+            HStack(spacing: spacing ?? 10) { children }
+                .fixedSize(horizontal: false, vertical: true)
         case "vstack":
             VStack(alignment: .leading, spacing: spacing) { children }
         default:
@@ -274,31 +275,23 @@ struct RowView: View {
     @Environment(\.theme) private var theme
     @EnvironmentObject private var store: ScreenStore
 
+    /// Width of the tick column. Rows without a tick keep the space empty so
+    /// every row's time, title and detail start at the same x.
+    static let tickWidth: CGFloat = 30
+
     var body: some View {
         let strike = block["strike"].bool ?? false
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             // Indented (merged) rows sit behind a green bar.
             if block["indent"].bool == true {
                 RoundedRectangle(cornerRadius: 1.5)
                     .fill(theme.green)
                     .frame(width: 3)
-                    .frame(maxHeight: .infinity)
-                    .padding(.leading, 10)
+                    .padding(.vertical, 2)
+                    .padding(.leading, 4)
             }
 
-            if let check = block["check"], check.object != nil {
-                let on = check["on"].bool ?? false
-                Button {
-                    Haptics.play(on ? "light" : "success")
-                    store.perform(check["action"])
-                } label: {
-                    Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                        .font(.title2)
-                        .foregroundStyle(on ? theme.green : theme.mute)
-                        .contentTransition(.symbolEffect(.replace))
-                }
-                .buttonStyle(.borderless)
-            }
+            checkColumn
 
             VStack(alignment: .leading, spacing: 2) {
                 if block["time"] != nil || block["lock"].bool == true {
@@ -315,6 +308,7 @@ struct RowView: View {
                 Text(block["title"].string ?? "")
                     .strikethrough(strike)
                     .foregroundStyle(strike ? theme.mute : theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if let sub = block["sub"].string, !sub.isEmpty {
                     Text(sub)
@@ -323,16 +317,45 @@ struct RowView: View {
                         .lineLimit(1)
                 }
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             if let badge = block["badge"], badge.object != nil {
                 BadgeView(block: badge)
+                    .fixedSize()
             }
         }
+        .padding(.vertical, 4)
+        .frame(minHeight: 44)
         .opacity(block["dim"].bool == true ? 0.6 : 1)
         .contentShape(Rectangle())
         .onTapGesture {
-            if let action = block["action"] { store.perform(action) }
+            if let action = block["action"] {
+                Haptics.play("light")
+                store.perform(action)
+            }
+        }
+    }
+
+    /// Tick circle centred in a fixed column, with a full 44 pt tap target.
+    @ViewBuilder
+    private var checkColumn: some View {
+        if let check = block["check"], check.object != nil {
+            let on = check["on"].bool ?? false
+            Button {
+                Haptics.play(on ? "light" : "success")
+                store.perform(check["action"])
+            } label: {
+                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(on ? theme.green : theme.mute)
+                    .contentTransition(.symbolEffect(.replace))
+                    .frame(width: Self.tickWidth, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(on ? "Mark not done" : "Mark done")
+        } else {
+            Color.clear.frame(width: Self.tickWidth, height: 1)
         }
     }
 }
@@ -342,26 +365,59 @@ struct RowView: View {
 struct ButtonBlock: View {
     let block: JSON
     @Environment(\.theme) private var theme
+    @Environment(\.inFloatingBar) private var inFloatingBar
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
-        let style = block["style"].string ?? "secondary"
-        let full = block["full"].bool ?? false
-
-        let button = Button(role: style == "destructive" ? .destructive : nil) {
-            Haptics.play("light")
-            store.perform(block["action"])
-        } label: {
-            Group {
-                if let icon = block["icon"].string {
-                    Label(block["label"].string ?? "", systemImage: icon)
-                } else {
-                    Text(block["label"].string ?? "")
-                }
-            }
-            .frame(maxWidth: full ? .infinity : nil)
+        if inFloatingBar {
+            floating
+        } else {
+            standard
         }
+    }
 
+    private var style: String { block["style"].string ?? "secondary" }
+    private var label: String { block["label"].string ?? "" }
+    private var icon: String? { block["icon"].string }
+
+    /// Text and icon color for each style (icons always match the text).
+    private var foreground: Color {
+        switch style {
+        case "primary", "green": return .white
+        case "destructive": return theme.brick
+        default: return theme.ink
+        }
+    }
+
+    private func tap() {
+        Haptics.play("light")
+        store.perform(block["action"])
+    }
+
+    /// Label on one line: shrinks a little before it would ever wrap.
+    private var content: some View {
+        Group {
+            if let icon, !label.isEmpty {
+                Label(label, systemImage: icon)
+            } else if let icon {
+                Image(systemName: icon)
+            } else {
+                Text(label)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .foregroundStyle(foreground)
+    }
+
+    @ViewBuilder
+    private var standard: some View {
+        let full = block["full"].bool ?? false
+        let button = Button(role: style == "destructive" ? .destructive : nil, action: tap) {
+            content
+                .fixedSize(horizontal: !full, vertical: false)
+                .frame(maxWidth: full ? .infinity : nil, minHeight: 30, maxHeight: .infinity)
+        }
         switch style {
         case "primary":
             button.buttonStyle(.borderedProminent).tint(theme.brick)
@@ -372,6 +428,56 @@ struct ButtonBlock: View {
         default:
             button.buttonStyle(.bordered).tint(theme.ink)
         }
+    }
+
+    /// The bottom bar look from 1.1: a round brick "+" for icon-only buttons,
+    /// a tall capsule for labelled ones.
+    @ViewBuilder
+    private var floating: some View {
+        let fill: Color = {
+            switch style {
+            case "primary", "destructive": return theme.brick
+            case "green": return theme.green
+            default: return theme.ink
+            }
+        }()
+        let text: Color = style == "secondary" || style.isEmpty ? theme.bg : .white
+
+        Button(action: tap) {
+            if label.isEmpty, let icon {
+                Image(systemName: icon)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(text)
+                    .frame(width: 52, height: 52)
+                    .background(fill, in: Circle())
+            } else {
+                Group {
+                    if let icon { Label(label, systemImage: icon) } else { Text(label) }
+                }
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: true, vertical: false)
+                .foregroundStyle(text)
+                .padding(.horizontal, 20)
+                .frame(height: 52)
+                .background(fill, in: Capsule())
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
+    }
+}
+
+/// Set by the floating bottom bar so buttons draw in its style.
+private struct InFloatingBarKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var inFloatingBar: Bool {
+        get { self[InFloatingBarKey.self] }
+        set { self[InFloatingBarKey.self] = newValue }
     }
 }
 

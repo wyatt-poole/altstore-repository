@@ -17,6 +17,12 @@ struct HomeView: View {
             content
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Text(appVersionLabel)
+                            .font(.caption)
+                            .foregroundStyle(store.theme.mute)
+                            .fixedSize()
+                    }
                     ToolbarItem(placement: .principal) {
                         Text(screen["title"].string ?? "Planner")
                             .font(.headline)
@@ -128,7 +134,7 @@ struct HomeView: View {
                     BlockView(block: item.block)
                 }
             }
-            .controlSize(.large)
+            .environment(\.inFloatingBar, true)
             .padding(8)
             .background(.ultraThinMaterial, in: Capsule())
             .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
@@ -143,6 +149,14 @@ struct HomeView: View {
                 .padding(.bottom, 84)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
         }
+    }
+
+    /// "v2.0.0 (12)" from the bundle.
+    private var appVersionLabel: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "v\(short) (\(build))"
     }
 
     private func openDebug() {
@@ -193,7 +207,7 @@ struct SheetView: View {
                     HStack(spacing: 12) {
                         ForEach(items) { item in BlockView(block: item.block) }
                     }
-                    .controlSize(.large)
+                    .environment(\.inFloatingBar, true)
                     .padding(8)
                 }
             }

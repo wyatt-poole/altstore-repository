@@ -23,6 +23,13 @@ struct ScreenList<Header: View>: View {
                         Section { BlockRows(blocks: part.blocks) }
                     }
                 }
+                // Room for the floating bar, so the last row scrolls clear of it.
+                Section {
+                    Color.clear
+                        .frame(height: 72)
+                        .listRowBackground(Color.clear)
+                        .accessibilityHidden(true)
+                }
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
