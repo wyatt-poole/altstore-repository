@@ -23,6 +23,12 @@
 "ok": true,
 "version": "2026.12.1"
 },
+"https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.06-284/LemoNX-20261206-2317-mods285.ipa": {
+"build": "285",
+"bundle": "com.ltchipotle.LemoNX",
+"ok": true,
+"version": "2026.12.6"
+},
 "https://github.com/125hz/Tsubomi/releases/download/0.47.0/Tsubomi.ipa": {
 "build": "470",
 "bundle": "org.vita3k.experimental.ios",
@@ -279,6 +285,12 @@
 "ok": true,
 "version": "6.5.5"
 },
+"https://github.com/ITZproVenom/Arcveil/releases/download/ios-labs-8-cd0a81c/Arcveil-Labs-unsigned.ipa": {
+"build": "8",
+"bundle": "com.arcveil.labs",
+"ok": true,
+"version": "3.0.18"
+},
 "https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios-beta/Arcveil-unsigned.ipa": {
 "build": "961",
 "bundle": "com.gamestream.app",
@@ -435,6 +447,12 @@
 "ok": true,
 "version": "3.1.7"
 },
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.8/Kazumi_ios_v3.1.8_no_sign.ipa": {
+"build": "30108",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.1.8"
+},
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
 "bundle": "com.kdt.livecontainer",
@@ -573,6 +591,12 @@
 "ok": true,
 "version": "1.1.0-beta.5"
 },
+"https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.6/nuvio-1.1.0-beta.6-full-release.ipa": {
+"build": "164",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.6"
+},
 "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa": {
 "build": "1",
 "bundle": "dev.dios.dishonored",
@@ -584,6 +608,12 @@
 "bundle": "com.example.kazumi",
 "ok": true,
 "version": "2.4.7"
+},
+"https://github.com/Predidit/Kazumi/releases/download/2.4.9/Kazumi_ios_2.4.9_no_sign.ipa": {
+"build": "20409",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.4.9"
 },
 "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.0/MiniWatts-unsigned.ipa": {
 "build": "22",
@@ -646,6 +676,12 @@
 "bundle": "io.github.odrannnn.metroidprimeport",
 "ok": true,
 "version": "0.46.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-6038fee174ab4e5cba1069c4b21efede-7c20941c17bf774bdf7d89c7dc8808addc91c47c-79dd8ab1e045.ipa": {
+"build": "1",
+"bundle": "dev.espressu.EspressU",
+"ok": true,
+"version": "1.5"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-aidoku-aidoku-c3112316-40e3311a597e2debfb1b530da63b883248a68a04-98ecc4e5da53.ipa": {
 "build": "2",
@@ -725,6 +761,12 @@
 "ok": true,
 "version": "2.4.8"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-4a1a129c09874263ac2e03acc0269a61-3fefa614aec0e526fa086c2a7456588bcdd9aa8e-6fc82df9a8cb.ipa": {
+"build": "0.4.2",
+"bundle": "io.github.jmillz269.ymir",
+"ok": true,
+"version": "0.4.2"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-8626e5db6200db4e70c0ff2cdbd9a479-00538721cd181e6bec5adda48ba1a7a40a759d43-c77cdaef9c46.ipa": {
 "build": "13",
 "bundle": "com.armsx3.ARMSX3",
@@ -784,6 +826,12 @@
 "bundle": "com.frizzlem.sideinstaller",
 "ok": true,
 "version": "2.4.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/sideinstaller-v2.4.2-fefb1eb935a8.ipa": {
+"build": "1",
+"bundle": "com.frizzlem.sideinstaller",
+"ok": true,
+"version": "2.4.2"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.3.5-build-12326-d5f30d9cf8d7.ipa": {
 "build": "12326",
@@ -1008,6 +1056,12 @@
 "version": "0.1"
 },
 "https://github.com/asac123/BrogueCE-1.15.1-zh-ios/releases/download/v1.15.1-ios-zh1/BrogueCE-1.15.1-zh-ios-unsigned.ipa": {
+"build": "1",
+"bundle": "com.broguece.ios-zh",
+"ok": true,
+"version": "1.15.1"
+},
+"https://github.com/asac123/BrogueCE-1.15.1-zh-ios/releases/download/v7.2/BrogueCE-1.15.1-zh-ios-unsigned-v72.ipa": {
 "build": "1",
 "bundle": "com.broguece.ios-zh",
 "ok": true,
@@ -1267,6 +1321,10 @@
 "ok": true,
 "version": "1.2.0"
 },
+"https://github.com/henrywizzrd/zyx/releases/download/lab-latest/ZYX-Lab-unsigned.ipa": {
+"bundle": null,
+"ok": false
+},
 "https://github.com/henrywizzrd/zyx/releases/download/v1.1.2/Zyx-unsigned.ipa": {
 "bundle": "com.henrywizzrd.zyx",
 "ok": true
@@ -1365,6 +1423,12 @@
 "ok": true,
 "version": "1.0.7"
 },
+"https://github.com/ichitaso/Regitela/releases/download/v1.0.9/Regitela_1.0.9.ipa": {
+"build": "1",
+"bundle": "com.ichitaso.regitela",
+"ok": true,
+"version": "1.0.9"
+},
 "https://github.com/impin2rex/Laya/releases/download/v1.9.6/Laya-1.9.6-ios.ipa": {
 "bundle": "com.music.laya",
 "ok": true
@@ -1405,6 +1469,12 @@
 "ok": true,
 "version": "21.47.6"
 },
+"https://github.com/itzzace/ytkace/releases/download/v1.2.1/YTKACE_1.2.1_YouTube_iOS16_21.33.6.ipa": {
+"build": "21.33.6",
+"bundle": "com.google.ios.youtube",
+"ok": true,
+"version": "21.33.6"
+},
 "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa": {
 "build": "1",
 "bundle": "com.jbdotparty.Erosion",
@@ -1441,6 +1511,12 @@
 "ok": true,
 "version": "1.40.0"
 },
+"https://github.com/kolbicz/Cyanide/releases/download/v1.41.0/Cyanide-1.41.0.ipa": {
+"build": "1041000",
+"bundle": "com.zeroxjf.ios-cyanide1",
+"ok": true,
+"version": "1.41.0"
+},
 "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa": {
 "bundle": "cz.kolbi.wqfiles",
 "ok": true
@@ -1462,6 +1538,12 @@
 "bundle": "cz.kolbi.wqfiles",
 "ok": true,
 "version": "0.9.40"
+},
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa": {
+"build": "124",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.50"
 },
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
@@ -1498,6 +1580,12 @@
 "bundle": "com.mojang.minecraftpe.hynis",
 "ok": true,
 "version": "1.26.60"
+},
+"https://github.com/mcpebd/ipa-wo-hynis-jutsu/releases/download/v26.62/Minecraft-Hynis%2BHyniSwizzleFPS-26.62.ipa": {
+"build": "26.62",
+"bundle": "com.mojang.minecraftpe.hynis",
+"ok": true,
+"version": "26.62"
 },
 "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa": {
 "build": "41",
@@ -1565,6 +1653,12 @@
 "ok": true,
 "version": "0.24.2"
 },
+"https://github.com/minh-ton/reynard-browser/releases/download/0.24.3/Reynard-Jailbroken.ipa": {
+"build": "7c091b9",
+"bundle": "com.minh-ton.Reynard",
+"ok": true,
+"version": "0.24.3"
+},
 "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa": {
 "build": "13",
 "bundle": "com.mirazbakis.altload",
@@ -1613,6 +1707,12 @@
 "ok": true,
 "version": "0.12.0"
 },
+"https://github.com/nathanialf/ico-pc/releases/download/v0.12.1/ico-pc-v0.12.1-ios-unsigned.ipa": {
+"build": "0.12.1",
+"bundle": "com.defnf.icopc",
+"ok": true,
+"version": "0.12.1"
+},
 "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa": {
 "build": "304",
 "bundle": "org.vita3k.ios",
@@ -1636,6 +1736,12 @@
 "bundle": "org.vita3k.ios",
 "ok": true,
 "version": "2.0.0"
+},
+"https://github.com/oledz-i/Hinoki/releases/download/v2.0.1/Hinoki-2.0.1.ipa": {
+"build": "448",
+"bundle": "org.vita3k.ios",
+"ok": true,
+"version": "2.0.1"
 },
 "https://github.com/oneamendez/crate-ios/releases/download/v0.1.5/crate-unsigned.ipa": {
 "build": "6",
@@ -1782,6 +1888,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.0.8"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.0.9/APP_3.0.9.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.0.9"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
