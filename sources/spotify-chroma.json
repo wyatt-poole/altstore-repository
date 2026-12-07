@@ -3,7 +3,7 @@
   "identifier": "com.wyatt-poole.spotify-chroma",
   "apiVersion": "v2",
   "subtitle": "Auto-built Spotify with Chroma",
-  "description": "Unofficial Spotify + Chroma IPA, rebuilt automatically when Chroma updates. More variants: https://github.com/wyatt-poole/altstore-repository#spotify--chroma",
+  "description": "Unofficial Spotify + Chroma IPA, rebuilt automatically when Chroma updates. Same app as the main source: https://github.com/wyatt-poole/altstore-repository",
   "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/b5/1c/ceb51c33-0a63-56fb-db99-5d345728ae9e/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
   "website": "https://github.com/wyatt-poole/altstore-repository",
   "tintColor": "1DB954",
@@ -25,26 +25,6 @@
           "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.2.0-spotify-9.2.4-build25/Spotify-Chroma.ipa",
           "size": 161509155,
           "sha256": "6f905a621c333dc24d235da717c0be85be9c984222e542aac8c46bd1339cb549",
-          "minOSVersion": "16.1"
-        },
-        {
-          "version": "9.1.98",
-          "buildVersion": "9.1.98.17",
-          "date": "2026-12-04T07:33:13Z",
-          "localizedDescription": "Spotify 9.1.98 + Chroma 1.1.0. Older Chroma: the newest (Chroma 1.2.0 for Spotify 9.2.4) is waiting on a decrypted Spotify IPA. This updates automatically once one is available.",
-          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.1.0-spotify-9.1.98-build17/Spotify-Chroma.ipa",
-          "size": 156294923,
-          "sha256": "0711954516895627b2abcceaad8e260b268ccf04066597dcf18706f75b688246",
-          "minOSVersion": "16.1"
-        },
-        {
-          "version": "9.1.98",
-          "buildVersion": "9.1.98.8",
-          "date": "2026-11-28T08:13:07Z",
-          "localizedDescription": "Spotify 9.1.98 + Chroma 1.2.0-beta.3.",
-          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.2.0-beta.3-spotify-9.1.98/Spotify-Chroma.ipa",
-          "size": 156129756,
-          "sha256": "40440ed3f33f029bf81f9695a5c3d4884d3d958f5138c0e60c133ca12ed3a6ca",
           "minOSVersion": "16.1"
         }
       ],

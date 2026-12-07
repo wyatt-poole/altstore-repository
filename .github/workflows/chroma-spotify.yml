@@ -13,6 +13,10 @@ on:
         description: Use this decrypted Spotify IPA instead of searching the fallback sources
         type: string
         default: ''
+      prune_only:
+        description: Skip the build; only scrub old Chroma releases down to the plain IPA (no Eevee or Watch files)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,17 +27,28 @@ concurrency:
 
 env:
   # Repository variables (Settings > Secrets and variables > Actions > Variables)
-  # Repos tried in order for the newest rootless EeveeSpotify .deb
-  EEVEE_REPOS: ${{ vars.EEVEE_REPOS || 'SideloadLabs/EeveeSpotifyReincarnated NotDarkn/EeveePrebuilt' }}
   CHROMA_CHANNEL: ${{ vars.CHROMA_CHANNEL || 'beta' }}
   DOWNLOAD_BASE_URL: ${{ vars.DOWNLOAD_BASE_URL }}
   # Private repo holding decrypt.day IPAs, filled by the runner on your Mac
   IPA_CACHE_REPO: ${{ vars.IPA_CACHE_REPO || 'wyatt-poole/ipa-cache' }}
-  # SideStore installs Spotify as com.spotify.client.<team ID>; the Watch variants are pointed at that
-  SIDESTORE_TEAM_ID: ${{ vars.SIDESTORE_TEAM_ID || 'N228KQ7JL6' }}
 
 jobs:
+  # Manual cleanup: old Chroma releases keep only the plain IPA.
+  prune:
+    if: inputs.prune_only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scrub old Chroma releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          KEEP=$(jq -r '.apps[] | select(.bundleIdentifier == "com.spotify.client") | .downloadURL' apps.json | awk -F/ '{print $(NF-1)}')
+          [ -n "$KEEP" ] || { echo "::error::No Spotify entry in apps.json"; exit 1; }
+          bash scripts/chroma/prune_releases.sh "$KEEP"
+
   build:
+    if: ${{ !inputs.prune_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -46,8 +61,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - uses: astral-sh/setup-uv@v6
 
       - name: Install Playwright
         run: |
@@ -95,52 +108,17 @@ jobs:
           path: patch_error.png
           if-no-files-found: ignore
 
-      # Variants are listed in chroma-variants.json; each one gets its own source URL.
-      - name: Build variants
+      # Only the plain Spotify + Chroma build is published (chroma-variants.json).
+      - name: Build IPA
         id: build
         if: steps.fetch.outputs.should_build == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           BUILD="${{ steps.fetch.outputs.spotify_ver }}.${{ github.run_number }}"
           cp chroma_patched.ipa Spotify-Chroma.ipa
-          cp chroma_patched.ipa Spotify-Chroma-Watch.ipa
-          if python scripts/chroma/update_repo.py restore-watch base_spotify.ipa Spotify-Chroma-Watch.ipa; then
-            if [ -n "$SIDESTORE_TEAM_ID" ]; then
-              python scripts/chroma/update_repo.py watch-companion Spotify-Chroma-Watch.ipa "com.spotify.client.$SIDESTORE_TEAM_ID"
-            fi
-          else
-            echo "::warning::Base IPA has no Watch app, so the Watch variants are skipped"
-            rm Spotify-Chroma-Watch.ipa
-          fi
-
-          # EeveeSpotify is optional: if no .deb is found, only the Eevee variants are skipped.
-          tag="" url=""
-          for repo in $EEVEE_REPOS; do
-            release=$(gh api "repos/$repo/releases/latest" 2>/dev/null) || { echo "$repo: no releases"; continue; }
-            url=$(jq -r '[.assets[] | select(.name | test("(iphoneos-arm64|rootless)\\.deb$"))][0].browser_download_url // empty' <<<"$release")
-            if [ -n "$url" ]; then tag="$repo@$(jq -r .tag_name <<<"$release")"; break; fi
-            echo "$repo: no rootless .deb in latest release"
-          done
-          if [ -z "$url" ]; then
-            echo "::warning::No EeveeSpotify .deb found in: $EEVEE_REPOS. Eevee variants skipped."
-          else
-            echo "EeveeSpotify $tag: $url"
-            curl -fsSL "$url" -o eevee.deb
-            uv tool install --with lief "cyan @ git+https://github.com/asdfzxcvbn/pyzule-rw"
-            cyan -i Spotify-Chroma.ipa -o Spotify-Chroma-Eevee.ipa -f eevee.deb
-            if [ -f Spotify-Chroma-Watch.ipa ]; then
-              cyan -i Spotify-Chroma-Watch.ipa -o Spotify-Chroma-Eevee-Watch.ipa -f eevee.deb
-            fi
-          fi
-
-          for ipa in Spotify-Chroma*.ipa; do
-            python scripts/chroma/update_repo.py stamp "$ipa" "$BUILD"
-          done
-          ls -l Spotify-Chroma*.ipa
+          python scripts/chroma/update_repo.py stamp Spotify-Chroma.ipa "$BUILD"
+          ls -l Spotify-Chroma.ipa
           echo "number=$BUILD" >> "$GITHUB_OUTPUT"
-          echo "eevee=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Publish release
         id: release
@@ -149,17 +127,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           C_VER: ${{ steps.fetch.outputs.chroma_ver }}
           S_VER: ${{ steps.fetch.outputs.spotify_ver }}
-          EEVEE_VER: ${{ steps.build.outputs.eevee }}
           BASE_SOURCE: ${{ steps.fetch.outputs.base_source }}
         run: |
           # One tag per build, so a download URL never changes content. Reusing a URL made
           # SideStore check a cached feed's SHA-256 against a newer file and refuse it.
+          # The previous release is deleted after the feed points at this one.
           TAG="chroma-${C_VER}-spotify-${S_VER}-build${{ github.run_number }}"
-          NOTES="Spotify ${S_VER} patched with Chroma ${C_VER}.${EEVEE_VER:+ Eevee variants include EeveeSpotify ${EEVEE_VER}.}
+          NOTES="Spotify ${S_VER} patched with Chroma ${C_VER}.
           Base IPA from ${BASE_SOURCE}. Build ${{ steps.build.outputs.number }}.
 
-          $(sha256sum Spotify-Chroma*.ipa)"
-          gh release create "$TAG" Spotify-Chroma*.ipa --title "Chroma ${C_VER} for Spotify ${S_VER}" --notes "$NOTES" --latest
+          $(sha256sum Spotify-Chroma.ipa)"
+          gh release create "$TAG" Spotify-Chroma.ipa --title "Chroma ${C_VER} for Spotify ${S_VER}" --notes "$NOTES" --latest
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Update chroma-state.json and feeds
@@ -171,7 +149,7 @@ jobs:
           jq -n --arg c "$C_VER" --arg s "$S_VER" '{chroma: $c, spotify: $s}' > chroma-state.json
           python scripts/chroma/update_repo.py "${{ steps.release.outputs.tag }}" "$S_VER" "$C_VER" "$GITHUB_REPOSITORY" \
             --build "${{ steps.build.outputs.number }}" \
-            --newest "${{ steps.fetch.outputs.newest }}" ${{ steps.build.outputs.eevee && format('--eevee "{0}"', steps.build.outputs.eevee) || '' }}
+            --newest "${{ steps.fetch.outputs.newest }}"
 
       - name: Update README supported versions
         if: steps.fetch.outputs.should_build == 'true'
@@ -193,3 +171,10 @@ jobs:
           git commit -m "Auto-update: Chroma ${{ steps.fetch.outputs.chroma_ver }} for Spotify ${{ steps.fetch.outputs.spotify_ver }}"
           git pull --rebase origin main
           git push origin HEAD:main
+
+      # Only after the new feed is pushed, so the source never points at a deleted file.
+      - name: Delete older Chroma releases
+        if: steps.fetch.outputs.should_build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/chroma/prune_releases.sh "${{ steps.release.outputs.tag }}"

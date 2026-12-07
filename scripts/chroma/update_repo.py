@@ -12,10 +12,14 @@
       Re-prefix every bundle ID in the Watch app with BUNDLE_ID (the ID SideStore gives the
       iPhone app, e.g. com.spotify.client.ABCDE12345).
 
-  update_repo.py TAG SPOTIFY_VER CHROMA_VER REPO_SLUG [--build N] [--eevee VER]
-      For each variant in chroma-variants.json whose IPA was built, add the build to
-      that variant's feeds (keeping the newest 3 versions). If DOWNLOAD_BASE_URL is set
-      (e.g. a Cloudflare Worker fronting a private repo), downloads go through it.
+  update_repo.py TAG SPOTIFY_VER CHROMA_VER REPO_SLUG [--build N] [--newest VER]
+      For each variant in chroma-variants.json whose IPA was built, point that variant's
+      feeds at the new build. Only the newest build is listed, because the workflow deletes
+      the older releases. If DOWNLOAD_BASE_URL is set (e.g. a Cloudflare Worker fronting a
+      private repo), downloads go through it.
+
+restore-watch and watch-companion are kept as general helpers; the workflow no longer
+builds Watch variants.
 """
 
 import argparse
@@ -34,7 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VARIANTS = ROOT / "chroma-variants.json"
 BUNDLE_ID = "com.spotify.client"
-KEEP_VERSIONS = 3
+# Only the newest build stays listed (older releases are deleted after each publish).
+KEEP_VERSIONS = 1
 APP_STORE_ID = "324684580"
 
 
@@ -148,8 +153,7 @@ def default_source(owner: str, repo_url: str, feed: Path, name: str) -> dict:
         "identifier": f"com.{owner.lower()}.{feed.stem}",
         "apiVersion": "v2",
         "subtitle": "Auto-built Spotify with Chroma",
-        "description": f"Unofficial {name} IPA, rebuilt automatically when Chroma updates. "
-                       f"More variants: {repo_url}#spotify--chroma",
+        "description": f"Unofficial {name} IPA, rebuilt automatically when Chroma updates. {repo_url}",
         "iconURL": spotify_icon_url(),
         "website": repo_url,
         "tintColor": "1DB954",
@@ -159,7 +163,7 @@ def default_source(owner: str, repo_url: str, feed: Path, name: str) -> dict:
 
 
 def update_feed(feed: Path, tag, spotify_ver, chroma_ver, ipa: Path, asset, repo_slug,
-                name="Spotify + Chroma", build=None, eevee=None, watch=False, newest=None):
+                name="Spotify + Chroma", build=None, newest=None):
     owner = repo_slug.split("/")[0]
     repo_url = f"https://github.com/{repo_slug}"
     base = os.environ.get("DOWNLOAD_BASE_URL", "").rstrip("/")
@@ -183,19 +187,14 @@ def update_feed(feed: Path, tag, spotify_ver, chroma_ver, ipa: Path, asset, repo
             "appPermissions": {"entitlements": [], "privacy": {}},
         }
         data.setdefault("apps", []).append(app)
-    extras = "".join([
-        " EeveeSpotify is included." if eevee else "",
-        " The Watch app is included (experimental: needs a paid Apple ID and a signer that installs Watch apps)." if watch else "",
-    ])
     # Only the source listing shows this name; the home screen keeps the IPA's own "Spotify".
     app["name"] = f"{name} (Chroma {chroma_ver})"
     app["subtitle"] = f"Chroma {chroma_ver} · Spotify {spotify_ver}"
     app["localizedDescription"] = ("Spotify patched with Chroma (chroma.pw): shaders behind the player, "
-                                   "word-by-word lyrics, lock-screen lyrics and more." + extras +
+                                   "word-by-word lyrics, lock-screen lyrics and more."
                                    " Rebuilt automatically when Chroma updates.")
 
-    parts = [f"Chroma {chroma_ver}"] + ([f"EeveeSpotify {eevee}"] if eevee else []) + (["Watch app"] if watch else [])
-    description = f"Spotify {spotify_ver} + " + " + ".join(parts) + "."
+    description = f"Spotify {spotify_ver} + Chroma {chroma_ver}."
     if newest:
         description += (f" Older Chroma: the newest ({newest}) is waiting on a decrypted Spotify IPA. "
                         "This updates automatically once one is available.")
@@ -235,8 +234,7 @@ def update_variants(a):
 
     def publish(v, feed):
         update_feed(ROOT / feed, a.tag, a.spotify_ver, a.chroma_ver, ROOT / v["asset"], v["asset"], a.repo_slug,
-                    name=v["name"], build=a.build, eevee=a.eevee if v["eevee"] else None, watch=v["watch"],
-                    newest=a.newest or None)
+                    name=v["name"], build=a.build, newest=a.newest or None)
 
     for v in cfg["variants"]:
         if (ROOT / v["asset"]).exists():
@@ -269,7 +267,6 @@ def main(argv):
     p.add_argument("chroma_ver")
     p.add_argument("repo_slug")
     p.add_argument("--build", help="CFBundleVersion stamped into the IPAs")
-    p.add_argument("--eevee", help="EeveeSpotify version in the Eevee variants")
     p.add_argument("--newest", help="newest Chroma kit, when an older one was built as a fallback")
     update_variants(p.parse_args(argv))
 
