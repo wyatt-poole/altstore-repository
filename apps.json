@@ -79,6 +79,15 @@
       "bundleIdentifier": "com.wyattpoole.planner",
       "versions": [
         {
+          "version": "2.0.0",
+          "buildVersion": "4",
+          "date": "2026-12-07",
+          "localizedDescription": "Planner 2.0.0 (build 4).",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-2.0.0/Planner.ipa",
+          "size": 366199,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.1.0",
           "buildVersion": "3",
           "date": "2026-12-07",
@@ -108,11 +117,11 @@
         "entitlements": [],
         "privacy": {}
       },
-      "version": "1.1.0",
+      "version": "2.0.0",
       "versionDate": "2026-12-07",
-      "versionDescription": "Planner 1.1.0 (build 3).",
-      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-1.1.0/Planner.ipa",
-      "size": 339753
+      "versionDescription": "Planner 2.0.0 (build 4).",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/planner-2.0.0/Planner.ipa",
+      "size": 366199
     },
     {
       "name": "SideStoreBridge",
