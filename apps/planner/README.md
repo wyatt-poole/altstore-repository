@@ -1,54 +1,45 @@
 # Planner
 
-A small native iOS shell (SwiftUI + WKWebView, iOS 17+) around my planner web app.
-The web app runs on my own server; this app just shows it full screen and adds a few
-native touches. Bundle id `com.wyattpoole.planner`, installed with SideStore from
-this repo's source (`apps.json`).
+A native SwiftUI client (iOS 17+) for my planner. Bundle id `com.wyattpoole.planner`,
+installed with SideStore from this repo's source (`apps.json`).
 
-## What it does
-
-- Full-screen web view, edge to edge. The page handles the notch itself
-  (`viewport-fit=cover`); the background matches the page (light `#e7e4df`,
-  dark `#171513`) so nothing flashes white.
-- Pull to refresh. Swipe-back is off. Cookies and local storage persist.
-- If the server can't be reached it shows "Planner server is offline" with a
-  Retry button. On a cold start with the server off it tries WebKit's HTTP cache,
-  so the last copy shows if the server allowed caching it.
-- Reloads when you come back to the app after more than 60 seconds away.
-- Links to other hosts (and things like `mailto:` or the Claude app) open outside.
-- Three-finger long press opens a small settings sheet: the server host (not the
-  path) and "Reset setup".
+All planner logic lives on my server, so it can change without a rebuild. The app
+fetches a ready-made view as JSON and draws it with native SwiftUI: lists, swipe
+actions, drag to reorder, sheets and haptics. No web view.
 
 ## Setup (deep link)
 
 The server URL has a secret in it, so it is never in this repo. The app starts on a
-setup screen that says "Open your setup link". Open a link like this on the phone:
+setup screen that says "Open your setup link". Open this on the phone:
 
 ```
-wyattplanner://setup?u=<percent-encoded https URL of the planner>
+wyattplanner://setup?u=<percent-encoded base URL, ending in />
 ```
 
 For example `https://host.example/abc123/` becomes
 `wyattplanner://setup?u=https%3A%2F%2Fhost.example%2Fabc123%2F`.
-The app saves the URL (UserDefaults) and loads it. Opening a new setup link later
-replaces it.
+The URL is saved in UserDefaults; a new setup link replaces it.
 
-Fallback: copy the server URL (or the whole setup link), then long-press the
+Fallback: copy the base URL (or the whole setup link), then long-press the
 "Planner" title on the setup screen to paste it.
 
-## JS bridge
+Settings (server host and "Reset setup"): three-finger long press anywhere, or
+More > Server settings.
 
-The page can tell it's inside the app with `window.nativeShell === true`
-(set at document start). Messages:
+## Server contract
 
-```js
-const native = window.webkit?.messageHandlers?.native;
-native?.postMessage({ type: "haptic", style: "light" }); // light | medium | success | warning
-native?.postMessage({ type: "open", url: "https://claude.ai/" }); // opens outside the app
-native?.postMessage({ type: "badge", count: 3 }); // app icon badge, 0 clears it
-```
+- `GET {base}api/view` returns the whole screen: title, banner, progress, now card,
+  days with items, trash.
+- `POST {base}api/action` with `{"op": ..., ...}` (tick, untick, delete, restore,
+  empty_trash, minutes, reset_minutes, rename, lock, unlock, set_time, merge, split,
+  move, add, reorder, replan) returns the new view. A 409 means "refetch".
+- `POST {base}api/ask` with `{"text": ...}` returns `{"ok": true}`. The app then copies
+  the text, shows "Copied: paste it in the chat" and opens the chat.
 
-The first `badge` message asks for notification (badge) permission.
+The app refetches every 15 s while open, when it comes back to the foreground,
+after each action (using the response) and on pull to refresh. If the server is
+down the last view stays on screen (also cached on disk for cold starts), the sync
+dot turns red and actions show an error instead of being queued.
 
 ## Building
 

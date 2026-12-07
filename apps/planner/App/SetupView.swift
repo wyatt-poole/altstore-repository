@@ -9,12 +9,12 @@ struct SetupView: View {
 
     var body: some View {
         ZStack {
-            Color(uiColor: .plannerBackground).ignoresSafeArea()
+            Palette.bg.ignoresSafeArea()
 
             VStack(spacing: 18) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 64))
-                    .foregroundStyle(Color(uiColor: .plannerAccent))
+                    .foregroundStyle(Palette.brick)
 
                 Text("Planner")
                     .font(.largeTitle.weight(.bold))
@@ -27,7 +27,7 @@ struct SetupView: View {
                 if pasteError {
                     Text("The clipboard doesn't have a server link.")
                         .font(.footnote)
-                        .foregroundStyle(Color(uiColor: .plannerAccent))
+                        .foregroundStyle(Palette.brick)
                 }
             }
             .multilineTextAlignment(.center)

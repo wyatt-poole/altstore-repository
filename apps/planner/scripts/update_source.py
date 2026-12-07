@@ -32,10 +32,11 @@ def main():
     app.update({
         "name": "Planner",
         "developerName": "Wyatt",
-        "subtitle": "Native shell for my planner",
+        "subtitle": "Native client for my planner",
         "localizedDescription": (
-            "A small native app around my planner web app: full screen, pull to refresh, "
-            "haptics, app badge and an offline banner. Set it up by opening your setup link."
+            "A native SwiftUI client for my planner. The plan itself is worked out on my "
+            "server; the app shows it with native lists, swipes, drag to reorder and haptics. "
+            "Set it up by opening your setup link."
         ),
         "iconURL": ICON_URL,
         "tintColor": "c8371e",

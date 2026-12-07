@@ -1,7 +1,7 @@
 import Foundation
 
-// Holds the planner server URL. It contains a secret path, so it only ever
-// lives in UserDefaults on the device, never in the repo.
+// Holds the planner server base URL. It contains a secret path, so it only
+// ever lives in UserDefaults on the device, never in the repo.
 final class AppSettings: ObservableObject {
     private static let key = "serverURL"
 
@@ -20,6 +20,7 @@ final class AppSettings: ObservableObject {
 
     func reset() {
         UserDefaults.standard.removeObject(forKey: Self.key)
+        PlannerStore.clearCache()
         serverURL = nil
     }
 
@@ -43,13 +44,17 @@ final class AppSettings: ObservableObject {
         return validServer(trimmed)
     }
 
-    /// Only http(s) URLs with a host count as a server.
+    /// Only http(s) URLs with a host count. The path always ends in "/" so
+    /// "api/view" can be added on the end.
     private static func validServer(_ text: String) -> URL? {
-        guard let url = URL(string: text),
-              let scheme = url.scheme?.lowercased(),
+        guard var parts = URLComponents(string: text),
+              let scheme = parts.scheme?.lowercased(),
               scheme == "https" || scheme == "http",
-              url.host != nil
+              parts.host != nil
         else { return nil }
-        return url
+        if !parts.path.hasSuffix("/") { parts.path += "/" }
+        parts.query = nil
+        parts.fragment = nil
+        return parts.url
     }
 }
