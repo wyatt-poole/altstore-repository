@@ -24,9 +24,12 @@ struct HomeView: View {
                             .fixedSize()
                     }
                     ToolbarItem(placement: .principal) {
-                        Text(screen["title"].string ?? "Planner")
-                            .font(.headline)
+                        // App name, small and stylised ("planner."); the server can override it with nav_title.
+                        // The date lives in the big header below, so it isn't shown twice.
+                        (Text(screen["nav_title"].string ?? "planner")
                             .foregroundStyle(store.theme.ink)
+                         + Text(".").foregroundStyle(store.theme.brick))
+                            .font(.system(.headline, design: .rounded).weight(.heavy))
                             .onLongPressGesture(minimumDuration: 2) { openDebug() }
                     }
                     ToolbarItemGroup(placement: .topBarTrailing) {
