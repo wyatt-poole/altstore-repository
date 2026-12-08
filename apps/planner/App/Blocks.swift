@@ -35,11 +35,25 @@ extension EnvironmentValues {
     }
 }
 
+/// True inside a List cell (set by BlockRow). Buttons draw as plain list
+/// rows there; inside cards they keep the bordered look.
+private struct InListRowKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var inListRow: Bool {
+        get { self[InListRowKey.self] }
+        set { self[InListRowKey.self] = newValue }
+    }
+}
+
 /// Any block, drawn as a plain view (no list features).
 struct BlockView: View {
     let block: JSON
     @Environment(\.theme) private var theme
     @Environment(\.contentInk) private var contentInk
+    @Environment(\.inListRow) private var inListRow
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
@@ -50,22 +64,29 @@ struct BlockView: View {
         case "section": PlainSection(block: block)
         case "row": RowView(block: block)
         case "button": ButtonBlock(block: block)
+        case "menu": MenuBlock(block: block)
         case "toggle": ToggleBlock(block: block)
         case "stepper": StepperBlock(block: block)
         case "textfield": TextFieldBlock(block: block)
         case "timepicker": TimePickerBlock(block: block)
         case "picker": PickerBlock(block: block)
         case "progress":
-            ProgressBar(value: block["value"].double ?? 0,
-                        fill: theme.color(block["color"]) ?? theme.brick,
-                        track: (contentInk ?? theme.mute).opacity(0.2))
+            ProgressView(value: min(max(block["value"].double ?? 0, 0), 1))
+                .tint(theme.color(block["color"]) ?? theme.brick)
+                .accessibilityLabel(block["label"].string ?? "Progress")
         case "badge": BadgeView(block: block)
-        case "divider": Divider()
+        case "divider":
+            // In a list the section break already separates rows; only draw a line inside cards.
+            if !inListRow { Divider() }
         case "spacer": Spacer(minLength: CGFloat(block["size"].double ?? 8))
         case "image": ImageBlock(block: block)
         case "hstack":
-            HStack(spacing: spacing ?? 10) { children }
-                .fixedSize(horizontal: false, vertical: true)
+            if inListRow && SegmentRow.fits(block) {
+                SegmentRow(block: block)
+            } else {
+                HStack(spacing: spacing ?? 10) { children }
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         case "vstack":
             VStack(alignment: .leading, spacing: spacing) { children }
         default:
@@ -102,7 +123,7 @@ struct TextBlock: View {
 
     private var font: Font {
         switch block["style"].string {
-        case "title": return .title2.weight(.bold)
+        case "title": return .title3.weight(.semibold)
         case "headline": return .headline
         case "caption": return .footnote
         case "mono": return .body.monospacedDigit()
@@ -121,12 +142,10 @@ struct BadgeView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
+        // Plain tinted caption text, the way Reminders shows flags and tags.
         Text(block["text"].string ?? "")
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(theme.color(block["color"]) ?? theme.brick, in: Capsule())
+            .foregroundStyle(theme.color(block["color"] ?? block["tint"]) ?? theme.brick)
     }
 }
 
@@ -167,42 +186,58 @@ struct ProgressBar: View {
             }
         }
         .frame(height: 5)
-        .animation(.snappy, value: value)
+        .animation(.default, value: value)
     }
 }
 
 // MARK: - Containers
 
+/// A group of blocks. In a list it fills the cell (BlockRow paints the tone
+/// as the cell background); anywhere else it draws its own rounded card.
 struct CardBlock: View {
     let block: JSON
     @Environment(\.theme) private var theme
+    @Environment(\.inListRow) private var inListRow
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let stack = VStack(alignment: .leading, spacing: 8) {
             ForEach(indexed(block["children"].array ?? [])) { child in
                 BlockView(block: child.block)
             }
         }
-        .environment(\.contentInk, ink)
+        .environment(\.contentInk, CardBlock.ink(tone: tone, theme: theme))
+        .environment(\.inListRow, false)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay {
-            if tone == "outline" {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(theme.brick, lineWidth: 2)
+
+        Group {
+            if inListRow {
+                stack
+            } else {
+                stack
+                    .padding(16)
+                    .background(CardBlock.background(tone: tone, theme: theme),
+                                in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay {
+                        if tone == "outline" {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(theme.brick, lineWidth: 2)
+                        }
+                    }
             }
         }
-        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .contentShape(Rectangle())
         .onTapGesture {
-            if let action = block["action"] { store.perform(action) }
+            if let action = block["action"] {
+                store.tapHaptic(action)
+                store.perform(action)
+            }
         }
     }
 
     private var tone: String { block["tone"].string ?? "plain" }
 
-    private var background: Color {
+    static func background(tone: String, theme: Theme) -> Color {
         switch tone {
         case "ink": return theme.ink
         case "brick": return theme.brick
@@ -212,7 +247,7 @@ struct CardBlock: View {
     }
 
     /// Text color on top of the card; nil keeps the normal ink.
-    private var ink: Color? {
+    static func ink(tone: String, theme: Theme) -> Color? {
         switch tone {
         case "ink", "green": return theme.bg
         case "brick": return .white
@@ -221,16 +256,71 @@ struct CardBlock: View {
     }
 }
 
+/// Status line ("On track", "12 min behind"). Compact by default: an icon,
+/// a line of text and a thin bar on a lightly tinted cell. "compact": false
+/// brings back the full colored slab.
 struct BannerBlock: View {
     let block: JSON
     @Environment(\.theme) private var theme
 
-    var body: some View {
-        let tone = block["tone"].string ?? ""
-        let background = tone == "late" ? theme.brick : (tone == "early" ? theme.green : theme.ink)
-        let foreground = tone == "late" ? Color.white : theme.bg
+    /// The banner's color: "tint" if given, else from "tone" (late, early, anything else).
+    static func tint(_ block: JSON, theme: Theme) -> Color {
+        if let tint = theme.color(block["tint"]) { return tint }
+        switch block["tone"].string ?? "" {
+        case "late": return theme.brick
+        case "early": return theme.green
+        default: return theme.mute
+        }
+    }
 
-        VStack(alignment: .leading, spacing: 6) {
+    static func isCompact(_ block: JSON) -> Bool {
+        block["compact"].bool ?? true
+    }
+
+    private var icon: String {
+        if let icon = block["icon"].string { return icon }
+        switch block["tone"].string ?? "" {
+        case "late": return "exclamationmark.triangle.fill"
+        case "early": return "checkmark.circle.fill"
+        default: return "clock.fill"
+        }
+    }
+
+    var body: some View {
+        if BannerBlock.isCompact(block) { compact } else { slab }
+    }
+
+    private var compact: some View {
+        let tint = BannerBlock.tint(block, theme: theme)
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: icon)
+                .foregroundStyle(tint)
+                .imageScale(.medium)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                if let text = block["text"].string {
+                    Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.ink)
+                }
+                if let sub = block["sub"].string, !sub.isEmpty {
+                    Text(sub).font(.footnote).foregroundStyle(theme.mute)
+                }
+                if let progress = block["progress"].double {
+                    ProgressView(value: min(max(progress, 0), 1)).tint(tint).padding(.top, 2)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+        .animation(.default, value: block["tone"].string)
+    }
+
+    private var slab: some View {
+        let tone = block["tone"].string ?? ""
+        let background = theme.color(block["tint"]) ?? (tone == "late" ? theme.brick : (tone == "early" ? theme.green : theme.ink))
+        let foreground = tone == "late" || block["tint"] != nil ? Color.white : theme.bg
+
+        return VStack(alignment: .leading, spacing: 6) {
             if let text = block["text"].string {
                 Text(text).font(.headline)
             }
@@ -246,7 +336,8 @@ struct BannerBlock: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .animation(.snappy, value: tone)
+        .accessibilityElement(children: .combine)
+        .animation(.default, value: tone)
     }
 }
 
@@ -263,13 +354,18 @@ struct PlainSection: View {
             ForEach(indexed(block["children"].array ?? [])) { child in
                 BlockView(block: child.block)
             }
+            if let footer = block["footer"].string {
+                Text(footer).font(.footnote).foregroundStyle(theme.mute)
+            }
         }
     }
 }
 
 // MARK: - Row
 
-/// The planner row: tick circle, time, title, detail, badge.
+/// The planner row, laid out like Reminders: tick circle, time in a fixed
+/// column of monospaced digits, title with a secondary subtitle, then lock
+/// and badge accessories. "layout": "stacked" puts the time above the title (the 2.0 look).
 struct RowView: View {
     let block: JSON
     @Environment(\.theme) private var theme
@@ -278,9 +374,28 @@ struct RowView: View {
     /// Width of the tick column. Rows without a tick keep the space empty so
     /// every row's time, title and detail start at the same x.
     static let tickWidth: CGFloat = 30
+    @ScaledMetric(relativeTo: .subheadline) private var timeWidth: CGFloat = 44
+
+    private var ghost: Bool { block["ghost"].bool == true }
+    private var strike: Bool { block["strike"].bool ?? false }
+    private var locked: Bool { block["lock"].bool == true }
 
     var body: some View {
-        let strike = block["strike"].bool ?? false
+        if let action = block["action"], action.object != nil {
+            // A plain Button gives the system's cell highlight on press.
+            Button {
+                store.tapHaptic(action)
+                store.perform(action)
+            } label: {
+                content
+            }
+            .accessibilityHint(block["hint"].string ?? "Opens details")
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         HStack(spacing: 10) {
             // Indented (merged) rows sit behind a green bar.
             if block["indent"].bool == true {
@@ -289,50 +404,81 @@ struct RowView: View {
                     .frame(width: 3)
                     .padding(.vertical, 2)
                     .padding(.leading, 4)
+                    .accessibilityHidden(true)
             }
 
             checkColumn
 
-            VStack(alignment: .leading, spacing: 2) {
-                if block["time"] != nil || block["lock"].bool == true {
-                    HStack(spacing: 4) {
-                        if block["lock"].bool == true {
-                            Image(systemName: "lock.fill").font(.caption2)
-                        }
-                        Text(block["time"].string ?? "")
-                            .font(.subheadline.monospacedDigit().weight(.semibold))
-                    }
-                    .foregroundStyle(theme.color(block["time_color"]) ?? theme.ink)
-                }
-
-                Text(block["title"].string ?? "")
-                    .strikethrough(strike)
-                    .foregroundStyle(strike ? theme.mute : theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if let sub = block["sub"].string, !sub.isEmpty {
-                    Text(sub)
-                        .font(.footnote)
-                        .foregroundStyle(theme.mute)
+            if block["layout"].string == "stacked" {
+                stackedText
+            } else {
+                if let time = block["time"].string {
+                    Text(time)
+                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                        .foregroundStyle(theme.color(block["time_color"]) ?? theme.mute)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(width: timeWidth, alignment: .leading)
                 }
+                titleStack
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if locked && block["layout"].string != "stacked" {
+                Image(systemName: block["lock_icon"].string ?? "lock.fill")
+                    .font(.footnote)
+                    .foregroundStyle(theme.mute)
+                    .accessibilityLabel("Locked")
+            }
 
             if let badge = block["badge"], badge.object != nil {
                 BadgeView(block: badge)
                     .fixedSize()
             }
-        }
-        .padding(.vertical, 4)
-        .frame(minHeight: 44)
-        .opacity(block["dim"].bool == true ? 0.6 : 1)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if let action = block["action"] {
-                Haptics.play("light")
-                store.perform(action)
+
+            if block["chevron"].bool == true {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
+        }
+        .opacity(ghost ? 0.45 : (block["dim"].bool == true ? 0.6 : 1))
+        .contentShape(Rectangle())
+    }
+
+    private var titleStack: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(block["title"].string ?? "")
+                .italic(ghost)
+                .strikethrough(strike)
+                .foregroundStyle(strike || ghost ? theme.mute : theme.ink)
+                .lineLimit(3)
+
+            if let sub = block["sub"].string, !sub.isEmpty {
+                Text(sub)
+                    .font(.subheadline)
+                    .italic(ghost)
+                    .foregroundStyle(theme.mute)
+                    .lineLimit(2)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The 2.0 layout: lock + time above the title.
+    private var stackedText: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if block["time"] != nil || locked {
+                HStack(spacing: 4) {
+                    if locked {
+                        Image(systemName: "lock.fill").font(.caption2)
+                    }
+                    Text(block["time"].string ?? "")
+                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                }
+                .foregroundStyle(theme.color(block["time_color"]) ?? theme.ink)
+            }
+            titleStack
         }
     }
 
@@ -342,19 +488,20 @@ struct RowView: View {
         if let check = block["check"], check.object != nil {
             let on = check["on"].bool ?? false
             Button {
-                Haptics.play(on ? "light" : "success")
+                store.tapHaptic(check["action"], fallback: on ? "light" : "success")
                 store.perform(check["action"])
             } label: {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
                     .foregroundStyle(on ? theme.green : theme.mute)
                     .contentTransition(.symbolEffect(.replace))
-                    .frame(width: Self.tickWidth, height: 44)
-                    .contentShape(Rectangle())
+                    .frame(width: Self.tickWidth)
+                    // 44 pt tap target without making the row taller.
+                    .contentShape(Rectangle().inset(by: -8))
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(on ? "Mark not done" : "Mark done")
-        } else {
+        } else if block["time"] != nil {
             Color.clear.frame(width: Self.tickWidth, height: 1)
         }
     }
@@ -362,36 +509,87 @@ struct RowView: View {
 
 // MARK: - Controls
 
+/// Button colors by style, shared by every place a button can appear.
+struct ButtonColors {
+    let block: JSON
+    let theme: Theme
+
+    var style: String { block["style"].string ?? "secondary" }
+
+    /// The button's main color: "tint" if given, else by style.
+    var tint: Color {
+        if let tint = theme.color(block["tint"]) { return tint }
+        switch style {
+        case "green": return theme.green
+        case "destructive": return .red
+        default: return theme.brick
+        }
+    }
+
+    var isDestructive: Bool { style == "destructive" || block["role"].string == "destructive" }
+}
+
 struct ButtonBlock: View {
     let block: JSON
     @Environment(\.theme) private var theme
     @Environment(\.inFloatingBar) private var inFloatingBar
+    @Environment(\.inListRow) private var inListRow
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
         if inFloatingBar {
             floating
+        } else if inListRow && !["bordered", "prominent"].contains(block["display"].string ?? "") {
+            listRow
         } else {
             standard
         }
     }
 
-    private var style: String { block["style"].string ?? "secondary" }
+    private var colors: ButtonColors { ButtonColors(block: block, theme: theme) }
+    private var style: String { colors.style }
     private var label: String { block["label"].string ?? "" }
     private var icon: String? { block["icon"].string }
 
-    /// Text and icon color for each style (icons always match the text).
-    private var foreground: Color {
-        switch style {
-        case "primary", "green": return .white
-        case "destructive": return theme.brick
-        default: return theme.ink
-        }
+    private func tap() {
+        store.tapHaptic(block["action"], fallback: colors.isDestructive ? "warning" : "light")
+        store.perform(block["action"])
     }
 
-    private func tap() {
-        Haptics.play("light")
-        store.perform(block["action"])
+    /// Settings-style row: icon in a fixed column, text, optional chevron.
+    /// primary = tinted and bold, green = green, destructive = red,
+    /// secondary = normal text with a tinted icon.
+    private var listRow: some View {
+        let tint = colors.tint
+        let textColor: Color = {
+            switch style {
+            case "primary", "green", "destructive": return tint
+            default: return block["tint"] != nil ? tint : theme.ink
+            }
+        }()
+        return Button(role: colors.isDestructive ? .destructive : nil, action: tap) {
+            HStack {
+                let title = Text(label)
+                    .fontWeight(style == "primary" || style == "green" ? .semibold : nil)
+                    .foregroundStyle(textColor)
+                if let icon {
+                    Label { title } icon: { Image(systemName: icon).foregroundStyle(tint) }
+                } else {
+                    title
+                }
+                Spacer(minLength: 8)
+                if let value = block["value_text"].string {
+                    Text(value).foregroundStyle(theme.mute)
+                }
+                if block["chevron"].bool == true {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+        .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
     }
 
     /// Label on one line: shrinks a little before it would ever wrap.
@@ -407,31 +605,35 @@ struct ButtonBlock: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-        .foregroundStyle(foreground)
     }
 
+    /// Inside cards: system bordered buttons (filled for primary/green, tinted for the rest).
     @ViewBuilder
     private var standard: some View {
         let full = block["full"].bool ?? false
-        let button = Button(role: style == "destructive" ? .destructive : nil, action: tap) {
+        let button = Button(role: colors.isDestructive ? .destructive : nil, action: tap) {
             content
                 .fixedSize(horizontal: !full, vertical: false)
-                .frame(maxWidth: full ? .infinity : nil, minHeight: 30, maxHeight: .infinity)
+                .frame(maxWidth: full ? .infinity : nil)
         }
+        .controlSize(full ? .large : .regular)
+        .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
         switch style {
-        case "primary":
-            button.buttonStyle(.borderedProminent).tint(theme.brick)
-        case "green":
-            button.buttonStyle(.borderedProminent).tint(theme.green)
+        case "primary", "green":
+            button.buttonStyle(.borderedProminent).tint(colors.tint)
         case "destructive":
-            button.buttonStyle(.bordered).tint(theme.brick)
+            button.buttonStyle(.bordered).tint(.red)
         default:
-            button.buttonStyle(.bordered).tint(theme.ink)
+            if block["display"].string == "prominent" {
+                button.buttonStyle(.borderedProminent).tint(colors.tint)
+            } else {
+                button.buttonStyle(.bordered).tint(colors.tint)
+            }
         }
     }
 
-    /// The bottom bar look from 1.1: a round brick "+" for icon-only buttons,
-    /// a tall capsule for labelled ones.
+    /// The old floating bar look (screen.fab_style = "floating"): a round "+"
+    /// for icon-only buttons, a tall capsule for labelled ones.
     @ViewBuilder
     private var floating: some View {
         let fill: Color = {
@@ -466,6 +668,158 @@ struct ButtonBlock: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
+    }
+}
+
+/// Three or more buttons side by side in a list cell (like a day switcher):
+/// equal-width borderless buttons, icon over label; "primary" ones (the
+/// selected one) are tinted and bold.
+struct SegmentRow: View {
+    let block: JSON
+    @Environment(\.theme) private var theme
+    @EnvironmentObject private var store: ScreenStore
+
+    /// Only hstacks made purely of buttons get this treatment.
+    static func fits(_ block: JSON) -> Bool {
+        let kids = (block["children"].array ?? []).filter { $0.object != nil }
+        return !kids.isEmpty && kids.allSatisfy { $0["type"].string == "button" }
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(indexed(block["children"].array ?? [])) { item in
+                segment(item.block)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func segment(_ button: JSON) -> some View {
+        let colors = ButtonColors(block: button, theme: theme)
+        let selected = colors.style == "primary" || colors.style == "green"
+        let label = button["label"].string ?? ""
+        return Button {
+            store.tapHaptic(button["action"])
+            store.perform(button["action"])
+        } label: {
+            VStack(spacing: 3) {
+                if let icon = button["icon"].string {
+                    Image(systemName: icon).imageScale(.medium)
+                }
+                Text(label)
+                    .font(.caption.weight(selected ? .semibold : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .foregroundStyle(selected || colors.isDestructive ? colors.tint : theme.ink)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// {"type":"menu","label","icon","style","items":[...]}: a button that opens a
+/// native menu. Items are menu items (see MenuItems).
+struct MenuBlock: View {
+    let block: JSON
+    @Environment(\.theme) private var theme
+    @Environment(\.inListRow) private var inListRow
+
+    var body: some View {
+        let colors = ButtonColors(block: block, theme: theme)
+        let label = block["label"].string ?? ""
+        Menu {
+            MenuItems(items: block["items"].array ?? [])
+        } label: {
+            if inListRow {
+                HStack {
+                    let title = Text(label).foregroundStyle(colors.style == "secondary" ? theme.ink : colors.tint)
+                    if let icon = block["icon"].string {
+                        Label { title } icon: { Image(systemName: icon).foregroundStyle(colors.tint) }
+                    } else {
+                        title
+                    }
+                    Spacer(minLength: 8)
+                    if let value = block["value_text"].string {
+                        Text(value).foregroundStyle(theme.mute)
+                    }
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            } else if let icon = block["icon"].string, label.isEmpty {
+                Image(systemName: icon)
+            } else if let icon = block["icon"].string {
+                Label(label, systemImage: icon)
+            } else {
+                Text(label)
+            }
+        }
+        .accessibilityLabel(label.isEmpty ? "More" : label)
+    }
+}
+
+/// Native menu contents from JSON items:
+///   {"label","icon","action","role":"destructive"|"destructive":true, "disabled"}
+///   {"type":"divider"}
+///   {"type":"section","title","items":[...]}
+///   {"type":"menu","label","icon","items":[...]}  (a submenu)
+/// Used by menu blocks, row context menus and the toolbar overflow.
+struct MenuItems: View {
+    let items: [JSON]
+    @EnvironmentObject private var store: ScreenStore
+
+    var body: some View {
+        ForEach(indexed(items)) { entry in
+            item(entry.block)
+        }
+    }
+
+    @ViewBuilder
+    private func item(_ item: JSON) -> some View {
+        switch item["type"].string ?? "" {
+        case "divider":
+            Divider()
+        case "section":
+            Section(item["title"].string ?? "") {
+                MenuItems(items: item["items"].array ?? [])
+            }
+        case "menu":
+            Menu {
+                MenuItems(items: item["items"].array ?? [])
+            } label: {
+                label(item)
+            }
+        default:
+            let destructive = item["role"].string == "destructive" || item["destructive"].bool == true
+                || item["style"].string == "destructive"
+            Button(role: destructive ? .destructive : nil) {
+                store.tapHaptic(item["action"], fallback: destructive ? "warning" : "light")
+                store.perform(item["action"])
+            } label: {
+                label(item)
+            }
+            .disabled(item["disabled"].bool == true)
+        }
+    }
+
+    @ViewBuilder
+    private func label(_ item: JSON) -> some View {
+        let text = item["label"].string ?? ""
+        if let icon = item["icon"].string {
+            if let sub = item["sub"].string {
+                Label { Text(text); Text(sub) } icon: { Image(systemName: icon) }
+            } else {
+                Label(text, systemImage: icon)
+            }
+        } else {
+            Text(text)
+        }
     }
 }
 

@@ -18,6 +18,8 @@ final class ScreenStore: ObservableObject {
     @Published var toast: ToastState?
     @Published var scrollTarget: String?
     @Published var showDebug = false
+    /// An action waiting for the user to confirm (action.confirm).
+    @Published var pendingConfirm: ConfirmState?
 
     // Shown in the debug panel.
     @Published private(set) var lastError: String?
@@ -26,6 +28,11 @@ final class ScreenStore: ObservableObject {
 
     var theme: Theme { Theme(config: config) }
     var killed: Bool { config["kill"].bool ?? false }
+
+    /// config.flags.<name>, true unless the server says otherwise.
+    func flag(_ name: String, _ fallback: Bool = true) -> Bool {
+        config["flags"][name].bool ?? fallback
+    }
 
     /// Called after every successful home refresh (widgets etc. hang off this).
     var afterRefresh: (@MainActor (ScreenStore) -> Void)?
@@ -127,7 +134,32 @@ final class ScreenStore: ObservableObject {
     /// Runs a server Action: {"op","args"}, {"sheet","args"} or {"hook"}.
     /// Controls pass their new value, which is added to args as "value".
     func perform(_ action: JSON?, value: JSON? = nil) {
-        guard let action else { return }
+        guard let action, action.object != nil else { return }
+        // {"confirm": {...}} asks first with a native dialog; the dialog calls back with confirmed: true.
+        if let confirm = action["confirm"], confirm.object != nil {
+            pendingConfirm = ConfirmState(action: action, value: value, confirm: confirm)
+            return
+        }
+        run(action: action, value: value)
+    }
+
+    /// Runs an action without asking (after a confirm dialog said yes).
+    func confirmed(_ state: ConfirmState) {
+        pendingConfirm = nil
+        run(action: state.action, value: state.value)
+    }
+
+    /// Plays action.haptic if the server set one, otherwise `fallback`.
+    /// Pass nil as fallback to stay quiet when the server didn't ask.
+    func tapHaptic(_ action: JSON?, fallback: String? = "light") {
+        if let style = action["haptic"].string {
+            if style != "none" { Haptics.play(style) }
+        } else if let fallback, action != nil {
+            Haptics.play(fallback)
+        }
+    }
+
+    private func run(action: JSON, value: JSON?) {
         var args = action["args"] ?? .object([:])
         if let value { args = args.merging(["value": value]) }
 
@@ -162,7 +194,7 @@ final class ScreenStore: ObservableObject {
         } catch {
             if isCancellation(error) { return }
             note(error: "\(op): \(error.localizedDescription)")
-            showToast("Couldn't do that. The planner didn't answer.")
+            showToast("Couldn't do that. The planner didn't answer.", icon: "exclamationmark.triangle")
             Haptics.play("error")
         }
     }
@@ -220,7 +252,8 @@ final class ScreenStore: ObservableObject {
         case "haptic":
             Haptics.play(hook["style"].string)
         case "toast":
-            showToast(hook["text"].string ?? "", actionLabel: hook["action_label"].string, action: hook["action"])
+            showToast(hook["text"].string ?? "", actionLabel: hook["action_label"].string, action: hook["action"],
+                      icon: hook["icon"].string, seconds: hook["seconds"].double)
         case "open_url":
             if let text = hook["url"].string, let url = URL(string: text) {
                 UIApplication.shared.open(url)
@@ -266,14 +299,17 @@ final class ScreenStore: ObservableObject {
 
     // MARK: Toasts and debug
 
-    func showToast(_ text: String, actionLabel: String? = nil, action: JSON? = nil) {
+    func showToast(_ text: String, actionLabel: String? = nil, action: JSON? = nil,
+                   icon: String? = nil, seconds: Double? = nil) {
         guard !text.isEmpty else { return }
-        let new = ToastState(text: text, actionLabel: actionLabel, action: action)
-        withAnimation(.snappy) { toast = new }
+        let new = ToastState(text: text, actionLabel: actionLabel, action: action, icon: icon)
+        let wait = max(1.5, seconds ?? (actionLabel == nil ? 3 : 5))
+        withAnimation { toast = new }
+        UIAccessibility.post(notification: .announcement, argument: text)
         Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 4_500_000_000)
+            try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
             guard let self, self.toast?.id == new.id else { return }
-            withAnimation(.snappy) { self.toast = nil }
+            withAnimation { self.toast = nil }
         }
     }
 
@@ -298,7 +334,7 @@ final class ScreenStore: ObservableObject {
     private func setHome(_ screen: JSON, ticket: Int, polled: Bool) {
         guard ticket > shownTicket else { return }
         shownTicket = ticket
-        withAnimation(.snappy) {
+        withAnimation {
             home = screen
             if let newConfig = screen["config"], !newConfig.isNull { config = newConfig }
         }
@@ -372,9 +408,23 @@ struct SheetState: Identifiable {
     var screen: JSON?
 }
 
+/// An action held back until the user answers its confirm dialog.
+struct ConfirmState: Identifiable {
+    let id = UUID()
+    let action: JSON
+    let value: JSON?
+    let confirm: JSON
+
+    var title: String { confirm["title"].string ?? "Are you sure?" }
+    var message: String? { confirm["message"].string }
+    var button: String { confirm["button"].string ?? "OK" }
+    var destructive: Bool { confirm["destructive"].bool ?? false }
+}
+
 struct ToastState: Identifiable, Equatable {
     let id = UUID()
     let text: String
     let actionLabel: String?
     let action: JSON?
+    var icon: String? = nil
 }
