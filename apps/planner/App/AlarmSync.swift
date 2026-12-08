@@ -29,6 +29,12 @@ final class AlarmSync {
         let snoozeMin: Int
     }
 
+    /// For the Stop intent: syncs against the saved server, if there is one.
+    func syncSaved() async {
+        guard let text = UserDefaults.standard.string(forKey: "serverURL"), let base = URL(string: text) else { return }
+        await sync(base: base) { _ in }
+    }
+
     func sync(base: URL, log: @escaping (String) -> Void) async {
         guard !running else { return }
         running = true

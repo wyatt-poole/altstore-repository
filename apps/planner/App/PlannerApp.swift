@@ -6,14 +6,24 @@ import SwiftUI
 struct PlannerApp: App {
     @StateObject private var settings = AppSettings()
 
+    init() {
+        // After an alarm's Stop (which can run with the app in the background),
+        // pick up the server's new list right away.
+        AlarmDismissReporter.afterStop = { await AlarmSync.shared.syncSaved() }
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(settings)
                 // wyattplanner://setup?u=... saves the server and loads it.
+                // wyattplanner://checkin = the I'm up button on the "Still up?" push.
+                // wyattplanner://wake just opens the app (which syncs the alarms).
                 .onOpenURL { url in
                     if let server = AppSettings.serverURL(fromSetupLink: url) {
                         settings.save(server)
+                    } else if url.host?.lowercased() == "checkin" {
+                        Task { await AlarmDismissReporter.checkin() }
                     }
                 }
         }
