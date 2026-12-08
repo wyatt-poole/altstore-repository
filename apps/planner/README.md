@@ -40,6 +40,9 @@ action, with Reload, Clear cache, Reset setup and Run test hook.
 - `config.kill = true` shows only `config.kill_message` with a Retry button.
 - The last good screen is cached on disk and shown offline with a red sync dot.
 
+Full block and field list: [SCREEN_CONTRACT.md](SCREEN_CONTRACT.md). What 2.2 changed
+for the native look: [NATIVE_FEEL.md](NATIVE_FEEL.md).
+
 ## Extras (2.1)
 
 - Widgets (small, medium, lock screen rectangular and inline) read
@@ -63,6 +66,8 @@ CI does it: `.github/workflows/planner.yml` runs on pushes that touch
 `iphoneos` with signing off, zips `Payload/` into an unsigned `Planner.ipa`,
 uploads it to the release `planner-<version>` (replacing the file on rebuilds) and
 updates the Planner entry in `apps.json`. SideStore signs it on the phone.
+A manual run with `publish` off (or any run off `main`) only builds and keeps the
+.ipa as a workflow artifact.
 
 To bump the version, change `MARKETING_VERSION` in `project.yml`; the build number
 is the workflow run number.

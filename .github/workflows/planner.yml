@@ -2,6 +2,8 @@ name: Planner IPA
 
 # Builds apps/planner (unsigned), uploads Planner.ipa to the planner-<version>
 # release (replacing the asset on rebuilds) and updates the Planner entry in apps.json.
+# A manual run with publish=false (or any run off main) only builds and keeps the
+# .ipa as a workflow artifact: no release, no apps.json change.
 on:
   push:
     branches: [main]
@@ -13,6 +15,10 @@ on:
       runner:
         description: macOS runner label (Intel is the default; arm64 queues were stuck on 2026-12-07)
         default: macos-15-intel
+      publish:
+        description: Publish the release and update apps.json (only ever on main)
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -64,7 +70,15 @@ jobs:
       - name: Package IPA
         run: ./scripts/package_ipa.sh
 
+      - name: Keep the IPA as a workflow artifact (build-only runs)
+        if: ${{ !(github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Planner-${{ steps.ver.outputs.version }}-${{ github.run_number }}
+          path: apps/planner/Planner.ipa
+
       - name: Upload to release
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,6 +92,7 @@ jobs:
           gh release upload "$TAG" Planner.ipa --clobber
 
       - name: Update apps.json
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
         run: |
           TAG=${{ steps.ver.outputs.tag }}
           URL="https://github.com/${{ github.repository }}/releases/download/$TAG/Planner.ipa"

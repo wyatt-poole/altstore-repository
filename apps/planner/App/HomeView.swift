@@ -1,8 +1,16 @@
 import SwiftUI
 import UIKit
 
-// The home screen around the server's "home" screen: title header, toolbar,
-// floating buttons, sheets, toasts, offline and kill states.
+// The home screen around the server's "home" screen: large title, toolbar,
+// bottom bar, sheets, toasts, confirm dialogs, offline and kill states.
+//
+// Screen keys read here (all optional):
+//   title, subtitle, nav_title
+//   title_display: "large" (default) | "inline" (the 2.1 look: small "planner." in the bar)
+//   toolbar: [button | menu] with "placement": "leading" | "trailing" (default) | "bottom"
+//   fab: [button | menu], drawn in the bottom toolbar
+//   fab_style: "toolbar" (default) | "floating" (the 2.0 round buttons)
+//   empty: {"title", "icon", "text"} shown when there are no blocks
 struct HomeView: View {
     @EnvironmentObject var settings: AppSettings
     @Environment(\.scenePhase) private var scenePhase
@@ -15,33 +23,32 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationBarTitleDisplayMode(.inline)
+                .navigationTitle(largeTitle ? (screen["title"].string ?? "Planner") : "")
+                .navigationBarTitleDisplayMode(largeTitle ? .large : .inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Text(appVersionLabel)
-                            .font(.caption)
-                            .foregroundStyle(store.theme.mute)
-                            .fixedSize()
-                    }
-                    ToolbarItem(placement: .principal) {
-                        // App name, small and stylised ("planner."); the server can override it with nav_title.
-                        // The date lives in the big header below, so it isn't shown twice.
-                        (Text(screen["nav_title"].string ?? "planner")
-                            .foregroundStyle(store.theme.ink)
-                         + Text(".").foregroundStyle(store.theme.brick))
-                            .font(.system(.headline, design: .rounded).weight(.heavy))
-                            .onLongPressGesture(minimumDuration: 2) { openDebug() }
-                    }
-                    ToolbarItemGroup(placement: .topBarTrailing) {
-                        ForEach(indexed(screen["toolbar"].array ?? [])) { item in
-                            BlockView(block: item.block)
+                    if !largeTitle {
+                        ToolbarItem(placement: .principal) {
+                            // App name, small and stylised ("planner."); nav_title overrides it.
+                            (Text(screen["nav_title"].string ?? "planner")
+                                .foregroundStyle(store.theme.ink)
+                             + Text(".").foregroundStyle(store.theme.brick))
+                                .font(.system(.headline, design: .rounded).weight(.heavy))
+                                .onLongPressGesture(minimumDuration: 2) { openDebug() }
                         }
-                        SyncDot(online: store.online)
                     }
+                    if !store.online {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Image(systemName: "wifi.slash")
+                                .foregroundStyle(.secondary)
+                                .accessibilityLabel("Offline")
+                        }
+                    }
+                    ScreenToolbar(items: screen["toolbar"].array ?? [],
+                                  fab: fabStyle == "floating" || store.killed ? [] : screen["fab"].array ?? [])
                 }
-                .toolbarBackground(store.theme.bg, for: .navigationBar)
-                .safeAreaInset(edge: .bottom) { fab }
-                .overlay(alignment: .bottom) { toastView }
+                .safeAreaInset(edge: .bottom) { floatingBar }
+                .overlay(alignment: .bottom) { ToastHost() }
+                .confirmDialog(store: store, inSheet: false)
         }
         .tint(store.theme.brick)
         .environmentObject(store)
@@ -51,12 +58,14 @@ struct HomeView: View {
                 .environmentObject(store)
                 .environment(\.theme, store.theme)
                 .environmentObject(settings)
+                .tint(store.theme.brick)
         }
         .sheet(isPresented: $store.showDebug) {
             DebugView()
                 .environmentObject(store)
                 .environmentObject(settings)
                 .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         }
         .background(ThreeFingerPress { openDebug() })
         .onAppear {
@@ -78,6 +87,12 @@ struct HomeView: View {
         store.home?["screen"] ?? .object([:])
     }
 
+    private var largeTitle: Bool {
+        (screen["title_display"].string ?? "large") != "inline" && store.home != nil && !store.killed
+    }
+
+    private var fabStyle: String { screen["fab_style"].string ?? "toolbar" }
+
     @ViewBuilder
     private var content: some View {
         if store.killed {
@@ -85,56 +100,68 @@ struct HomeView: View {
                 Task { await store.refreshHome() }
             }
         } else if store.home != nil {
-            ScreenList(screen: screen, refresh: { await store.refreshHome() }) {
+            ScreenList(screen: screen, refresh: { await store.refreshHome() },
+                       bottomPadding: fabStyle == "floating" ? 72 : 0) {
                 header
-            }
-        } else {
-            VStack(spacing: 14) {
-                if store.online {
-                    ProgressView()
-                    Text("Loading").foregroundStyle(store.theme.mute)
-                } else {
-                    Image(systemName: "wifi.slash").font(.largeTitle).foregroundStyle(store.theme.mute)
-                    Text("Planner server is offline").font(.headline).foregroundStyle(store.theme.ink)
-                    Button("Retry") { Task { await store.refreshHome() } }
-                        .buttonStyle(.borderedProminent)
+                if (screen["blocks"].array ?? []).isEmpty {
+                    EmptyScreen(screen: screen)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if store.online {
+            ProgressView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(store.theme.bg.ignoresSafeArea())
+        } else {
+            ContentUnavailableView {
+                Label("Planner Is Offline", systemImage: "wifi.slash")
+            } description: {
+                Text("The planner server didn't answer.")
+            } actions: {
+                Button("Try Again") { Task { await store.refreshHome() } }
+                    .buttonStyle(.borderedProminent)
+            }
             .background(store.theme.bg.ignoresSafeArea())
         }
     }
 
-    /// Big title + subtitle at the top of the list. Long-press 2 s for debug.
+    /// Subtitle under the large title (or the whole title when inline).
+    /// Long-press it 2 s for the debug panel.
+    @ViewBuilder
     private var header: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(screen["title"].string ?? "Planner")
-                    .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(store.theme.ink)
-                if let subtitle = screen["subtitle"].string, !subtitle.isEmpty {
-                    Text(subtitle).font(.subheadline).foregroundStyle(store.theme.mute)
+        let subtitle = screen["subtitle"].string ?? ""
+        if !largeTitle || !subtitle.isEmpty || !store.online {
+            Section {
+                VStack(alignment: .leading, spacing: 2) {
+                    if !largeTitle {
+                        Text(screen["title"].string ?? "Planner")
+                            .font(.largeTitle.weight(.bold))
+                            .foregroundStyle(store.theme.ink)
+                    }
+                    if !subtitle.isEmpty {
+                        Text(subtitle).font(.subheadline).foregroundStyle(store.theme.mute)
+                    }
+                    if !store.online {
+                        Label(store.config["labels"]["offline"].string ?? "Offline, retrying",
+                              systemImage: "wifi.slash")
+                            .font(.footnote)
+                            .foregroundStyle(store.theme.mute)
+                    }
                 }
-                if !store.online {
-                    Label(store.config["labels"]["offline"].string ?? "Offline, retrying",
-                          systemImage: "wifi.slash")
-                        .font(.footnote)
-                        .foregroundStyle(store.theme.brick)
-                        .padding(.top, 2)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onLongPressGesture(minimumDuration: 2) { openDebug() }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                .accessibilityElement(children: .combine)
             }
-            .contentShape(Rectangle())
-            .onLongPressGesture(minimumDuration: 2) { openDebug() }
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
         }
     }
 
-    /// Floating buttons from screen.fab.
+    /// The 2.0 floating buttons, only when screen.fab_style = "floating".
     @ViewBuilder
-    private var fab: some View {
+    private var floatingBar: some View {
         let items = indexed(screen["fab"].array ?? [])
-        if !items.isEmpty && !store.killed {
+        if fabStyle == "floating" && !items.isEmpty && !store.killed {
             HStack(spacing: 12) {
                 ForEach(items) { item in
                     BlockView(block: item.block)
@@ -143,26 +170,8 @@ struct HomeView: View {
             .environment(\.inFloatingBar, true)
             .padding(8)
             .background(.ultraThinMaterial, in: Capsule())
-            .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
             .padding(.bottom, 6)
         }
-    }
-
-    @ViewBuilder
-    private var toastView: some View {
-        if let toast = store.toast {
-            ToastView(toast: toast)
-                .padding(.bottom, 84)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-        }
-    }
-
-    /// "v2.0.0 (12)" from the bundle.
-    private var appVersionLabel: String {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = info?["CFBundleVersion"] as? String ?? "?"
-        return "v\(short) (\(build))"
     }
 
     private func openDebug() {
@@ -171,13 +180,120 @@ struct HomeView: View {
     }
 }
 
-/// A server screen shown as a sheet.
+/// Toolbar contents from screen.toolbar and screen.fab.
+/// Top bar: icon buttons; more than 3 on the trailing side fold into a "..." menu.
+/// Bottom bar (fab): the first item with its title (like Reminders' "New Reminder"),
+/// the rest as icons on the right.
+struct ScreenToolbar: ToolbarContent {
+    let items: [JSON]
+    let fab: [JSON]
+
+    var body: some ToolbarContent {
+        let leading = items.filter { $0["placement"].string == "leading" }
+        let bottom = items.filter { $0["placement"].string == "bottom" } + fab
+        let trailing = items.filter { ($0["placement"].string ?? "trailing") == "trailing" }
+        let shown = trailing.count > 3 ? Array(trailing.prefix(2)) : trailing
+        let overflow = trailing.count > 3 ? Array(trailing.dropFirst(2)) : []
+
+        ToolbarItemGroup(placement: .topBarLeading) {
+            ForEach(indexed(leading)) { item in ToolbarBlock(block: item.block) }
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            ForEach(indexed(shown)) { item in ToolbarBlock(block: item.block) }
+            if !overflow.isEmpty {
+                Menu {
+                    MenuItems(items: overflow)
+                } label: {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
+            }
+        }
+        ToolbarItemGroup(placement: .bottomBar) {
+            if let first = bottom.first {
+                ToolbarBlock(block: first, showTitle: first["show_title"].bool ?? true, bottom: true)
+                Spacer()
+                ForEach(indexed(Array(bottom.dropFirst()))) { item in
+                    ToolbarBlock(block: item.block, showTitle: item.block["show_title"].bool ?? false, bottom: true)
+                }
+            }
+        }
+    }
+}
+
+/// One toolbar button or menu. Icons are used when there is one; the label
+/// becomes the accessibility label.
+struct ToolbarBlock: View {
+    let block: JSON
+    var showTitle = false
+    var bottom = false
+    @EnvironmentObject private var store: ScreenStore
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        let colors = ButtonColors(block: block, theme: theme)
+        let label = block["label"].string ?? ""
+        Group {
+            if block["type"].string == "menu" {
+                Menu {
+                    MenuItems(items: block["items"].array ?? [])
+                } label: {
+                    labelView(label, icon: block["icon"].string ?? "ellipsis.circle")
+                }
+            } else {
+                Button(role: colors.isDestructive ? .destructive : nil) {
+                    store.tap(block["action"])
+                } label: {
+                    labelView(label, icon: icon)
+                }
+                .disabled(block["disabled"].bool == true)
+            }
+        }
+        .tint(block["tint"] != nil || colors.isDestructive ? colors.tint : nil)
+        .accessibilityLabel(label.isEmpty ? (block["icon"].string ?? "Button") : label)
+    }
+
+    /// Primary bottom-bar buttons use the filled circle version of their symbol
+    /// when one exists ("plus" -> "plus.circle.fill"), like Reminders.
+    private var icon: String? {
+        guard let icon = block["icon"].string else { return nil }
+        if bottom, (block["style"].string ?? "") == "primary", !icon.contains(".circle"),
+           UIImage(systemName: icon + ".circle.fill") != nil {
+            return icon + ".circle.fill"
+        }
+        return icon
+    }
+
+    @ViewBuilder
+    private func labelView(_ label: String, icon: String?) -> some View {
+        if let icon {
+            if showTitle {
+                Label(label, systemImage: icon)
+                    .labelStyle(.titleAndIcon)
+                    .fontWeight(.semibold)
+            } else {
+                Label(label, systemImage: icon)
+                    .labelStyle(.iconOnly)
+            }
+        } else {
+            Text(label)
+        }
+    }
+}
+
+/// A server screen shown as a sheet: inline title, Done, detents, drag indicator.
+//   Sheet screen keys (all optional):
+//   detents: ["medium", "large", 0.4 (fraction), 320 (points)]; default medium + large
+//   drag_indicator: true (default) | false
+//   dismissable: true (default) | false (no swipe down)
+//   close: {"label": "Done", "placement": "trailing" | "leading", "hidden": false}
+//   toolbar / fab / empty: as on the home screen
 struct SheetView: View {
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
 
     var body: some View {
         let screen = store.sheet?.screen?["screen"] ?? .object([:])
+        let close = screen["close"]
         NavigationStack {
             Group {
                 if store.sheet?.screen == nil {
@@ -187,44 +303,106 @@ struct SheetView: View {
                 } else {
                     ScreenList(screen: screen, refresh: { await store.refreshSheet() }) {
                         if let subtitle = screen["subtitle"].string, !subtitle.isEmpty {
-                            Text(subtitle)
-                                .font(.subheadline)
-                                .foregroundStyle(theme.mute)
-                                .listRowBackground(Color.clear)
+                            Section {
+                            } footer: {
+                                Text(subtitle)
+                            }
+                        }
+                        if (screen["blocks"].array ?? []).isEmpty {
+                            EmptyScreen(screen: screen)
                         }
                     }
                 }
             }
             .navigationTitle(screen["title"].string ?? "")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(screen["title_display"].string == "large" ? .large : .inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { store.sheet = nil }
-                }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    ForEach(indexed(screen["toolbar"].array ?? [])) { item in
-                        BlockView(block: item.block)
+                if close["hidden"].bool != true {
+                    if close["placement"].string == "leading" {
+                        ToolbarItem(placement: .cancellationAction) { closeButton(close) }
+                    } else {
+                        ToolbarItem(placement: .confirmationAction) { closeButton(close) }
                     }
                 }
+                ScreenToolbar(items: screen["toolbar"].array ?? [], fab: screen["fab"].array ?? [])
             }
-            .safeAreaInset(edge: .bottom) {
-                let items = indexed(screen["fab"].array ?? [])
-                if !items.isEmpty {
-                    HStack(spacing: 12) {
-                        ForEach(items) { item in BlockView(block: item.block) }
-                    }
-                    .environment(\.inFloatingBar, true)
-                    .padding(8)
+            .overlay(alignment: .bottom) { ToastHost() }
+            .confirmDialog(store: store, inSheet: true)
+        }
+        .presentationDetents(Self.detents(screen["detents"]))
+        .presentationDragIndicator(screen["drag_indicator"].bool == false ? .hidden : .visible)
+        .presentationBackground(theme.bg)
+        .interactiveDismissDisabled(screen["dismissable"].bool == false)
+    }
+
+    private func closeButton(_ close: JSON?) -> some View {
+        Button(close["label"].string ?? "Done") {
+            store.sheet = nil
+        }
+        .fontWeight(close["placement"].string == "leading" ? .regular : .semibold)
+    }
+
+    static func detents(_ json: JSON?) -> Set<PresentationDetent> {
+        var out = Set<PresentationDetent>()
+        for entry in json.array ?? [] {
+            switch entry {
+            case .number(let n):
+                out.insert(n <= 1 ? .fraction(max(0.1, n)) : .height(n))
+            case .string(let name):
+                switch name {
+                case "medium": out.insert(.medium)
+                case "large": out.insert(.large)
+                default: break
                 }
-            }
-            .overlay(alignment: .bottom) {
-                if let toast = store.toast {
-                    ToastView(toast: toast).padding(.bottom, 24)
-                }
+            default:
+                break
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(theme.bg)
+        return out.isEmpty ? [.medium, .large] : out
+    }
+}
+
+/// Shown when a screen has no blocks: screen.empty {"title", "icon", "text"}.
+struct EmptyScreen: View {
+    let screen: JSON
+
+    var body: some View {
+        let empty = screen["empty"]
+        Section {
+            ContentUnavailableView(empty["title"].string ?? "Nothing Here",
+                                   systemImage: empty["icon"].string ?? "tray",
+                                   description: empty["text"].string.map { Text($0) })
+                .listRowBackground(Color.clear)
+        }
+    }
+}
+
+extension View {
+    /// The native confirm dialog for actions with "confirm". The home screen
+    /// shows it when no sheet is open; the sheet shows it otherwise.
+    func confirmDialog(store: ScreenStore, inSheet: Bool) -> some View {
+        modifier(ConfirmDialog(store: store, inSheet: inSheet))
+    }
+}
+
+struct ConfirmDialog: ViewModifier {
+    @ObservedObject var store: ScreenStore
+    let inSheet: Bool
+
+    func body(content: Content) -> some View {
+        let showing = Binding(
+            get: { store.pendingConfirm != nil && (store.sheet != nil) == inSheet },
+            set: { if !$0 { store.pendingConfirm = nil } })
+        content.confirmationDialog(store.pendingConfirm?.title ?? "", isPresented: showing,
+                                   titleVisibility: .visible, presenting: store.pendingConfirm) { confirm in
+            Button(confirm.button, role: confirm.destructive ? .destructive : nil) {
+                store.tapHaptic(confirm.action, fallback: confirm.destructive ? "warning" : "light")
+                store.confirmed(confirm)
+            }
+            Button("Cancel", role: .cancel) { store.pendingConfirm = nil }
+        } message: { confirm in
+            if let message = confirm.message { Text(message) }
+        }
     }
 }
 
@@ -235,58 +413,67 @@ struct KillView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "pause.circle").font(.system(size: 48)).foregroundStyle(theme.mute)
+        ContentUnavailableView {
+            Label("Paused", systemImage: "pause.circle")
+        } description: {
             Text(message)
-                .font(.headline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(theme.ink)
-            Button("Retry", action: retry).buttonStyle(.borderedProminent)
+        } actions: {
+            Button("Try Again", action: retry).buttonStyle(.borderedProminent)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(theme.bg.ignoresSafeArea())
     }
 }
 
-/// Toolbar dot: green when the last request worked, red when it didn't.
-struct SyncDot: View {
-    let online: Bool
-    @Environment(\.theme) private var theme
+/// The current toast, above the bottom bar.
+struct ToastHost: View {
+    @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
-        Circle()
-            .fill(online ? theme.green : theme.brick)
-            .frame(width: 8, height: 8)
-            .accessibilityLabel(online ? "Synced" : "Offline")
+        if let toast = store.toast {
+            ToastView(toast: toast)
+                .padding(.bottom, 12)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .id(toast.id)
+        }
     }
 }
 
-/// Short message at the bottom, optionally with an action button (like Undo).
+/// Short message in a material capsule, like the system's HUDs, optionally
+/// with an action (like Undo). Tap or swipe down to dismiss.
 struct ToastView: View {
     let toast: ToastState
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
+            if let icon = toast.icon {
+                Image(systemName: icon).foregroundStyle(.secondary)
+            }
             Text(toast.text)
-                .font(.subheadline)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.primary)
                 .lineLimit(2)
             if let label = toast.actionLabel, let action = toast.action {
                 Button(label) {
-                    store.toast = nil
-                    store.perform(action)
+                    withAnimation { store.toast = nil }
+                    store.tap(action)
                 }
-                .font(.subheadline.weight(.bold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(theme.brick)
+                .frame(minHeight: 44)
             }
         }
-        .foregroundStyle(theme.bg)
         .padding(.horizontal, 18)
-        .padding(.vertical, 12)
-        .background(theme.ink, in: Capsule())
-        .shadow(color: .black.opacity(0.2), radius: 8, y: 3)
+        .padding(.vertical, toast.actionLabel == nil ? 12 : 0)
+        .frame(minHeight: 44)
+        .background(.regularMaterial, in: Capsule())
+        .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
         .padding(.horizontal, 16)
+        .onTapGesture { withAnimation { store.toast = nil } }
+        .gesture(DragGesture(minimumDistance: 10).onEnded { drag in
+            if drag.translation.height > 10 { withAnimation { store.toast = nil } }
+        })
+        .accessibilityElement(children: .contain)
     }
 }

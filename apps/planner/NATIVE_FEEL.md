@@ -1,0 +1,104 @@
+# Planner 2.2: native look and feel
+
+Goal: look and behave like Apple's own apps (Settings, Reminders, Calendar) while
+staying fully server-driven. Every new look or behavior is a key the server can set
+(see SCREEN_CONTRACT.md); with no new keys, the 2.1 server JSON already renders the
+native way. No server change is needed.
+
+## Before / after
+
+| Before (2.1) | After (2.2) |
+|---|---|
+| Warm stone page and cards from the server colors | System grouped background and cells (light/dark), server colors only for accents. `flags.theme_surfaces` brings the old surfaces back |
+| Small "planner." in the bar, big date as a list row | Large navigation title (the date) that collapses on scroll, subtitle under it. `title_display: "inline"` keeps the 2.1 bar |
+| Toolbar Undo/Trash/Redo as grey bordered capsules | Icon-only toolbar buttons (`arrow.uturn.backward/forward`, `trash`), extra items fold into an `ellipsis.circle` menu |
+| Floating capsule "Add" + "Ask Claude" | Bottom toolbar: "Add" with `plus.circle.fill` and title on the left (like New Reminder), Ask Claude as an icon on the right. `fab_style: "floating"` keeps the old bar |
+| Green/red sync dot | Nothing when online; `wifi.slash` in the bar and under the title when offline |
+| Buttons as grey filled slabs | Plain list rows: SF Symbol in the label column, text; primary tinted + semibold, green, destructive red |
+| Two or three buttons crammed in an hstack | 1-2 buttons become separate rows; 3+ become one segmented row (icon over label, the selected one tinted); `as: "menu"` makes a native Menu |
+| `divider` drew an empty white cell | A divider starts a new section |
+| Captions as grey text rows | Leading caption = section header, trailing caption = section footer |
+| Cards, banner, day switcher all in one long group | Cards and segmented rows each sit in their own section |
+| Banner as a big red slab | Compact row: tone icon, text, secondary line, native progress, lightly tinted cell |
+| Rows: tap gesture, time stacked above the title | Rows are Buttons (system cell highlight), time in a leading column of monospaced digits, lock as an SF Symbol accessory, title wraps to 3 lines |
+| Badge as a white-on-color capsule | Tinted caption text (like Reminders' flags) |
+| Swipe: Done / Delete | Done / Delete + Later (to_end) built in for open task rows |
+| No long press | Context menu: Done, Start, Details, Later Today, Tomorrow, Pin to Time (or Unlock), Delete |
+| Sheets: Close on the left, fixed detents | Inline title, Done (semibold) on the right, medium + large detents, drag indicator; all server-settable |
+| Toast: ink capsule, 84 pt above the bottom | Material capsule like a system HUD, optional icon, action button with a 44 pt target, above the bottom bar, tap or swipe down to dismiss, announced to VoiceOver |
+| Offline / paused: hand-built VStacks | ContentUnavailableView with Try Again; screens with no blocks show `empty` as one |
+| No confirm dialogs | Any action can carry `confirm` -> native confirmation dialog |
+| Fixed haptics | Any action can carry `haptic` (or `none`) |
+
+## Tweak list by file
+
+### Theme.swift
+- `native` mode (default): `bg` = systemGroupedBackground, `card` = secondarySystemGroupedBackground, `ink` = .primary, `mute` = .secondary, `line` = .separator, `card2` = tertiary grouped. Server surface colors ignored unless `flags.theme_surfaces`.
+- New named colors: orange, blue, gray, yellow, purple, teal, accent/tint, destructive/system_red, system_green.
+
+### ScreenStore.swift
+- `perform` checks `action.confirm` and parks the action in `pendingConfirm` until the dialog answers.
+- `tapHaptic(action, fallback:)`: server `haptic` wins over the built-in one.
+- `flag(name)` helper for `config.flags`.
+- Toasts: `icon` and `seconds` from the hook; 3 s plain, 5 s with an action (was 4.5 s for all); VoiceOver announcement; default spring animation (was .snappy).
+- Network error toast gets `exclamationmark.triangle`.
+
+### ScreenList.swift
+- Grouping: dividers split sections; leading/trailing plain captions lift to header/footer; caption-only groups become a footer note; cards and segmented rows get their own section (`own_section` overrides).
+- Button hstacks: 1-2 -> rows, 3+ -> segmented row, `as` = rows / inline / menu.
+- Sections: native small uppercase header by default (`header_style: "large"` for the headline look), `footer`, trailing text in monospaced digits, collapse chevron tinted, header has 44 pt tap area via the system header and is a VoiceOver button.
+- `.listSectionSpacing(.compact)`, `.scrollDismissesKeyboard(.interactively)`.
+- Removed the 72 pt spacer section (only kept for `fab_style: "floating"`).
+- Rows: built-in swipe "Later" and context menus (`RowActions`), server `swipe.tint`, `menu`, `swipe.exact`; ghost rows never drag; default withAnimation for drag reorder.
+- Removed the custom separator tint; system separators.
+- Card cells: tone as the cell background; outline is a light tint instead of a drawn border.
+
+### Blocks.swift
+- New `inListRow` environment: buttons, dividers and hstacks draw differently in a list cell than inside a card.
+- Button in a list: native `Label` (icon column aligned by the system), no custom padding or min height, chevron only on request, `value_text`.
+- Button in a card: system `.bordered` / `.borderedProminent`, `.controlSize(.large)` when full width, no custom min height or shape; secondary tinted with the accent instead of grey.
+- New `menu` block and shared `MenuItems` (items, dividers, sections, submenus, destructive role, disabled, subtitle).
+- New `SegmentRow` (3+ buttons in a cell), no custom background or radius.
+- Row: Button instead of tap gesture; time column with `@ScaledMetric` width (Dynamic Type); title 3 lines, subtitle `.subheadline` 2 lines; tick circle with a 44 pt hit area via `contentShape` inset instead of a 44 pt frame (rows keep the standard height); `ghost`, `chevron`, `hint`, `lock_icon`, `layout: "stacked"`.
+- Removed row `.padding(.vertical, 4)` and `.frame(minHeight: 44)` that fought the List.
+- Banner: compact by default (icon, `.subheadline` semibold, footnote, ProgressView), `tint`, `icon`, `compact: false` for the slab.
+- Progress: native `ProgressView` instead of the hand-drawn capsule bar.
+- Badge: tinted caption text, no capsule.
+- Text `title` style: `.title3.weight(.semibold)` (was `.title2.bold`).
+- Divider: nothing in a list, a line inside cards.
+- Default animations instead of `.snappy`.
+
+### HomeView.swift
+- Large navigation title; `title_display: "inline"` keeps the 2.1 principal title.
+- `ScreenToolbar`: icon-only top items with `placement`, overflow menu, bottom toolbar from `fab` (first item with title, `.circle.fill` symbol for primary), `show_title`.
+- Removed `.toolbarBackground(theme.bg)` so the bar uses the system material on scroll.
+- Removed the version label (it's in the debug panel) and the sync dot.
+- Sheets: inline title, `close` (Done trailing by default), `detents`, `drag_indicator`, `dismissable`, `title_display`, bottom toolbar, subtitle as a footer note.
+- `ConfirmDialog` modifier on home and sheet (whichever is on top).
+- `EmptyScreen` and offline/paused states use `ContentUnavailableView`.
+- Toast: `.regularMaterial` capsule, icon, 44 pt action, dismiss gestures, sits above the bottom bar (no magic 84 pt offset).
+
+### planner.yml
+- `publish` input (default true). Release and apps.json steps run only on main and only for pushes or `publish=true`; other runs upload the .ipa as a workflow artifact.
+
+## Blind tester fixes (2.2.0)
+
+- **Mashing:** `store.tap` drops the same action repeated within 600 ms and every tap for 400 ms
+  after the home or sheet content changes or while an action is in flight (config
+  `tap_debounce_ms`, `tap_lockout_ms`, `lock_while_sending`). Steppers, toggles and pickers
+  ignore changes during the lockout. Dropped taps play no haptic.
+- **Sheet stays on its task:** an action answer only refreshes the open sheet when name and
+  item id match; a different item is ignored (the open one is refetched), and an answer never
+  opens a sheet by itself.
+- **Two devices:** a poll that changes home refetches the open sheet; if the item is gone
+  (`screen.gone`, or the 2.1 "Gone" item sheet) the sheet closes with "That task was deleted
+  on another device".
+- **Text fields:** edits are sent on Return and, for fields editing an existing value, on blur
+  and when the sheet closes (only if changed); a green "Saved" check shows after the server
+  answers. A failed send is retried on the next blur.
+
+## Things to check on the phone
+
+- Long-press a row shows the menu; long-press then drag still reorders (the system lifts the row out of the menu). If drag ever fights the menu, set `config.flags.row_menus = false`.
+- Full trailing swipe is Delete (the server's first item); Later sits next to it.
+- The day switcher (3 buttons) is a segmented row; the add sheet's day choice too when it has 3.

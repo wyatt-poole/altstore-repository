@@ -26,25 +26,34 @@ enum Palette {
 struct Theme {
     var colors: [String: Color] = [:]
 
+    /// True (the default since 2.2): backgrounds, text and separators use the
+    /// system's grouped colors, like Settings, and only the accents (brick,
+    /// green) come from the server. config.flags.theme_surfaces = true brings
+    /// back the server's own bg/card/ink/mute/line.
+    var native = true
+
     init(config: JSON?) {
         for (name, value) in config["colors"].object ?? [:] {
             if let c = Theme.pair(value) { colors[name] = c }
         }
+        native = !(config["flags"]["theme_surfaces"].bool ?? false)
     }
 
-    var bg: Color { colors["bg"] ?? Palette.bg }
-    var card: Color { colors["card"] ?? Palette.card }
-    var ink: Color { colors["ink"] ?? Palette.ink }
-    var mute: Color { colors["mute"] ?? Palette.mute }
+    var bg: Color { native ? Color(uiColor: .systemGroupedBackground) : (colors["bg"] ?? Palette.bg) }
+    var card: Color { native ? Color(uiColor: .secondarySystemGroupedBackground) : (colors["card"] ?? Palette.card) }
+    var ink: Color { native ? Color.primary : (colors["ink"] ?? Palette.ink) }
+    var mute: Color { native ? Color.secondary : (colors["mute"] ?? Palette.mute) }
     var brick: Color { colors["brick"] ?? Palette.brick }
     var green: Color { colors["green"] ?? Palette.green }
-    var line: Color { colors["line"] ?? Palette.line }
+    var line: Color { native ? Color(uiColor: .separator) : (colors["line"] ?? Palette.line) }
 
     /// colorRef = a key of config.colors, a hex string, or {"light","dark"}.
     func color(_ ref: JSON?) -> Color? {
         guard let ref else { return nil }
         if let name = ref.string {
-            if let named = colors[name] { return named }
+            let surface = ["bg", "card", "card2", "ink", "mute", "line"].contains(name)
+            if let named = colors[name], !(native && surface) { return named }
+            if native && name == "card2" { return Color(uiColor: .tertiarySystemGroupedBackground) }
             switch name {
             case "bg": return bg
             case "card": return card
@@ -53,6 +62,15 @@ struct Theme {
             case "brick", "red": return brick
             case "green": return green
             case "line": return line
+            case "orange": return .orange
+            case "blue": return .blue
+            case "gray", "grey": return .gray
+            case "yellow": return .yellow
+            case "purple": return .purple
+            case "teal": return .teal
+            case "accent", "tint": return brick
+            case "system_red", "destructive": return .red
+            case "system_green": return .green
             default: return name.hasPrefix("#") ? Palette.dynamic(name, name) : nil
             }
         }
