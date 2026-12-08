@@ -81,6 +81,22 @@ native way. No server change is needed.
 ### planner.yml
 - `publish` input (default true). Release and apps.json steps run only on main and only for pushes or `publish=true`; other runs upload the .ipa as a workflow artifact.
 
+## Blind tester fixes (2.2.0)
+
+- **Mashing:** `store.tap` drops the same action repeated within 600 ms and every tap for 400 ms
+  after the home or sheet content changes or while an action is in flight (config
+  `tap_debounce_ms`, `tap_lockout_ms`, `lock_while_sending`). Steppers, toggles and pickers
+  ignore changes during the lockout. Dropped taps play no haptic.
+- **Sheet stays on its task:** an action answer only refreshes the open sheet when name and
+  item id match; a different item is ignored (the open one is refetched), and an answer never
+  opens a sheet by itself.
+- **Two devices:** a poll that changes home refetches the open sheet; if the item is gone
+  (`screen.gone`, or the 2.1 "Gone" item sheet) the sheet closes with "That task was deleted
+  on another device".
+- **Text fields:** edits are sent on Return and, for fields editing an existing value, on blur
+  and when the sheet closes (only if changed); a green "Saved" check shows after the server
+  answers. A failed send is retried on the next blur.
+
 ## Things to check on the phone
 
 - Long-press a row shows the menu; long-press then drag still reorders (the system lifts the row out of the menu). If drag ever fights the menu, set `config.flags.row_menus = false`.

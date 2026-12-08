@@ -21,6 +21,15 @@ final class ScreenStore: ObservableObject {
     /// An action waiting for the user to confirm (action.confirm).
     @Published var pendingConfirm: ConfirmState?
 
+    // Tap guards against mashing: the same action twice within
+    // config.tap_debounce_ms (600) is dropped, and every tap is dropped for
+    // config.tap_lockout_ms (400) after the home or sheet content changes and
+    // while an action is on its way (config.lock_while_sending, default true).
+    private var lastTapKey: String?
+    private var lastTapAt = Date.distantPast
+    private var lockedUntil = Date.distantPast
+    private var inFlight = 0
+
     // Shown in the debug panel.
     @Published private(set) var lastError: String?
     @Published private(set) var lastAction: String?
@@ -103,6 +112,14 @@ final class ScreenStore: ObservableObject {
         do {
             let screen = try await fetchScreen(name: current.name, args: current.args)
             if sheet?.id == current.id {
+                if current.screen != nil && Self.isGone(screen) {
+                    // Deleted somewhere else (another device) while this sheet was open.
+                    sheet = nil
+                    showToast(screen["screen"]["gone_message"].string ?? "That task was deleted on another device",
+                              icon: "trash")
+                    return
+                }
+                if current.screen?["screen"] != screen["screen"] { lockTaps() }
                 sheet?.screen = screen
                 absorb(screen)
                 runHooks(screen["hooks"].array ?? [])
@@ -149,6 +166,61 @@ final class ScreenStore: ObservableObject {
         run(action: state.action, value: state.value)
     }
 
+    /// A user tap on something with an action: drops mashed or stale taps,
+    /// plays the haptic, then performs it. Returns false when the tap was dropped.
+    @discardableResult
+    func tap(_ action: JSON?, fallback: String? = "light") -> Bool {
+        guard let action, action.object != nil else { return false }
+        guard acceptsTap(key: action.text) else {
+            log("tap dropped (debounce or lockout)")
+            return false
+        }
+        tapHaptic(action, fallback: fallback)
+        perform(action)
+        return true
+    }
+
+    /// True when content just changed or an action is still on its way.
+    /// Steppers, toggles and pickers ignore changes while this is true.
+    var tapsLocked: Bool {
+        Date() < lockedUntil || (inFlight > 0 && (config["lock_while_sending"].bool ?? true))
+    }
+
+    private func acceptsTap(key: String) -> Bool {
+        if tapsLocked { return false }
+        let now = Date()
+        let debounce = (config["tap_debounce_ms"].double ?? 600) / 1000
+        if key == lastTapKey && now.timeIntervalSince(lastTapAt) < debounce { return false }
+        lastTapKey = key
+        lastTapAt = now
+        return true
+    }
+
+    /// Starts the short lockout after the content on screen changed.
+    func lockTaps() {
+        let lockout = (config["tap_lockout_ms"].double ?? 400) / 1000
+        lockedUntil = max(lockedUntil, Date().addingTimeInterval(lockout))
+    }
+
+    /// For text fields: runs an op action and says whether the server took it.
+    func submit(_ action: JSON?, value: JSON) async -> Bool {
+        guard let action, let op = action["op"].string else {
+            perform(action, value: value)
+            return false
+        }
+        var args = action["args"] ?? .object([:])
+        args = args.merging(["value": value])
+        return await send(op: op, args: args)
+    }
+
+    /// The sheet's item is gone: screen.gone = true, or (2.1 servers) the
+    /// item sheet came back titled "Gone".
+    static func isGone(_ envelope: JSON) -> Bool {
+        let screen = envelope["screen"]
+        if let gone = screen["gone"].bool { return gone }
+        return envelope["name"].string == "item" && screen["title"].string == "Gone"
+    }
+
     /// Plays action.haptic if the server set one, otherwise `fallback`.
     /// Pass nil as fallback to stay quiet when the server didn't ask.
     func tapHaptic(_ action: JSON?, fallback: String? = "light") {
@@ -173,9 +245,15 @@ final class ScreenStore: ObservableObject {
     }
 
     /// POST api/action {"op","args"} and applies whatever comes back.
-    func send(op: String, args: JSON) async {
+    @discardableResult
+    func send(op: String, args: JSON) async -> Bool {
         lastAction = "\(op) \(args.text)"
         let ticket = takeTicket()
+        inFlight += 1
+        defer {
+            inFlight -= 1
+            if inFlight == 0 { lockTaps() }   // the answer just changed the screen
+        }
         do {
             var request = URLRequest(url: endpoint("api/action"))
             request.httpMethod = "POST"
@@ -186,16 +264,18 @@ final class ScreenStore: ObservableObject {
             if code == 409 {
                 // The plan changed under us: just load the fresh one.
                 await refreshHome()
-                return
+                return false
             }
             guard (200..<300).contains(code) else { throw PlannerError.http(code) }
             online = true
             applyActionResponse(JSON.parse(data) ?? .object([:]), ticket: ticket)
+            return true
         } catch {
-            if isCancellation(error) { return }
+            if isCancellation(error) { return false }
             note(error: "\(op): \(error.localizedDescription)")
             showToast("Couldn't do that. The planner didn't answer.", icon: "exclamationmark.triangle")
             Haptics.play("error")
+            return false
         }
     }
 
@@ -204,15 +284,26 @@ final class ScreenStore: ObservableObject {
         if let screen = response["screen"], !screen.isNull {
             setHome(screen, ticket: ticket, polled: false)
         }
-        if let next = response["sheet"], !next.isNull {
-            absorb(next)
-            if sheet != nil {
-                sheet?.screen = next
-                if let name = next["name"].string { sheet?.name = name }
+        if let next = response["sheet"], !next.isNull, let current = sheet {
+            // Only refresh the sheet that is open, and only with the same screen
+            // and item. A different item never replaces it (the user didn't open
+            // that one), and an answer never opens a sheet by itself (use the
+            // open_sheet hook for that).
+            let sameName = (next["name"].string ?? current.name) == current.name
+            let sameItem = next["args"]["id"] == nil || next["args"]["id"] == current.args["id"]
+            if sameName && sameItem {
+                absorb(next)
+                if Self.isGone(next) {
+                    sheet = nil
+                } else {
+                    if current.screen?["screen"] != next["screen"] { lockTaps() }
+                    sheet?.screen = next
+                }
+                runHooks(next["hooks"].array ?? [])
             } else {
-                sheet = SheetState(name: next["name"].string ?? "sheet", args: .object([:]), screen: next)
+                log("kept the open sheet (answer was for \(next["name"].string ?? "?") \(next["args"]["id"].string ?? ""))")
+                Task { await refreshSheet() }
             }
-            runHooks(next["hooks"].array ?? [])
         }
         if response["close_sheet"].bool == true {
             sheet = nil
@@ -334,6 +425,12 @@ final class ScreenStore: ObservableObject {
     private func setHome(_ screen: JSON, ticket: Int, polled: Bool) {
         guard ticket > shownTicket else { return }
         shownTicket = ticket
+        let changed = home?["screen"] != screen["screen"]
+        if changed && home != nil { lockTaps() }
+        // Changed by someone else (another device, the server): bring the open sheet up to date too.
+        if changed && polled && sheet?.screen != nil {
+            Task { await refreshSheet() }
+        }
         withAnimation {
             home = screen
             if let newConfig = screen["config"], !newConfig.isNull { config = newConfig }

@@ -26,6 +26,9 @@ to an older app safely. Defaults are chosen so the 2.1 server JSON already looks
 | `flags.theme_surfaces` | `true` = use the server's `bg/card/ink/mute/line` colors. Default `false`: system grouped colors (like Settings), only accents (`brick`, `green`, ...) come from `colors` |
 | `flags.row_defaults` | default `true`: task rows get built-in context menu items and a "Later" swipe (see Row) |
 | `flags.row_menus` | default `true`: long-press context menus on rows |
+| `tap_debounce_ms` | default 600: the same action tapped again within this is dropped |
+| `tap_lockout_ms` | default 400: all taps are dropped this long after the home or sheet content changes |
+| `lock_while_sending` | default `true`: taps are also dropped while an action is on its way to the server |
 
 ### colorRef
 
@@ -52,6 +55,17 @@ Extra keys on any action:
 
 Controls (stepper, toggle, textfield, picker, timepicker) add their new value as `args.value`.
 
+## Sheets and taps (2.2)
+
+- Taps go through a guard: the same action twice within `tap_debounce_ms` is dropped, and
+  every tap is dropped for `tap_lockout_ms` after the content changes, and while an action is
+  in flight. Steppers, toggles and pickers ignore changes during the lockout too.
+- An action answer's `sheet` only refreshes the sheet that is already open, and only when its
+  `name` and `args.id` match. It never opens a sheet or swaps to another item; use the
+  `open_sheet` hook to open one on purpose.
+- When a poll shows the home screen changed (another device), the open sheet is refetched.
+  Text fields keep what is being typed while focused.
+
 ## Screen
 
 | key | home | sheet | meaning |
@@ -69,6 +83,7 @@ Controls (stepper, toggle, textfield, picker, timepicker) add their new value as
 | `drag_indicator` | | yes | default `true` |
 | `dismissable` | | yes | `false` stops swipe-down to dismiss |
 | `close` | | yes | `{"label": "Done", "placement": "trailing" \| "leading", "hidden": false}` |
+| `gone`, `gone_message` | | yes | `gone: true` closes the open sheet with a toast (default "That task was deleted on another device"). 2.1 servers: an `item` sheet titled "Gone" counts too |
 
 ## Layout rules (how blocks become a native list)
 
@@ -180,7 +195,10 @@ lightly tinted cell; `false`: the old full color slab).
 `label`, `on`, `action`.
 
 ### textfield
-`label` (small caption above), `value`, `placeholder`, `multiline`, `submit_label` (multiline: Save), `action`.
+`label` (small caption above), `value`, `placeholder`, `multiline`, `submit_label` (multiline: Save), `action`,
+`commit_on_blur` (default true for single-line fields with a non-empty `value`: sends the edit when
+the field loses focus or the sheet closes, if it changed). After the server answers 2xx a small
+"Saved" check shows beside the label.
 
 ### timepicker
 `label`, `value` `"HH:mm"`, `action` (sends `"HH:mm"`). Native compact DatePicker.

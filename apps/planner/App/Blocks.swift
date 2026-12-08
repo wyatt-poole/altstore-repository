@@ -229,8 +229,7 @@ struct CardBlock: View {
         .contentShape(Rectangle())
         .onTapGesture {
             if let action = block["action"] {
-                store.tapHaptic(action)
-                store.perform(action)
+                store.tap(action)
             }
         }
     }
@@ -384,8 +383,7 @@ struct RowView: View {
         if let action = block["action"], action.object != nil {
             // A plain Button gives the system's cell highlight on press.
             Button {
-                store.tapHaptic(action)
-                store.perform(action)
+                store.tap(action)
             } label: {
                 content
             }
@@ -488,8 +486,7 @@ struct RowView: View {
         if let check = block["check"], check.object != nil {
             let on = check["on"].bool ?? false
             Button {
-                store.tapHaptic(check["action"], fallback: on ? "light" : "success")
-                store.perform(check["action"])
+                store.tap(check["action"], fallback: on ? "light" : "success")
             } label: {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
@@ -552,8 +549,7 @@ struct ButtonBlock: View {
     private var icon: String? { block["icon"].string }
 
     private func tap() {
-        store.tapHaptic(block["action"], fallback: colors.isDestructive ? "warning" : "light")
-        store.perform(block["action"])
+        store.tap(block["action"], fallback: colors.isDestructive ? "warning" : "light")
     }
 
     /// Settings-style row: icon in a fixed column, text, optional chevron.
@@ -699,8 +695,7 @@ struct SegmentRow: View {
         let selected = colors.style == "primary" || colors.style == "green"
         let label = button["label"].string ?? ""
         return Button {
-            store.tapHaptic(button["action"])
-            store.perform(button["action"])
+            store.tap(button["action"])
         } label: {
             VStack(spacing: 3) {
                 if let icon = button["icon"].string {
@@ -799,8 +794,7 @@ struct MenuItems: View {
             let destructive = item["role"].string == "destructive" || item["destructive"].bool == true
                 || item["style"].string == "destructive"
             Button(role: destructive ? .destructive : nil) {
-                store.tapHaptic(item["action"], fallback: destructive ? "warning" : "light")
-                store.perform(item["action"])
+                store.tap(item["action"], fallback: destructive ? "warning" : "light")
             } label: {
                 label(item)
             }
@@ -845,6 +839,7 @@ struct ToggleBlock: View {
         Toggle(block["label"].string ?? "", isOn: Binding(
             get: { on },
             set: { value in
+                guard !store.tapsLocked else { return }
                 on = value
                 store.perform(block["action"], value: .bool(value))
             }
@@ -871,6 +866,8 @@ struct StepperBlock: View {
         Stepper(value: Binding(
             get: { value },
             set: { new in
+                // Ignore taps that land while the sheet is changing under the finger.
+                guard !store.tapsLocked || pending != nil else { return }
                 value = new
                 Haptics.play("light")
                 // Wait 0.6 s after the last tap before telling the server.
@@ -903,18 +900,39 @@ struct StepperBlock: View {
     }
 }
 
+/// Text input. Edits are sent on Return, on the multiline Save button and,
+/// for fields that edit an existing value (single line with a "value"), when
+/// the field loses focus or the sheet closes ("commit_on_blur" overrides).
+/// A small "Saved" check shows once the server has taken it.
 struct TextFieldBlock: View {
     let block: JSON
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
     @State private var text = ""
+    @State private var committed = ""
+    @State private var saved = false
     @FocusState private var focused: Bool
 
+    private var multiline: Bool { block["multiline"].bool ?? false }
+    private var commitOnBlur: Bool {
+        block["commit_on_blur"].bool ?? (!multiline && !(block["value"].string ?? "").isEmpty)
+    }
+
     var body: some View {
-        let multiline = block["multiline"].bool ?? false
         VStack(alignment: .leading, spacing: 6) {
-            if let label = block["label"].string {
-                Text(label).font(.footnote).foregroundStyle(theme.mute)
+            if block["label"].string != nil || saved {
+                HStack {
+                    if let label = block["label"].string {
+                        Text(label).font(.footnote).foregroundStyle(theme.mute)
+                    }
+                    Spacer()
+                    if saved {
+                        Label("Saved", systemImage: "checkmark.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(theme.green)
+                            .transition(.opacity)
+                    }
+                }
             }
             if multiline {
                 TextField(block["placeholder"].string ?? "", text: $text, axis: .vertical)
@@ -935,15 +953,52 @@ struct TextFieldBlock: View {
             }
         }
         .foregroundStyle(theme.ink)
-        .onAppear { text = block["value"].string ?? "" }
+        .onAppear {
+            text = block["value"].string ?? ""
+            committed = text
+        }
         .onChange(of: block["value"].string ?? "") { _, server in
+            committed = server
             if !focused { text = server }
+        }
+        .onChange(of: focused) { was, now in
+            if was && !now && commitOnBlur { commit() }
+        }
+        .onDisappear {
+            if commitOnBlur { commit() }
         }
     }
 
     private func submit() {
         focused = false
-        store.perform(block["action"], value: .string(text))
+        if commitOnBlur {
+            commit()   // the focus change may also call this; commit() skips repeats
+        } else {
+            send(text)
+        }
+    }
+
+    /// Sends the text if it changed and isn't empty.
+    private func commit() {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, text != committed else { return }
+        send(text)
+    }
+
+    private func send(_ value: String) {
+        let previous = committed
+        committed = value
+        let action = block["action"]
+        Task {
+            let ok = await store.submit(action, value: .string(value))
+            guard ok else {
+                committed = previous   // try again on the next blur or Return
+                return
+            }
+            withAnimation { saved = true }
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            withAnimation { saved = false }
+        }
     }
 }
 

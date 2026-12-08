@@ -374,8 +374,7 @@ struct BlockRow: View {
         ForEach(indexed(entries)) { entry in
             let swipe = entry.block
             Button {
-                store.tapHaptic(swipe["action"], fallback: edge == "trailing" ? "warning" : "success")
-                store.perform(swipe["action"])
+                store.tap(swipe["action"], fallback: edge == "trailing" ? "warning" : "success")
             } label: {
                 if let icon = swipe["icon"].string {
                     Label(swipe["label"].string ?? "", systemImage: icon)

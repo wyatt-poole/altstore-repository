@@ -241,8 +241,7 @@ struct ToolbarBlock: View {
                 }
             } else {
                 Button(role: colors.isDestructive ? .destructive : nil) {
-                    store.tapHaptic(block["action"])
-                    store.perform(block["action"])
+                    store.tap(block["action"])
                 } label: {
                     labelView(label, icon: icon)
                 }
@@ -458,8 +457,7 @@ struct ToastView: View {
             if let label = toast.actionLabel, let action = toast.action {
                 Button(label) {
                     withAnimation { store.toast = nil }
-                    store.tapHaptic(action)
-                    store.perform(action)
+                    store.tap(action)
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(theme.brick)
