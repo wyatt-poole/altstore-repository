@@ -54,6 +54,11 @@ final class Features {
         if flag(store, "notifications") {
             await syncNotifications(store)
         }
+
+        // Real alarms (2.3): config.flags.alarms, on by default.
+        if flag(store, "alarms") {
+            await AlarmSync.shared.sync(base: store.base) { line in store.log(line) }
+        }
     }
 
     // MARK: Hooks

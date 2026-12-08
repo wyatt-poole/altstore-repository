@@ -1,4 +1,7 @@
 import ActivityKit
+#if canImport(AlarmKit)
+import AlarmKit
+#endif
 import SwiftUI
 import UIKit
 import WidgetKit
@@ -10,6 +13,11 @@ struct PlannerWidgets: WidgetBundle {
     var body: some Widget {
         PlannerWidget()
         PlannerLiveActivity()
+        #if canImport(AlarmKit)
+        if #available(iOS 26.0, *) {
+            PlannerAlarmLiveActivity()
+        }
+        #endif
     }
 }
 
@@ -252,3 +260,70 @@ struct ActivityTimer: View {
         }
     }
 }
+
+
+// MARK: - Alarm Live Activity (AlarmKit, iOS 26)
+
+#if canImport(AlarmKit)
+/// What the lock screen and Dynamic Island show for a Planner alarm while it
+/// rings or snoozes. The Stop and Snooze buttons on the alert itself are drawn
+/// by the system.
+@available(iOS 26.0, *)
+struct PlannerAlarmLiveActivity: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: AlarmAttributes<PlannerAlarmMetadata>.self) { context in
+            HStack(spacing: 12) {
+                Image(systemName: "alarm.fill")
+                    .font(.title2)
+                    .foregroundStyle(WidgetColors.brick)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Self.title(context.attributes))
+                        .font(.headline)
+                        .foregroundStyle(WidgetColors.ink)
+                        .lineLimit(1)
+                    Self.status(context.state)
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(WidgetColors.mute)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(16)
+            .activityBackgroundTint(WidgetColors.bg)
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) {
+                    Image(systemName: "alarm.fill").foregroundStyle(WidgetColors.brick)
+                }
+                DynamicIslandExpandedRegion(.center) {
+                    Text(Self.title(context.attributes)).font(.headline).lineLimit(1)
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    Self.status(context.state).font(.subheadline.monospacedDigit())
+                }
+            } compactLeading: {
+                Image(systemName: "alarm.fill").foregroundStyle(WidgetColors.brick)
+            } compactTrailing: {
+                Self.status(context.state).font(.caption2.monospacedDigit()).frame(maxWidth: 44)
+            } minimal: {
+                Image(systemName: "alarm.fill").foregroundStyle(WidgetColors.brick)
+            }
+        }
+    }
+
+    static func title(_ attributes: AlarmAttributes<PlannerAlarmMetadata>) -> String {
+        attributes.metadata?.title ?? "Alarm"
+    }
+
+    @ViewBuilder
+    static func status(_ state: AlarmPresentationState) -> some View {
+        switch state.mode {
+        case .countdown(let countdown):
+            Text(timerInterval: Date.now...max(Date.now, countdown.fireDate), countsDown: true)
+        case .paused:
+            Text("Paused")
+        default:
+            Text("Ringing")
+        }
+    }
+}
+#endif
