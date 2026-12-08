@@ -41,12 +41,16 @@
     "dark": "#38332e"
    },
    "brick": {
-    "light": "#c8371e",
-    "dark": "#e0573d"
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
    },
    "green": {
-    "light": "#2f6b3a",
+    "light": "#2f7a46",
     "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
    }
   },
   "labels": {
@@ -55,18 +59,13 @@
  },
  "screen": {
   "title": "Lecture 12: second-order specs (HW6 P4)",
+  "subtitle": "3:00 to 4:00 \u00b7 Due Friday 11:59 PM",
   "blocks": [
-   {
-    "type": "text",
-    "text": "3:00 to 4:00 \u00b7 Due Friday 11:59 PM",
-    "style": "caption",
-    "color": "mute"
-   },
    {
     "type": "button",
     "label": "Done",
     "icon": "checkmark",
-    "style": "green",
+    "style": "primary",
     "full": true,
     "action": {
      "op": "tick",
@@ -107,7 +106,7 @@
    },
    {
     "type": "timepicker",
-    "label": "Do at a set time",
+    "label": "Set time",
     "value": "15:00",
     "action": {
      "op": "set_time",
@@ -117,47 +116,37 @@
     }
    },
    {
-    "type": "hstack",
-    "spacing": 8,
-    "children": [
-     {
-      "type": "button",
-      "label": "Lock at 3:00",
-      "icon": "lock",
-      "style": "secondary",
-      "full": true,
-      "action": {
-       "op": "lock",
-       "args": {
-        "id": "t_pset"
-       }
-      }
-     },
-     {
-      "type": "button",
-      "label": "Marker (deadline)",
-      "icon": "flag",
-      "style": "secondary",
-      "full": true,
-      "action": {
-       "op": "set_note",
-       "args": {
-        "id": "t_pset"
-       }
-      }
+    "type": "button",
+    "label": "Lock at 3:00",
+    "icon": "lock",
+    "style": "secondary",
+    "action": {
+     "op": "lock",
+     "args": {
+      "id": "t_pset"
      }
-    ]
+    }
    },
    {
-    "type": "hstack",
-    "spacing": 8,
-    "children": [
+    "type": "button",
+    "label": "Make It a Marker",
+    "icon": "flag",
+    "style": "secondary",
+    "action": {
+     "op": "set_note",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "menu",
+    "label": "Do Alongside",
+    "icon": "square.stack",
+    "items": [
      {
-      "type": "button",
-      "label": "Alongside above",
+      "label": "With the One Above",
       "icon": "arrow.up",
-      "style": "secondary",
-      "full": true,
       "action": {
        "op": "merge",
        "args": {
@@ -167,11 +156,8 @@
       }
      },
      {
-      "type": "button",
-      "label": "Alongside below",
+      "label": "With the One Below",
       "icon": "arrow.down",
-      "style": "secondary",
-      "full": true,
       "action": {
        "op": "merge",
        "args": {
@@ -186,15 +172,13 @@
     "type": "divider"
    },
    {
-    "type": "hstack",
-    "spacing": 8,
-    "children": [
+    "type": "menu",
+    "label": "Move",
+    "icon": "arrow.right.circle",
+    "items": [
      {
-      "type": "button",
-      "label": "Later today",
+      "label": "Later Today",
       "icon": "arrow.down.to.line",
-      "style": "secondary",
-      "full": true,
       "action": {
        "op": "to_end",
        "args": {
@@ -204,11 +188,8 @@
       }
      },
      {
-      "type": "button",
       "label": "Tomorrow",
       "icon": "arrow.right",
-      "style": "secondary",
-      "full": true,
       "action": {
        "op": "move",
        "args": {
@@ -221,11 +202,13 @@
     ]
    },
    {
+    "type": "divider"
+   },
+   {
     "type": "button",
-    "label": "Delete (goes to Trash)",
+    "label": "Delete",
     "icon": "trash",
     "style": "destructive",
-    "full": true,
     "action": {
      "op": "delete",
      "args": {

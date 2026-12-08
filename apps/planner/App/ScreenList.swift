@@ -252,7 +252,7 @@ struct ListSection: View {
                     Image(systemName: "chevron.right")
                         .fontWeight(.semibold)
                         .imageScale(.small)
-                        .foregroundStyle(theme.brick)
+                        .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(collapsed ? 0 : 90))
                         .accessibilityHidden(true)
                 }
@@ -354,16 +354,17 @@ struct BlockRow: View {
         if floating {
             Color.clear
         } else if type == "banner" {
-            BannerBlock.tint(block, theme: theme).opacity(0.12).background(theme.card)
+            // 2.3: plain cell; the tone shows in the icon and the bar only (no colored slab)
+            theme.card
         } else if type == "card" {
             let tone = block["tone"].string ?? "plain"
             if tone == "outline" {
-                theme.brick.opacity(0.07).background(theme.card)
+                theme.card
             } else {
                 CardBlock.background(tone: tone, theme: theme)
             }
         } else if block["highlight"].bool == true {
-            theme.brick.opacity(0.1).background(theme.card)
+            theme.accent.opacity(0.07).background(theme.card)
         } else {
             theme.card
         }

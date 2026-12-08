@@ -102,3 +102,32 @@ native way. No server change is needed.
 - Long-press a row shows the menu; long-press then drag still reorders (the system lifts the row out of the menu). If drag ever fights the menu, set `config.flags.row_menus = false`.
 - Full trailing swipe is Delete (the server's first item); Later sits next to it.
 - The day switcher (3 buttons) is a segmented row; the add sheet's day choice too when it has 3.
+
+## 2.3 polish (from DESIGN_RESEARCH.md; P-numbers are its principles)
+
+| Change | Why |
+|---|---|
+| `UIDesignRequiresCompatibility` removed: bars, sheets, menus and the bottom toolbar use the current Liquid Glass (iOS 26, refined in iOS 27) | P1 |
+| New `accent` color (soft terracotta, separate dark value) tints the app, primary buttons, ticks, toggles, progress; `brick` is only for warnings | P3, P4, P19 |
+| Banner cell no longer tinted; tone shows in its icon and thin bar; text `.subheadline` regular | P3, P5, P18 |
+| `outline` cards draw as plain cells (no pink wash); the current task row gets a faint accent wash instead of brick | P3 |
+| Tick circles: tertiary label when open, accent when done (was mute / green) | P3, P4 |
+| Row time column regular weight (was semibold); merged bar in accent | P18 |
+| Section collapse chevron secondary (was brick) | P3 |
+| Toast action in accent | P4 |
+
+Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps get it too):
+
+| Change | Why |
+|---|---|
+| Day switcher segments are text only | P16 |
+| Banner: one line; its second line only when off track; progress folded into the banner (no separate green bar) | P11, P13 |
+| "TIME-SENSITIVE" red card -> one grey footnote under the banner | P3, P11 |
+| Now card: small "Now" label, title (headline), one time line, two buttons (one prominent: Start, or Done when started); tap the card for details; "Then ..." line dropped | P6, P7, P11, P20 |
+| Review card with 3 buttons per change -> a "Review" section, one row per change (tap: small sheet with Approve as the one prominent button, Skip, Tell Claude; swipe right approve, left skip); "Approve All" row when there are 2+ | P6, P9, P12 |
+| Top bar: Undo, Redo (when possible), Re-plan; Trash moved to More (with a count) | P11, P14 |
+| Bottom bar: Add prominent, Ask Claude plain | P6, P14 |
+| Row subtitle = one fact (length or time left) plus a real warning; the hint stays on the task sheet | P9 |
+| Task sheet: time + hint as the sheet note; Done is the one prominent row; Lock / Marker as rows; "Do Alongside" and "Move" as menus; Delete last, red | P6, P8, P12, P17 |
+| Labels shortened, title case: Re-plan, Delete, Move to Trash, Keep, Make It a Marker, Make Current Times the Goal, Sort by Time, Empty Trash, New Task | P8 |
+| Long captions trimmed (add sheet, free time, marker) | P10 |

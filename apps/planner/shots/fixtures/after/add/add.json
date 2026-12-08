@@ -41,12 +41,16 @@
     "dark": "#38332e"
    },
    "brick": {
-    "light": "#c8371e",
-    "dark": "#e0573d"
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
    },
    "green": {
-    "light": "#2f6b3a",
+    "light": "#2f7a46",
     "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
    }
   },
   "labels": {
@@ -54,14 +58,9 @@
   }
  },
  "screen": {
-  "title": "Add a task",
+  "title": "New Task",
+  "subtitle": "Adds to the end of Wed, Dec 9.",
   "blocks": [
-   {
-    "type": "text",
-    "text": "Adds to Wed, Dec 9, at the end before free time. Drag it after.",
-    "style": "caption",
-    "color": "mute"
-   },
    {
     "type": "textfield",
     "label": "What is it?",
@@ -120,7 +119,7 @@
    },
    {
     "type": "text",
-    "text": "30 min to start; change it on the task.",
+    "text": "Starts at 30 min.",
     "style": "caption",
     "color": "mute"
    }

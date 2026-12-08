@@ -50,7 +50,7 @@ struct HomeView: View {
                 .overlay(alignment: .bottom) { ToastHost() }
                 .confirmDialog(store: store, inSheet: false)
         }
-        .tint(store.theme.brick)
+        .tint(store.theme.accent)
         .environmentObject(store)
         .environment(\.theme, store.theme)
         .sheet(item: $store.sheet) { _ in
@@ -58,7 +58,7 @@ struct HomeView: View {
                 .environmentObject(store)
                 .environment(\.theme, store.theme)
                 .environmentObject(settings)
-                .tint(store.theme.brick)
+                .tint(store.theme.accent)
         }
         .sheet(isPresented: $store.showDebug) {
             DebugView()
@@ -460,7 +460,7 @@ struct ToastView: View {
                     store.tap(action)
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.brick)
+                .foregroundStyle(theme.accent)
                 .frame(minHeight: 44)
             }
         }

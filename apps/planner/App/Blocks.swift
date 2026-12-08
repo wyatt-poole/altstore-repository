@@ -72,7 +72,7 @@ struct BlockView: View {
         case "picker": PickerBlock(block: block)
         case "progress":
             ProgressView(value: min(max(block["value"].double ?? 0, 0), 1))
-                .tint(theme.color(block["color"]) ?? theme.brick)
+                .tint(theme.color(block["color"]) ?? theme.accent)
                 .accessibilityLabel(block["label"].string ?? "Progress")
         case "badge": BadgeView(block: block)
         case "divider":
@@ -298,7 +298,7 @@ struct BannerBlock: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 if let text = block["text"].string {
-                    Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.ink)
+                    Text(text).font(.subheadline).foregroundStyle(theme.ink)
                 }
                 if let sub = block["sub"].string, !sub.isEmpty {
                     Text(sub).font(.footnote).foregroundStyle(theme.mute)
@@ -398,7 +398,7 @@ struct RowView: View {
             // Indented (merged) rows sit behind a green bar.
             if block["indent"].bool == true {
                 RoundedRectangle(cornerRadius: 1.5)
-                    .fill(theme.green)
+                    .fill(theme.accent.opacity(0.6))
                     .frame(width: 3)
                     .padding(.vertical, 2)
                     .padding(.leading, 4)
@@ -412,7 +412,7 @@ struct RowView: View {
             } else {
                 if let time = block["time"].string {
                     Text(time)
-                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                        .font(.subheadline.monospacedDigit())
                         .foregroundStyle(theme.color(block["time_color"]) ?? theme.mute)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -490,7 +490,7 @@ struct RowView: View {
             } label: {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(on ? theme.green : theme.mute)
+                    .foregroundStyle(on ? theme.accent : Color(uiColor: .tertiaryLabel))
                     .contentTransition(.symbolEffect(.replace))
                     .frame(width: Self.tickWidth)
                     // 44 pt tap target without making the row taller.
@@ -519,7 +519,7 @@ struct ButtonColors {
         switch style {
         case "green": return theme.green
         case "destructive": return .red
-        default: return theme.brick
+        default: return theme.accent
         }
     }
 
@@ -844,7 +844,7 @@ struct ToggleBlock: View {
                 store.perform(block["action"], value: .bool(value))
             }
         ))
-        .tint(theme.green)
+        .tint(theme.accent)
         .foregroundStyle(theme.ink)
         .onAppear { on = block["on"].bool ?? false }
         .onChange(of: block["on"].bool ?? false) { _, server in on = server }
@@ -942,7 +942,7 @@ struct TextFieldBlock: View {
                     Spacer()
                     Button(block["submit_label"].string ?? "Save", action: submit)
                         .buttonStyle(.borderedProminent)
-                        .tint(theme.brick)
+                        .tint(theme.accent)
                         .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             } else {

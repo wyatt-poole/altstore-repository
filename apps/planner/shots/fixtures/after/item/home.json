@@ -39,12 +39,16 @@
     "dark": "#38332e"
    },
    "brick": {
-    "light": "#c8371e",
-    "dark": "#e0573d"
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
    },
    "green": {
-    "light": "#2f6b3a",
+    "light": "#2f7a46",
     "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
    }
   },
   "labels": {
@@ -68,12 +72,15 @@
    },
    {
     "type": "button",
-    "label": "Trash",
-    "icon": "trash",
+    "id": "replan",
+    "label": "Re-plan",
+    "icon": "arrow.triangle.2.circlepath",
     "style": "secondary",
     "action": {
-     "sheet": "trash",
-     "args": {}
+     "op": "replan_check",
+     "args": {
+      "day": "2026-12-09"
+     }
     }
    }
   ],
@@ -86,7 +93,6 @@
      {
       "type": "button",
       "label": "Earlier",
-      "icon": "chevron.left",
       "style": "secondary",
       "full": true,
       "action": {
@@ -99,7 +105,6 @@
      {
       "type": "button",
       "label": "Today",
-      "icon": "sun.max",
       "style": "primary",
       "full": true,
       "action": {
@@ -112,7 +117,6 @@
      {
       "type": "button",
       "label": "Thu",
-      "icon": "chevron.right",
       "style": "secondary",
       "full": true,
       "action": {
@@ -125,80 +129,40 @@
     ]
    },
    {
-    "type": "card",
-    "id": "pinned",
-    "tone": "plain",
-    "children": [
-     {
-      "type": "text",
-      "text": "TIME-SENSITIVE",
-      "style": "caption",
-      "color": "brick"
-     },
-     {
-      "type": "text",
-      "text": "Lecture 12: second-order specs (HW6 P4)",
-      "style": "body"
-     },
-     {
-      "type": "text",
-      "text": "4:30  Statics lecture",
-      "style": "body"
-     }
-    ]
-   },
-   {
     "type": "banner",
     "id": "banner",
     "text": "\u25f7 Done ~7:35 \u00b7 5 left \u00b7 on track",
-    "sub": "\u2691 goal 7:35 \u00b7 315 min free (goal 60)",
-    "tone": "early"
+    "sub": "",
+    "tone": "early",
+    "progress": 0.2
    },
    {
-    "type": "progress",
-    "value": 0.2,
-    "color": "green"
-   },
-   {
-    "type": "button",
-    "id": "replan",
-    "label": "Re-plan (check sources)",
-    "icon": "arrow.triangle.2.circlepath",
-    "style": "secondary",
-    "full": true,
-    "action": {
-     "op": "replan_check",
-     "args": {
-      "day": "2026-12-09"
-     }
-    }
+    "type": "text",
+    "text": "Time-sensitive: Lecture 12: second-order specs (HW6 P4), 4:30  Statics lecture",
+    "style": "caption",
+    "color": "mute"
    },
    {
     "type": "card",
     "id": "now",
-    "tone": "outline",
+    "tone": "plain",
     "children": [
      {
       "type": "text",
-      "text": "NOW",
-      "style": "caption",
-      "color": "brick"
-     },
-     {
-      "type": "text",
-      "text": "Lecture 12: second-order poles (HW6 P3)",
-      "style": "title"
-     },
-     {
-      "type": "text",
-      "text": "45 min \u00b7 ends 2:50 if you start now \u00b7 Skim the worked examples first",
+      "text": "Now",
       "style": "caption",
       "color": "mute"
      },
      {
-      "type": "progress",
-      "value": 0.0,
-      "color": "brick"
+      "type": "text",
+      "text": "Lecture 12: second-order poles (HW6 P3)",
+      "style": "headline"
+     },
+     {
+      "type": "text",
+      "text": "45 min \u00b7 ends 2:50",
+      "style": "caption",
+      "color": "mute"
      },
      {
       "type": "hstack",
@@ -221,7 +185,7 @@
         "type": "button",
         "label": "Done",
         "icon": "checkmark",
-        "style": "green",
+        "style": "secondary",
         "full": true,
         "action": {
          "op": "tick",
@@ -231,46 +195,14 @@
         }
        }
       ]
-     },
-     {
-      "type": "hstack",
-      "spacing": 10,
-      "children": [
-       {
-        "type": "button",
-        "label": "+5 min",
-        "icon": "plus",
-        "style": "secondary",
-        "full": true,
-        "action": {
-         "op": "more",
-         "args": {
-          "id": "t_reading"
-         }
-        }
-       },
-       {
-        "type": "button",
-        "label": "Edit",
-        "icon": "slider.horizontal.3",
-        "style": "secondary",
-        "full": true,
-        "action": {
-         "sheet": "item",
-         "args": {
-          "id": "t_reading"
-         }
-        }
-       }
-      ]
-     },
-     {
-      "type": "text",
-      "text": "Then 3:00 \u00b7 Lecture 12: second-order specs (HW6 P4)",
-      "style": "caption",
-      "color": "mute"
      }
-    ]
+    ],
+    "action": {
+     "sheet": "item",
+     "args": {
+      "id": "t_reading"
+     }
+    }
    },
    {
     "type": "section",
@@ -283,7 +215,7 @@
       "id": "t_reading",
       "time": "2:05",
       "title": "Lecture 12: second-order poles (HW6 P3)",
-      "sub": "45 min \u00b7 Skim the worked examples first",
+      "sub": "45 min",
       "strike": false,
       "indent": false,
       "lock": false,
@@ -340,7 +272,7 @@
       "id": "t_pset",
       "time": "3:00",
       "title": "Lecture 12: second-order specs (HW6 P4)",
-      "sub": "60 min \u00b7 Due Friday 11:59 PM",
+      "sub": "60 min",
       "strike": false,
       "indent": false,
       "lock": false,
@@ -401,7 +333,7 @@
       "id": "t_class",
       "time": "4:30",
       "title": "Statics lecture",
-      "sub": "until 5:35 \u00b7 Room 210",
+      "sub": "until 5:35",
       "strike": false,
       "indent": false,
       "lock": true,
@@ -572,7 +504,7 @@
       "id": "t_flash",
       "time": "7:15",
       "title": "Biology flash cards",
-      "sub": "20 min \u00b7 20 cards, then stop",
+      "sub": "20 min",
       "strike": false,
       "indent": false,
       "lock": false,
@@ -789,30 +721,24 @@
     "title": "More",
     "collapsible": true,
     "collapsed": true,
+    "footer": "Make Current Times the Goal resets the pace colours to on track. Nothing moves.",
     "children": [
      {
       "type": "button",
-      "label": "Set current times as the goal",
-      "icon": "clock",
+      "label": "Make Current Times the Goal",
+      "icon": "flag.checkered",
       "style": "secondary",
-      "full": true,
       "action": {
        "sheet": "confirm_goal",
        "args": {}
       }
      },
      {
-      "type": "text",
-      "text": "\u25f7 now \u2192 \u2691 goal: pace colours reset to on track",
-      "style": "caption",
-      "color": "mute"
-     },
-     {
       "type": "button",
       "label": "Backups",
       "icon": "clock.arrow.circlepath",
       "style": "secondary",
-      "full": true,
+      "chevron": true,
       "action": {
        "sheet": "backups",
        "args": {}
@@ -820,10 +746,11 @@
      },
      {
       "type": "button",
-      "label": "Trash (1)",
+      "label": "Trash",
       "icon": "trash",
       "style": "secondary",
-      "full": true,
+      "chevron": true,
+      "value_text": "1",
       "action": {
        "sheet": "trash",
        "args": {}
@@ -831,10 +758,9 @@
      },
      {
       "type": "button",
-      "label": "Open the Claude chat",
+      "label": "Open Claude Chat",
       "icon": "bubble.left",
       "style": "secondary",
-      "full": true,
       "action": {
        "hook": {
         "type": "open_url",
@@ -862,7 +788,7 @@
     "type": "button",
     "label": "Ask Claude",
     "icon": "sparkles",
-    "style": "primary",
+    "style": "secondary",
     "action": {
      "sheet": "ask",
      "args": {}
@@ -873,9 +799,9 @@
  "hooks": [
   {
    "type": "open_sheet",
-   "name": "add",
+   "name": "item",
    "args": {
-    "day": "2026-12-09"
+    "id": "t_pset"
    }
   }
  ],

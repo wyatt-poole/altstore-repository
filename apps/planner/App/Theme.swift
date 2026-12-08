@@ -44,6 +44,8 @@ struct Theme {
     var ink: Color { native ? Color.primary : (colors["ink"] ?? Palette.ink) }
     var mute: Color { native ? Color.secondary : (colors["mute"] ?? Palette.mute) }
     var brick: Color { colors["brick"] ?? Palette.brick }
+    /// The one calm accent (tappable / primary). config.colors.accent; servers that don't send it keep brick.
+    var accent: Color { colors["accent"] ?? brick }
     var green: Color { colors["green"] ?? Palette.green }
     var line: Color { native ? Color(uiColor: .separator) : (colors["line"] ?? Palette.line) }
 
@@ -68,7 +70,7 @@ struct Theme {
             case "yellow": return .yellow
             case "purple": return .purple
             case "teal": return .teal
-            case "accent", "tint": return brick
+            case "accent", "tint": return accent
             case "system_red", "destructive": return .red
             case "system_green": return .green
             default: return name.hasPrefix("#") ? Palette.dynamic(name, name) : nil
