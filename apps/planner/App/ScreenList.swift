@@ -454,9 +454,9 @@ enum RowActions {
         var out: [JSON] = []
 
         guard synthesize, isTask(row), let id = row["id"] else {
-            // Other rows: their tap action and swipes, if any.
-            if let action = row["action"], action.object != nil {
-                out.append(item("Open", "info.circle", action))
+            // Other rows: their swipes, plus "Details" when the tap opens a sheet.
+            if let action = row["action"], action["sheet"] != nil {
+                out.append(item("Details", "info.circle", action))
             }
             out += leading(row) + (row["swipe"]["trailing"].array ?? [])
             return out
