@@ -48,6 +48,15 @@ enum PlannerAlarmIDs {
 enum AlarmDismissReporter {
     private static let pendingKey = "pendingAlarmDismissals"
 
+    /// Set by the app at launch: re-syncs the alarm list after a Stop (the
+    /// server may add a re-ring alarm or drop the rest). Nil in the widget.
+    static var afterStop: (() async -> Void)?
+
+    /// "Still up?" answered from the push's I'm up button (wyattplanner://checkin).
+    static func checkin() async {
+        _ = try? await post(op: "alarm_checkin", args: [:])
+    }
+
     static var base: URL? {
         if let text = UserDefaults.standard.string(forKey: "serverURL"), let url = URL(string: text) { return url }
         return SharedStore.baseURL
@@ -73,11 +82,15 @@ enum AlarmDismissReporter {
     }
 
     private static func send(_ serverID: String) async throws -> Bool {
+        try await post(op: "alarm_dismiss", args: ["id": serverID])
+    }
+
+    private static func post(op: String, args: [String: String]) async throws -> Bool {
         guard let base else { return false }
         var request = URLRequest(url: base.appendingPathComponent("api/action"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["op": "alarm_dismiss", "args": ["id": serverID]])
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["op": op, "args": args])
         request.timeoutInterval = 12
         let (_, response) = try await URLSession.shared.data(for: request)
         guard let code = (response as? HTTPURLResponse)?.statusCode else { return false }
@@ -110,6 +123,7 @@ struct StopPlannerAlarmIntent: LiveActivityIntent {
             try? AlarmManager.shared.stop(id: id)
         }
         await AlarmDismissReporter.report(serverID)
+        await AlarmDismissReporter.afterStop?()
         return .result()
     }
 }
