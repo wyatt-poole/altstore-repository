@@ -170,12 +170,11 @@ final class ScenarioRunner: XCTestCase {
             app.launch()
             dismissSystemAlerts()
             if step["setup"] as? Bool == true {
-                try openSetupLink()
+                return "launched, " + (try openSetupLink())
             }
             return "launched"
         case "open_setup":
-            try openSetupLink()
-            return "setup link opened"
+            return try openSetupLink()
         case "open_url":
             guard let url = URL(string: step["url"] as? String ?? "") else { throw StepError("bad url") }
             app.open(url)
@@ -411,7 +410,8 @@ final class ScenarioRunner: XCTestCase {
 
     // MARK: Server
 
-    func openSetupLink() throws {
+    @discardableResult
+    func openSetupLink() throws -> String {
         var parts = URLComponents()
         parts.scheme = "wyattplanner"
         parts.host = "setup"
@@ -419,13 +419,19 @@ final class ScenarioRunner: XCTestCase {
         // keep the inner URL fully percent-encoded, as the real setup links are
         parts.percentEncodedQuery = "u=" + serverBase.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
         guard let url = parts.url else { throw StepError("bad setup link") }
+        let setup = app.staticTexts["Open your setup link"]
+        // 1. hand the link straight to the app
         app.open(url)
-        // iOS asks "Open in Planner?" for links opened from outside: accept it
+        if setup.waitForNonExistence(timeout: 6) { return "setup link (app.open)" }
+        // 2. open it through the system, like tapping it in Messages ("Open in Planner?" asks first)
+        XCUIDevice.shared.system.open(url)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        if springboard.buttons["Open"].waitForExistence(timeout: 3) {
+        if springboard.buttons["Open"].waitForExistence(timeout: 4) {
             springboard.buttons["Open"].tap()
         }
         _ = app.wait(for: .runningForeground, timeout: 10)
+        if setup.waitForNonExistence(timeout: 6) { return "setup link (system open)" }
+        throw StepError("setup link did not get past the setup screen: \(url.absoluteString)")
     }
 
     @discardableResult
@@ -497,5 +503,17 @@ final class ScenarioRunner: XCTestCase {
             return "EXPECT FAILED " + msg
         }
         throw StepError(msg)
+    }
+}
+
+extension XCUIElement {
+    /// True once the element is gone (or was never there) within the timeout.
+    func waitForNonExistence(timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while exists {
+            if Date() > deadline { return false }
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        return true
     }
 }
