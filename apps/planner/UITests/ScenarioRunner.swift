@@ -137,6 +137,10 @@ final class ScenarioRunner: XCTestCase {
         let what = step["do"] as? String ?? "?"
         failures.append("\(current): step \(n) (\(what)) \(why)")
         capture(String(format: "FAIL-step%02d", n))
+        // the element tree at the moment it failed, to see what labels were really there
+        let tree = app.debugDescription
+        try? tree.write(to: outDir.appendingPathComponent(current).appendingPathComponent(String(format: "FAIL-step%02d-tree.txt", n)),
+                        atomically: true, encoding: .utf8)
     }
 
     func log(_ entry: [String: Any]) {
