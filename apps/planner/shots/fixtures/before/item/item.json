@@ -1,0 +1,241 @@
+{
+ "name": "item",
+ "args": {
+  "id": "t_pset"
+ },
+ "config": {
+  "version": "2026-12-08.2",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c8371e",
+    "dark": "#e0573d"
+   },
+   "green": {
+    "light": "#2f6b3a",
+    "dark": "#7fc58b"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Lecture 12: second-order specs (HW6 P4)",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "3:00 to 4:00 \u00b7 Due Friday 11:59 PM",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "button",
+    "label": "Done",
+    "icon": "checkmark",
+    "style": "green",
+    "full": true,
+    "action": {
+     "op": "tick",
+     "args": {
+      "id": "t_pset",
+      "close": true
+     }
+    }
+   },
+   {
+    "type": "textfield",
+    "label": "Name",
+    "value": "Lecture 12: second-order specs (HW6 P4)",
+    "placeholder": "Task name",
+    "action": {
+     "op": "rename",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "stepper",
+    "label": "Minutes",
+    "value": 60,
+    "step": 5,
+    "min": 5,
+    "max": 600,
+    "action": {
+     "op": "minutes",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "divider"
+   },
+   {
+    "type": "timepicker",
+    "label": "Do at a set time",
+    "value": "15:00",
+    "action": {
+     "op": "set_time",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "hstack",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Lock at 3:00",
+      "icon": "lock",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "lock",
+       "args": {
+        "id": "t_pset"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Marker (deadline)",
+      "icon": "flag",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "set_note",
+       "args": {
+        "id": "t_pset"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "hstack",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Alongside above",
+      "icon": "arrow.up",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "merge",
+       "args": {
+        "id": "t_pset",
+        "dir": "up"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Alongside below",
+      "icon": "arrow.down",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "merge",
+       "args": {
+        "id": "t_pset",
+        "dir": "down"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "divider"
+   },
+   {
+    "type": "hstack",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Later today",
+      "icon": "arrow.down.to.line",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "to_end",
+       "args": {
+        "id": "t_pset",
+        "close": true
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Tomorrow",
+      "icon": "arrow.right",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "move",
+       "args": {
+        "id": "t_pset",
+        "day": "2026-12-10",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "button",
+    "label": "Delete (goes to Trash)",
+    "icon": "trash",
+    "style": "destructive",
+    "full": true,
+    "action": {
+     "op": "delete",
+     "args": {
+      "id": "t_pset",
+      "close": true
+     }
+    }
+   }
+  ]
+ },
+ "hooks": [],
+ "scripts": {}
+}

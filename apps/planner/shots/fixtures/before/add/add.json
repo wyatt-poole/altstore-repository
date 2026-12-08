@@ -1,0 +1,131 @@
+{
+ "name": "add",
+ "args": {
+  "day": "2026-12-09"
+ },
+ "config": {
+  "version": "2026-12-08.2",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c8371e",
+    "dark": "#e0573d"
+   },
+   "green": {
+    "light": "#2f6b3a",
+    "dark": "#7fc58b"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Add a task",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Adds to Wed, Dec 9, at the end before free time. Drag it after.",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "textfield",
+    "label": "What is it?",
+    "value": "",
+    "placeholder": "Task name",
+    "submit_label": "Add",
+    "action": {
+     "op": "add_submit",
+     "args": {
+      "day": "2026-12-09",
+      "m": 30
+     }
+    }
+   },
+   {
+    "type": "hstack",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Today",
+      "style": "primary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Tomorrow",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "2026-12-10"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "New day",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "next"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "30 min to start; change it on the task.",
+    "style": "caption",
+    "color": "mute"
+   }
+  ]
+ },
+ "hooks": [],
+ "scripts": {}
+}

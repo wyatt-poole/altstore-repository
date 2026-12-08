@@ -1,0 +1,72 @@
+name: Planner screenshots
+
+# Builds the Planner app for the iOS Simulator and screenshots made-up days (apps/planner/shots/fixtures)
+# in light and dark, served by a local stand-in server. Nothing is published: the PNGs are a workflow artifact.
+on:
+  push:
+    branches: ['claude/planner-polish']
+    paths:
+      - 'apps/planner/**'
+      - '.github/workflows/planner-shots.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: apps/planner
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build for the simulator
+        run: |
+          # CI only: let the simulator reach the stand-in server over plain http on 127.0.0.1
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" App/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" App/Info.plist || true
+          xcodegen generate
+          set -o pipefail
+          xcodebuild -project Planner.xcodeproj -scheme Planner -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E 'error|BUILD' | tail -n 40
+
+      - name: Boot a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          rts=sorted([k for k in d if 'iOS' in k], key=lambda k: [int(x) for x in k.split('iOS-')[1].split('-')])
+          for rt in reversed(rts):
+              ph=[x for x in d[rt] if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]
+              if ph: print(ph[-1]['udid']); break")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl list devices | grep "$UDID"
+
+      - name: Screenshots
+        run: |
+          python3 shots/server.py shots/fixtures 8765 &
+          sleep 2
+          APP=$(ls -d build/Build/Products/Debug-iphonesimulator/Planner.app)
+          ./shots/shoot.sh ${{ steps.sim.outputs.udid }} "$APP" shots/fixtures "$RUNNER_TEMP/shots"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planner-shots-${{ github.run_number }}
+          path: ${{ runner.temp }}/shots
