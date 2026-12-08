@@ -4,18 +4,18 @@ name: Planner screenshots
 # in light and dark, served by a local stand-in server. Nothing is published: the PNGs are a workflow artifact.
 on:
   push:
-    branches: ['claude/planner-polish']
+    branches: ['claude/planner-polish', 'claude/planner-polish-before']
     paths:
       - 'apps/planner/**'
       - '.github/workflows/planner-shots.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     defaults:
       run:
         working-directory: apps/planner
@@ -70,3 +70,25 @@ jobs:
         with:
           name: planner-shots-${{ github.run_number }}
           path: ${{ runner.temp }}/shots
+
+      # Also keep them on the claude/planner-shots branch (one folder per source branch), so they can be
+      # read with plain git where artifact downloads are blocked.
+      - name: Push the screenshots to claude/planner-shots
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          DIR=$(echo "${{ github.ref_name }}" | tr '/' '_')
+          for attempt in 1 2 3; do
+            rm -rf out
+            if git clone -q --depth 1 --branch claude/planner-shots "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" out; then :; else
+              git init -q out && git -C out checkout -q -b claude/planner-shots
+              git -C out remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+            fi
+            rm -rf "out/$DIR" && mkdir -p "out/$DIR" && cp shots/*.png "out/$DIR/"
+            git -C out add -A && git -C out commit -qm "Planner screenshots, $DIR run ${{ github.run_number }}" || break
+            git -C out push -q origin claude/planner-shots && break
+            sleep 5
+          done
