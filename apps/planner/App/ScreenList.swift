@@ -15,6 +15,8 @@ struct ScreenList<Header: View>: View {
     let refresh: () async -> Void
     /// Extra empty space under the last section (the floating bar needs it).
     var bottomPadding: CGFloat = 0
+    /// Home only: a quiet "Planner 2.3.0 (build N)" line under the last section, like Settings > About.
+    var showsVersion = false
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -31,6 +33,14 @@ struct ScreenList<Header: View>: View {
                         ForEach(Grouping.groups(part.blocks, idPrefix: part.id)) { group in
                             GroupSection(group: group)
                         }
+                    }
+                }
+                if showsVersion {
+                    Section {
+                    } footer: {
+                        Text(AppInfo.line)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityLabel("App version \(AppInfo.version), build \(AppInfo.build)")
                     }
                 }
                 if bottomPadding > 0 {

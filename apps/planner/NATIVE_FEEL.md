@@ -131,3 +131,7 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 | Task sheet: time + hint as the sheet note; Done is the one prominent row; Lock / Marker as rows; "Do Alongside" and "Move" as menus; Delete last, red | P6, P8, P12, P17 |
 | Labels shortened, title case: Re-plan, Delete, Move to Trash, Keep, Make It a Marker, Make Current Times the Goal, Sort by Time, Empty Trash, New Task | P8 |
 | Long captions trimmed (add sheet, free time, marker) | P10 |
+
+### Version, plainly (2.3)
+- Home ends with a quiet footer line "Planner 2.3.0 (build N)", like Settings > About (the debug panel still has the details).
+- Every request carries `X-App-Version: 2.3.0 (N)`; the server keeps it (`planner_screens.APP_VERSION`) and logs changes.

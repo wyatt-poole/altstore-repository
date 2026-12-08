@@ -101,7 +101,7 @@ struct HomeView: View {
             }
         } else if store.home != nil {
             ScreenList(screen: screen, refresh: { await store.refreshHome() },
-                       bottomPadding: fabStyle == "floating" ? 72 : 0) {
+                       bottomPadding: fabStyle == "floating" ? 72 : 0, showsVersion: true) {
                 header
                 if (screen["blocks"].array ?? []).isEmpty {
                     EmptyScreen(screen: screen)

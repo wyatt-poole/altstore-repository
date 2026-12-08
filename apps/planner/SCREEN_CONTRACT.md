@@ -13,6 +13,8 @@ to an older app safely. Defaults are chosen so the 2.1 server JSON already looks
   409 means "refetch home". `screen` replaces home, `sheet` replaces (or opens) the sheet.
 - Hooks in a polled home only run when they differ from the previous poll.
 
+Every request from 2.3 on carries `X-App-Version: <version> (<build>)`.
+
 ## config
 
 | key | meaning |
