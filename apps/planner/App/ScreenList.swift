@@ -19,6 +19,8 @@ struct ScreenList<Header: View>: View {
     var showsVersion = false
     /// Tapping the version line opens the debug panel (the old hidden gestures were hard to hit).
     var onVersionTap: (() -> Void)? = nil
+    /// Sheets with a note under the bar: start the content right under it.
+    var tightTop = false
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -67,11 +69,15 @@ struct ScreenList<Header: View>: View {
             .scrollContentBackground(.hidden)
             .background(theme.bg.ignoresSafeArea())
             .listSectionSpacing(.compact)
+            .contentMargins(.top, tightTop ? 0 : nil, for: .scrollContent)
+            .modifier(HardTopEdge(enabled: showsVersion))
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await refresh() }
             .onChange(of: store.scrollTarget) { _, target in
                 guard let target else { return }
-                withAnimation { proxy.scrollTo(target, anchor: .center) }
+                // .top lands the target right under the bar; .center used to leave whatever
+                // sat above it (the status row) half hidden behind the title.
+                withAnimation { proxy.scrollTo(target, anchor: .top) }
                 store.scrollTarget = nil
             }
         }
@@ -525,5 +531,19 @@ enum RowActions {
 
     private static func isToday(_ key: String?) -> Bool {
         key == dayFormat.string(from: Date())
+    }
+}
+
+/// Home only (iOS 26): rows that scroll under the title bar go behind a solid edge
+/// instead of showing through half blurred (the status row looked half hidden).
+struct HardTopEdge: ViewModifier {
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *), enabled {
+            content.scrollEdgeEffectStyle(.hard, for: .top)
+        } else {
+            content
+        }
     }
 }

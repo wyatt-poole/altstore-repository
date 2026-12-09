@@ -289,6 +289,14 @@ struct BannerBlock: View {
         if BannerBlock.isCompact(block) { compact } else { slab }
     }
 
+    /// The compact banner already shows an SF Symbol, so a text glyph the server puts in
+    /// front ("\u{25F7} Done ~7:35") would be a second, smaller, off-baseline icon: drop it.
+    static func withoutLeadingSymbol(_ text: String) -> String {
+        guard let first = text.unicodeScalars.first,
+              first.properties.generalCategory == .otherSymbol else { return text }
+        return String(String.UnicodeScalarView(text.unicodeScalars.dropFirst())).trimmingCharacters(in: .whitespaces)
+    }
+
     private var compact: some View {
         let tint = BannerBlock.tint(block, theme: theme)
         return HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -298,7 +306,7 @@ struct BannerBlock: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 if let text = block["text"].string {
-                    Text(text).font(.subheadline).foregroundStyle(theme.ink)
+                    Text(BannerBlock.withoutLeadingSymbol(text)).font(.subheadline).foregroundStyle(theme.ink)
                 }
                 if let sub = block["sub"].string, !sub.isEmpty {
                     Text(sub).font(.footnote).foregroundStyle(theme.mute)
@@ -404,7 +412,17 @@ struct RowView: View {
                     .padding(.leading, 4)
                     .accessibilityHidden(true)
             }
+            line
+        }
+        .opacity(ghost ? 0.45 : (block["dim"].bool == true ? 0.6 : 1))
+        .contentShape(Rectangle())
+    }
 
+    /// Tick, time, title and accessories lined up on the title's first line, like Reminders:
+    /// with a two-line title the time and tick stay next to the first line instead of
+    /// floating in the middle of the row.
+    private var line: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
             checkColumn
 
             if block["layout"].string == "stacked" {
@@ -440,8 +458,6 @@ struct RowView: View {
                     .accessibilityHidden(true)
             }
         }
-        .opacity(ghost ? 0.45 : (block["dim"].bool == true ? 0.6 : 1))
-        .contentShape(Rectangle())
     }
 
     private var titleStack: some View {
@@ -497,6 +513,10 @@ struct RowView: View {
                     .contentShape(Rectangle().inset(by: -8))
             }
             .buttonStyle(.borderless)
+            // centre the circle on the title's first line (half a capital above its baseline)
+            .alignmentGuide(.firstTextBaseline) { d in
+                d[VerticalAlignment.center] + UIFont.preferredFont(forTextStyle: .body).capHeight / 2
+            }
             .accessibilityLabel(on ? "Mark not done" : "Mark done")
         } else if block["time"] != nil {
             Color.clear.frame(width: Self.tickWidth, height: 1)
@@ -529,6 +549,7 @@ struct ButtonColors {
 struct ButtonBlock: View {
     let block: JSON
     @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.inFloatingBar) private var inFloatingBar
     @Environment(\.inListRow) private var inListRow
     @EnvironmentObject private var store: ScreenStore
@@ -588,43 +609,48 @@ struct ButtonBlock: View {
         .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
     }
 
-    /// Label on one line: shrinks a little before it would ever wrap.
-    private var content: some View {
-        Group {
-            if let icon, !label.isEmpty {
-                Label(label, systemImage: icon)
-            } else if let icon {
+    /// Icon and title side by side, centred, on one line (shrinks a little before it would
+    /// ever wrap). Built by hand instead of with Label: inside a bordered button iOS 26 gives a
+    /// Label's icon the tint colour (invisible on a filled button) and spreads icon and title
+    /// apart. With no icon nothing is reserved, so the title sits in the middle.
+    private func content(_ foreground: Color) -> some View {
+        HStack(spacing: 6) {
+            if let icon {
                 Image(systemName: icon)
-            } else {
+                    .imageScale(.medium)
+                    .accessibilityHidden(true)
+            }
+            if !label.isEmpty {
                 Text(label)
             }
         }
+        .foregroundStyle(foreground)
         .lineLimit(1)
         .minimumScaleFactor(0.8)
     }
 
     /// Inside cards: system bordered buttons (filled for primary/green, tinted for the rest).
+    /// Every style gets the same height for its size, and an explicit text and icon colour:
+    /// filled buttons pick white or black, whichever reads better on the fill.
     @ViewBuilder
     private var standard: some View {
         let full = block["full"].bool ?? false
+        let filled = style == "primary" || style == "green"
+            || (style != "destructive" && block["display"].string == "prominent")
+        let fill: Color = colors.isDestructive ? .red : colors.tint
         let button = Button(role: colors.isDestructive ? .destructive : nil, action: tap) {
-            content
+            content(filled ? Contrast.onFill(fill, scheme: colorScheme) : fill)
+                .fontWeight(.semibold)
                 .fixedSize(horizontal: !full, vertical: false)
                 .frame(maxWidth: full ? .infinity : nil)
         }
         .controlSize(full ? .large : .regular)
+        .buttonBorderShape(.capsule)
         .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
-        switch style {
-        case "primary", "green":
-            button.buttonStyle(.borderedProminent).tint(colors.tint)
-        case "destructive":
-            button.buttonStyle(.bordered).tint(.red)
-        default:
-            if block["display"].string == "prominent" {
-                button.buttonStyle(.borderedProminent).tint(colors.tint)
-            } else {
-                button.buttonStyle(.bordered).tint(colors.tint)
-            }
+        if filled {
+            button.buttonStyle(.borderedProminent).tint(fill)
+        } else {
+            button.buttonStyle(.bordered).tint(fill)
         }
     }
 

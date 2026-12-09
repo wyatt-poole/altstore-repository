@@ -114,3 +114,24 @@ extension UIColor {
                   alpha: 1)
     }
 }
+
+/// Picks the text colour for a filled button or badge.
+enum Contrast {
+    /// White or black, whichever has more contrast on the fill in this light or dark mode
+    /// (WCAG relative luminance). White wins ties, like the system's own filled buttons,
+    /// so dark fills keep white text and light ones (the dark mode accent) get black.
+    static func onFill(_ fill: Color, scheme: ColorScheme) -> Color {
+        let traits = UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light)
+        let resolved = UIColor(fill).resolvedColor(with: traits)
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard resolved.getRed(&r, green: &g, blue: &b, alpha: &a) else { return .white }
+        func linear(_ c: CGFloat) -> CGFloat {
+            c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        let luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+        let onWhite = 1.05 / (luminance + 0.05)
+        let onBlack = (luminance + 0.05) / 0.05
+        // White unless it would be hard to read (under 3:1, the large-text minimum)
+        return onWhite >= 3 || onWhite >= onBlack ? .white : .black
+    }
+}

@@ -10,16 +10,30 @@ xcrun simctl status_bar "$UDID" override --time "2:05" --batteryState charged --
 # warm-up launch: the first launch after install is slow on the Intel runner
 xcrun simctl spawn "$UDID" defaults write $BID askedForNotifications -bool YES
 xcrun simctl launch "$UDID" $BID >/dev/null; sleep 20; xcrun simctl terminate "$UDID" $BID
-for set in $(ls "$FIX"); do
-  for scn in $(ls "$FIX/$set"); do
-    for mode in light dark; do
-      xcrun simctl ui "$UDID" appearance $mode
-      xcrun simctl terminate "$UDID" $BID 2>/dev/null
-      xcrun simctl spawn "$UDID" defaults write $BID askedForNotifications -bool YES
-      xcrun simctl spawn "$UDID" defaults write $BID serverURL "http://127.0.0.1:8765/$set/$scn/"
-      xcrun simctl launch "$UDID" $BID >/dev/null
-      sleep 14
-      xcrun simctl io "$UDID" screenshot "$OUT/${set}_${scn}_${mode}.png" >/dev/null && echo "shot ${set}_${scn}_${mode}"
+# One appearance switch per mode (switching it under a launching app left blank shots),
+# then a settle pause and a warm-up launch before the first shot of that mode.
+for mode in light dark; do
+  xcrun simctl terminate "$UDID" $BID 2>/dev/null
+  xcrun simctl ui "$UDID" appearance $mode
+  sleep 5
+  xcrun simctl launch "$UDID" $BID >/dev/null; sleep 10; xcrun simctl terminate "$UDID" $BID
+  for set in $(ls "$FIX"); do
+    for scn in $(ls "$FIX/$set"); do
+      out="$OUT/${set}_${scn}_${mode}.png"
+      for attempt in 1 2; do
+        xcrun simctl terminate "$UDID" $BID 2>/dev/null
+        xcrun simctl spawn "$UDID" defaults write $BID askedForNotifications -bool YES
+        xcrun simctl spawn "$UDID" defaults write $BID serverURL "http://127.0.0.1:8765/$set/$scn/"
+        sleep 1
+        xcrun simctl launch "$UDID" $BID >/dev/null
+        sleep 14
+        xcrun simctl io "$UDID" screenshot "$out" >/dev/null
+        # a blank frame compresses tiny; a real screen is well over 150 KB
+        size=$(stat -f%z "$out" 2>/dev/null || echo 0)
+        [ "$size" -gt 150000 ] && break
+        echo "retry ${set}_${scn}_${mode} ($size bytes)"
+      done
+      echo "shot ${set}_${scn}_${mode}"
     done
   done
 done

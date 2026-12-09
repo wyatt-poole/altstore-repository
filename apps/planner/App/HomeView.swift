@@ -256,6 +256,9 @@ struct ToolbarBlock: View {
     /// when one exists ("plus" -> "plus.circle.fill"), like Reminders.
     private var icon: String? {
         guard let icon = block["icon"].string else { return nil }
+        // iOS 26 draws every bar button on its own glass circle: a filled circle inside it
+        // would be a circle in a circle, so the plain symbol is used there.
+        if #available(iOS 26.0, *) { return icon }
         if bottom, (block["style"].string ?? "") == "primary", !icon.contains(".circle"),
            UIImage(systemName: icon + ".circle.fill") != nil {
             return icon + ".circle.fill"
@@ -301,11 +304,19 @@ struct SheetView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(theme.bg.ignoresSafeArea())
                 } else {
-                    ScreenList(screen: screen, refresh: { await store.refreshSheet() }) {
+                    ScreenList(screen: screen, refresh: { await store.refreshSheet() },
+                               tightTop: !(screen["subtitle"].string ?? "").isEmpty) {
                         if let subtitle = screen["subtitle"].string, !subtitle.isEmpty {
+                            // A note right under the bar, lined up with the rows' text (an empty
+                            // section's footer left a tall blank gap above it).
                             Section {
-                            } footer: {
                                 Text(subtitle)
+                                    .font(.footnote)
+                                    .foregroundStyle(theme.mute)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .listRowBackground(Color.clear)
+                                    .listRowSeparator(.hidden)
+                                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 0, trailing: 16))
                             }
                         }
                         if (screen["blocks"].array ?? []).isEmpty {
@@ -317,6 +328,19 @@ struct SheetView: View {
             .navigationTitle(screen["title"].string ?? "")
             .navigationBarTitleDisplayMode(screen["title_display"].string == "large" ? .large : .inline)
             .toolbar {
+                if screen["title_display"].string != "large", let title = screen["title"].string, !title.isEmpty {
+                    // Long task names wrap to a second line (a little smaller) instead of
+                    // being cut off with "..." like the system's one-line inline title.
+                    ToolbarItem(placement: .principal) {
+                        Text(title)
+                            .font(title.count > 26 ? .subheadline.weight(.semibold) : .headline)
+                            .foregroundStyle(theme.ink)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
                 if close["hidden"].bool != true {
                     if close["placement"].string == "leading" {
                         ToolbarItem(placement: .cancellationAction) { closeButton(close) }
