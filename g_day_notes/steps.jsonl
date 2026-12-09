@@ -1,0 +1,19 @@
+{"detail":"launched, setup link (system open)","do":"launch","ms":125317,"n":1,"result":"ok","step":{"do":"launch","setup":true}}
+{"detail":"tapped Allow","do":"system_alert","n":0,"result":"ok"}
+{"detail":"found 2","do":"wait_for","ms":9000,"n":2,"result":"ok","step":{"contains":"Read chapter 7","do":"wait_for","timeout":25}}
+{"detail":"waited","do":"wait","ms":1791,"n":3,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"typed 20 chars","do":"type","ms":43179,"n":4,"result":"ok","step":{"do":"type","placeholder":"Add a note for","text":"Bring the calculator"}}
+{"detail":"waited","do":"wait","ms":2398,"n":5,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":2072,"n":6,"result":"ok","step":{"do":"screenshot","name":"note-typed"}}
+{"detail":"scrolled down x1","do":"scroll","ms":7268,"n":7,"result":"ok","step":{"dir":"down","do":"scroll","note":"the keyboard covers Save note; a drag on the list puts it away (the typed text stays)"}}
+{"detail":"waited","do":"wait","ms":1888,"n":8,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"tapped 9:Save note x1","do":"tap","ms":14564,"n":9,"result":"ok","step":{"do":"tap","label":"Save note","type":"button"}}
+{"detail":"waited","do":"wait","ms":3350,"n":10,"result":"ok","step":{"do":"wait","seconds":2.5}}
+{"detail":"notes: 1","do":"expect_count","ms":569,"n":11,"result":"ok","step":{"do":"expect_count","equals":1,"key":"notes","soft":true}}
+{"detail":"found 1","do":"expect","ms":2787,"n":12,"result":"ok","step":{"do":"expect","label":"Delete note","timeout":8,"type":"button"}}
+{"detail":"saved","do":"screenshot","ms":1832,"n":13,"result":"ok","step":{"do":"screenshot","name":"note-saved"}}
+{"detail":"tapped 9:Delete note x1","do":"tap","ms":15997,"n":14,"result":"ok","step":{"do":"tap","label":"Delete note","type":"button"}}
+{"detail":"waited","do":"wait","ms":3809,"n":15,"result":"ok","step":{"do":"wait","seconds":2.5}}
+{"detail":"notes: 0","do":"expect_count","ms":1070,"n":16,"result":"ok","step":{"do":"expect_count","equals":0,"key":"notes","soft":true}}
+{"detail":"gone","do":"expect","ms":4285,"n":17,"result":"ok","step":{"do":"expect","gone":true,"label":"Delete note","timeout":8,"type":"button"}}
+{"detail":"saved","do":"screenshot","ms":1032,"n":18,"result":"ok","step":{"do":"screenshot","name":"note-deleted"}}

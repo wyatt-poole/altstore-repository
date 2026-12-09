@@ -1,0 +1,219 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Planner.xcodeproj -scheme PlannerUITests -destination id=C15FAC2A-CB46-4F16-B882-3970BD44CFAD -derivedDataPath build -resultBundlePath /Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+2026-12-09 23:47:56.655059+0000 PlannerUITests-Runner[26970:75158] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-09 23:47:56.680069+0000 PlannerUITests-Runner[26970:75158] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-09 23:48:56.238.
+Test Suite 'PlannerUITests.xctest' started at 2026-12-09 23:48:56.241.
+Test Suite 'ScenarioRunner' started at 2026-12-09 23:48:56.242.
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' started.
+    t =     0.00s Start Test at 2026-12-09 23:48:56.246
+    t =    17.39s Set Up
+2026-12-09 23:49:15.568607+0000 PlannerUITests-Runner[26970:75457] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:49:15.573396+0000 PlannerUITests-Runner[26970:75457] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    19.36s Checking existence of `Alert (First Match)`
+    t =    50.26s Terminate com.wyattpoole.planner:0
+    t =    50.27s Open com.wyattpoole.planner
+    t =    50.27s     Launch com.wyattpoole.planner
+    t =    82.99s         Setting up automation session
+    t =    88.12s         Wait for com.wyattpoole.planner to idle
+    t =    90.59s Checking existence of `Alert (First Match)`
+    t =    90.90s Open com.wyattpoole.planner with URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =    90.90s     Launch com.wyattpoole.planner
+    t =    93.03s         Setting up automation session
+    t =    97.38s         Wait for com.wyattpoole.planner to idle
+    t =   101.91s Checking existence of `"Open your setup link" StaticText`
+    t =   107.68s Checking existence of `"Open your setup link" StaticText`
+    t =   108.01s Checking existence of `"Open your setup link" StaticText`
+    t =   108.05s Opening default application for URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =   108.22s     Wait for com.wyattpoole.planner to idle
+    t =   135.78s Waiting 4.0s for "Open" Button to exist
+    t =   136.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   136.84s         Checking existence of `"Open" Button`
+    t =   137.36s         Capturing element debug description
+    t =   137.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   137.80s         Checking existence of `"Open" Button`
+    t =   138.69s         Capturing element debug description
+    t =   138.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   138.81s         Checking existence of `"Open" Button`
+    t =   139.01s         Capturing element debug description
+    t =   139.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   139.79s         Checking existence of `"Open" Button`
+    t =   140.07s         Capturing element debug description
+    t =   140.07s     Checking existence of `"Open" Button`
+    t =   140.60s Collecting debug information to assist test failure triage
+    t =   140.61s     Requesting snapshot of accessibility hierarchy for app with pid 8592
+    t =   141.78s Wait for com.wyattpoole.planner to become Running Foreground
+    t =   141.78s Checking existence of `"Open your setup link" StaticText`
+    t =   144.66s Checking existence of `Alert (First Match)`
+    t =   144.99s Checking existence of `"Allow" Button`
+    t =   145.43s Tap "Allow" Button
+    t =   145.43s     Wait for com.apple.springboard to idle
+    t =   145.45s     Find the "Allow" Button
+    t =   146.03s     Check for interrupting elements affecting "Allow" Button
+    t =   146.61s     Synthesize event
+    t =   147.13s     Wait for com.apple.springboard to idle
+    t =   147.63s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Read chapter 7"'
+    t =   148.69s Checking existence of `Any (Element at index 0)`
+    t =   151.33s Checking existence of `Any (Element at index 1)`
+    t =   151.90s Checking existence of `Any (Element at index 0)`
+    t =   152.33s Find the Any (Element at index 0)
+    t =   152.66s Find the Window (First Match)
+    t =   152.71s Checking existence of `Any (Element at index 1)`
+    t =   153.38s Find the Any (Element at index 1)
+    t =   153.66s Checking existence of `Alert (First Match)`
+    t =   155.46s Checking existence of `Alert (First Match)`
+    t =   155.99s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   156.48s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   156.98s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   157.47s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   157.97s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   158.48s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   159.02s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   159.51s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   159.98s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   160.47s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   160.96s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   161.46s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   161.95s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   162.14s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   162.37s Checking existence of `CollectionView (Element at index 0)`
+    t =   162.61s Checking existence of `CollectionView (Element at index 0)`
+    t =   162.84s Find the CollectionView (Element at index 0)
+    t =   163.44s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   163.44s     Wait for com.wyattpoole.planner to idle
+    t =   163.47s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   163.81s     Check for interrupting elements affecting CollectionView
+    t =   164.13s     Synthesize event
+    t =   165.75s     Wait for com.wyattpoole.planner to idle
+    t =   167.90s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   168.54s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   168.85s Checking existence of `CollectionView (Element at index 0)`
+    t =   169.65s Checking existence of `CollectionView (Element at index 0)`
+    t =   169.94s Find the CollectionView (Element at index 0)
+    t =   170.45s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   170.45s     Wait for com.wyattpoole.planner to idle
+    t =   170.47s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   170.76s     Check for interrupting elements affecting CollectionView
+    t =   171.06s     Synthesize event
+    t =   171.86s     Wait for com.wyattpoole.planner to idle
+    t =   174.09s Get all elements bound by index for: Elements matching predicate 'placeholderValue CONTAINS[c] "Add a note for"'
+    t =   175.09s Checking existence of `Any (Element at index 0)`
+    t =   175.97s Checking existence of `Any (Element at index 0)`
+    t =   176.36s Find the Any (Element at index 0)
+    t =   176.81s Checking existence of `"Add a note for Wednesday" TextField`
+    t =   177.16s Find the "Add a note for Wednesday" TextField
+    t =   177.60s Tap "Add a note for Wednesday" TextField
+    t =   177.60s     Wait for com.wyattpoole.planner to idle
+    t =   177.61s     Find the "Add a note for Wednesday" TextField
+    t =   178.04s     Check for interrupting elements affecting "Add a note for Wednesday" TextField
+    t =   178.43s     Synthesize event
+    t =   178.81s     Wait for com.wyattpoole.planner to idle
+    t =   186.64s Waiting 3.0s for Keyboard (First Match) to exist
+    t =   187.70s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =   187.71s         Checking existence of `Keyboard (First Match)`
+    t =   189.85s     Checking existence of `Keyboard (First Match)`
+    t =   192.71s Type 'Bring the calculat...' into Target Application 'com.wyattpoole.planner'
+    t =   192.71s     Wait for com.wyattpoole.planner to idle
+    t =   192.72s     Find the Target Application 'com.wyattpoole.planner'
+    t =   193.86s     Check for interrupting elements affecting "Planner" Application
+    t =   195.34s     Synthesize event
+    t =   195.36s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   197.56s     Wait for com.wyattpoole.planner to idle
+    t =   198.64s Checking existence of `Alert (First Match)`
+    t =   201.04s Checking existence of `Alert (First Match)`
+    t =   203.10s Added attachment named 'g_day_notes/01-note-typed.png'
+    t =   203.11s Checking existence of `Alert (First Match)`
+    t =   204.33s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   205.23s Checking existence of `CollectionView (Element at index 0)`
+    t =   206.32s Checking existence of `CollectionView (Element at index 0)`
+    t =   207.07s Find the CollectionView (Element at index 0)
+    t =   207.78s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   207.78s     Wait for com.wyattpoole.planner to idle
+    t =   207.79s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   208.23s     Check for interrupting elements affecting CollectionView
+    t =   208.69s     Synthesize event
+    t =   209.74s     Wait for com.wyattpoole.planner to idle
+    t =   210.38s Checking existence of `Alert (First Match)`
+    t =   212.26s Checking existence of `Alert (First Match)`
+    t =   212.87s Get all elements bound by index for: Elements matching predicate 'label == "Save note"'
+    t =   213.52s Checking existence of `Button (Element at index 0)`
+    t =   214.18s Checking existence of `Button (Element at index 0)`
+    t =   214.68s Find the Button (Element at index 0)
+    t =   215.56s Checking existence of `"Save note" Button`
+    t =   216.24s Find the "Save note" Button
+    t =   217.60s Find the "Save note" Button
+    t =   218.58s Find the "Save note" Button
+    t =   219.15s Find the "Save note" Button
+    t =   220.00s Tap "Save note" Button[0.50, 0.50]
+    t =   220.00s     Wait for com.wyattpoole.planner to idle
+    t =   220.02s     Find the "Save note" Button
+    t =   221.51s     Check for interrupting elements affecting "Save note" Button
+    t =   222.12s     Synthesize event
+    t =   222.28s         Find the "Save note" Button
+    t =   223.13s         Find the "Save note" Button
+    t =   223.61s         Find the "Save note" Button
+    t =   224.55s     Wait for com.wyattpoole.planner to idle
+    t =   226.83s Checking existence of `Alert (First Match)`
+    t =   230.18s Checking existence of `Alert (First Match)`
+2026-12-09 23:52:46.990637+0000 PlannerUITests-Runner[26970:80083] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   230.75s Checking existence of `Alert (First Match)`
+2026-12-09 23:52:46.997929+0000 PlannerUITests-Runner[26970:80083] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   231.47s Get all elements bound by index for: Elements matching predicate 'label == "Delete note"'
+    t =   232.03s Checking existence of `Button (Element at index 0)`
+    t =   232.39s Checking existence of `Button (Element at index 0)`
+    t =   232.65s Find the Button (Element at index 0)
+    t =   233.54s Checking existence of `Alert (First Match)`
+    t =   235.37s Added attachment named 'g_day_notes/02-note-saved.png'
+    t =   235.37s Checking existence of `Alert (First Match)`
+    t =   236.06s Get all elements bound by index for: Elements matching predicate 'label == "Delete note"'
+    t =   236.41s Checking existence of `Button (Element at index 0)`
+    t =   236.71s Checking existence of `Button (Element at index 0)`
+    t =   237.01s Find the Button (Element at index 0)
+    t =   237.46s Checking existence of `"Delete note" Button`
+    t =   237.75s Find the "Delete note" Button
+    t =   238.18s Find the "Delete note" Button
+    t =   238.50s Find the "Delete note" Button
+    t =   238.75s Find the "Delete note" Button
+    t =   239.13s Tap "Delete note" Button[0.50, 0.50]
+    t =   239.13s     Wait for com.wyattpoole.planner to idle
+    t =   239.15s     Find the "Delete note" Button
+    t =   239.55s     Check for interrupting elements affecting "Delete note" Button
+    t =   239.89s     Synthesize event
+    t =   239.90s         Find the "Delete note" Button
+    t =   240.23s         Find the "Delete note" Button
+    t =   240.47s         Find the "Delete note" Button
+    t =   241.10s     Wait for com.wyattpoole.planner to idle
+    t =   251.37s Checking existence of `Alert (First Match)`
+    t =   255.20s Checking existence of `Alert (First Match)`
+2026-12-09 23:53:12.457087+0000 PlannerUITests-Runner[26970:80084] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:53:12.463154+0000 PlannerUITests-Runner[26970:80084] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:53:12.487199+0000 PlannerUITests-Runner[26970:80084] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:53:12.489278+0000 PlannerUITests-Runner[26970:80084] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   256.25s Checking existence of `Alert (First Match)`
+    t =   257.81s Get all elements bound by index for: Elements matching predicate 'label == "Delete note"'
+    t =   260.54s Checking existence of `Alert (First Match)`
+    t =   261.56s Added attachment named 'g_day_notes/03-note-deleted.png'
+    t =   261.99s Added attachment named 'g_day_notes/04-end.png'
+    t =   262.01s Tear Down
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' passed (262.746 seconds).
+Test Suite 'ScenarioRunner' passed at 2026-12-09 23:53:18.991.
+	 Executed 1 test, with 0 failures (0 unexpected) in 262.746 (262.749) seconds
+Test Suite 'PlannerUITests.xctest' passed at 2026-12-09 23:53:18.992.
+	 Executed 1 test, with 0 failures (0 unexpected) in 262.746 (262.750) seconds
+Test Suite 'All tests' passed at 2026-12-09 23:53:18.993.
+	 Executed 1 test, with 0 failures (0 unexpected) in 262.746 (262.755) seconds
+2026-12-09 18:53:20.733 xcodebuild[24643:69160] [MT] IDETestOperationsObserverDebug: 392.991 elapsed -- Testing started completed.
+2026-12-09 18:53:20.737 xcodebuild[24643:69160] [MT] IDETestOperationsObserverDebug: 0.003 sec, +0.003 sec -- start
+2026-12-09 18:53:20.771 xcodebuild[24643:69160] [MT] IDETestOperationsObserverDebug: 392.991 sec, +392.988 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

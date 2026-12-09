@@ -1,0 +1,147 @@
+{
+ "start": "2026-12-09T18:31:09-05:00",
+ "trash": [
+  {
+   "it": {
+    "id": "t_old",
+    "t": "Return library book",
+    "h": "Front desk",
+    "m": 10,
+    "d": 0
+   },
+   "g": "Today",
+   "k": 0,
+   "at": 1796848269137
+  }
+ ],
+ "groups": [
+  {
+   "g": "Done",
+   "items": [
+    {
+     "id": "t_d1",
+     "t": "Submit quiz 6",
+     "h": "",
+     "m": 15,
+     "d": 1,
+     "at": 1796855469137
+    },
+    {
+     "id": "t_d2",
+     "t": "Laundry",
+     "h": "",
+     "m": 40,
+     "d": 1,
+     "at": 1796855469137
+    }
+   ]
+  },
+  {
+   "g": "Wednesday",
+   "day": "2026-12-09",
+   "start": 1796823000000,
+   "items": [
+    {
+     "id": "t_wake",
+     "t": "Breakfast + coffee",
+     "h": "",
+     "m": 15,
+     "d": 1,
+     "at": 1796855469137
+    },
+    {
+     "id": "t_email",
+     "t": "Reply to lab partner about Thursday",
+     "h": "Two lines is enough",
+     "m": 10,
+     "d": 1,
+     "at": 1796855469137
+    },
+    {
+     "id": "t_reading",
+     "t": "Read chapter 7: heat exchangers",
+     "h": "Skim the worked examples first",
+     "m": 45,
+     "d": 0
+    },
+    {
+     "id": "t_pset",
+     "t": "Problem set 4: questions 1 to 3",
+     "h": "Due Friday 11:59 PM",
+     "m": 60,
+     "d": 0,
+     "u": 1
+    },
+    {
+     "id": "t_class",
+     "t": "Statics lecture",
+     "h": "Room 210, bring the calculator",
+     "m": 65,
+     "d": 0,
+     "fix": "8:30",
+     "fa": 1796866200000
+    },
+    {
+     "id": "t_lunch",
+     "t": "Lunch",
+     "h": "",
+     "m": 30,
+     "d": 0
+    },
+    {
+     "id": "t_lab",
+     "t": "Lab report: methods section",
+     "h": "Use the template from the course page",
+     "m": 50,
+     "d": 0
+    },
+    {
+     "id": "t_flash",
+     "t": "Biology flash cards",
+     "h": "20 cards, then stop",
+     "m": 20,
+     "d": 0
+    }
+   ]
+  },
+  {
+   "g": "Thursday",
+   "day": "2026-12-10",
+   "start": 1796909400000,
+   "items": [
+    {
+     "id": "t_gym",
+     "t": "Gym",
+     "h": "Legs day",
+     "m": 60,
+     "d": 0
+    },
+    {
+     "id": "t_calc",
+     "t": "Calculus II class",
+     "h": "",
+     "m": 75,
+     "d": 0,
+     "fix": "10:00",
+     "fa": 1796914800000
+    },
+    {
+     "id": "t_group",
+     "t": "Group project: draft the timeline",
+     "h": "Share it in the group chat after",
+     "m": 40,
+     "d": 0
+    },
+    {
+     "id": "t_club",
+     "t": "Robotics club meeting",
+     "h": "",
+     "m": 60,
+     "d": 0,
+     "fix": "6:00",
+     "fa": 1796943600000
+    }
+   ]
+  }
+ ]
+}
