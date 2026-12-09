@@ -217,8 +217,9 @@ struct NowHero: View {
         VStack(alignment: .leading, spacing: 14) {
             // The text part is one button (opens the task, like tapping its row), so it reads
             // as the task's title for VoiceOver and UI tests too.
+            let open = openAction(p.buttons)
             Button {
-                if let action = block["action"] { store.tap(action) }
+                if let open { store.tap(open) }
             } label: {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
@@ -260,8 +261,8 @@ struct NowHero: View {
             .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(block["action"] == nil)
-            .accessibilityHint(block["action"] != nil ? "Opens details" : "")
+            .disabled(open == nil)
+            .accessibilityHint(open != nil ? "Opens details" : "")
 
             let buttons = ordered(p.buttons)
             if !buttons.isEmpty {
@@ -284,6 +285,13 @@ struct NowHero: View {
             }
         }
         .dsCard(padding: 20, radius: 26)
+    }
+
+    /// What tapping the card text does: the card's own action, or else the card button
+    /// that opens the task sheet (some servers only send an "Edit" button for that).
+    private func openAction(_ buttons: [JSON]) -> JSON? {
+        if let action = block["action"] { return action }
+        return buttons.first { $0["action"]["sheet"] != nil && $0["disabled"].bool != true }?["action"]
     }
 
     /// The filled button first (Done), then the rest in the server's order. A "More" button
