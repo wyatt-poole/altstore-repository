@@ -2,7 +2,7 @@
   "name": "Add a day note, see it, delete it",
   "steps": [
     {"do": "launch", "setup": true},
-    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "wait_for", "contains": "Read chapter 7", "timeout": 25},
     {"do": "wait", "seconds": 1},
     {"do": "type", "placeholder": "Add a note for", "text": "Bring the calculator"},
     {"do": "wait", "seconds": 1},

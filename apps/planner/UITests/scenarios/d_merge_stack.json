@@ -2,7 +2,7 @@
   "name": "Merge (stack) a task up into the one above, then unmerge",
   "steps": [
     {"do": "launch", "setup": true},
-    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "wait_for", "contains": "Read chapter 7", "timeout": 25},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "home"},
     {"do": "tap", "row": "Biology flash cards"},
@@ -18,7 +18,7 @@
     {"do": "screenshot", "name": "sheet-after-merge"},
     {"do": "tap", "label": "Done", "type": "button", "in": "navbar"},
     {"do": "wait", "seconds": 1.5},
-    {"do": "expect", "row": "alongside Lab report", "timeout": 5, "note": "the row says it runs alongside"},
+    {"do": "expect", "row": "alongside Lab report", "timeout": 5, "scroll": true, "note": "the row says it runs alongside"},
     {"do": "screenshot", "name": "home-stacked"},
     {"do": "tap", "row": "Biology flash cards"},
     {"do": "wait_for", "contains": "Minutes", "timeout": 10},

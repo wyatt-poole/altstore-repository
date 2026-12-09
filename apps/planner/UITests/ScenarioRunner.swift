@@ -16,7 +16,8 @@ import XCTest
 //   scroll        "dir": up | down (the whole screen), "times" (default 1)
 //   type          "text" into the focused field (or the found field first); "submit": true presses return
 //   wait          "seconds"
-//   wait_for      wait until an element exists ("timeout", default 10); "gone": true waits for it to go away
+//   wait_for      wait until an element exists ("timeout", default 10); "gone": true waits for it to go away;
+//                 "scroll": true also scrolls down the list to look for it
 //   expect        like wait_for but a miss is recorded as a failure and the scenario goes on
 //   screenshot    "name"
 //   server        POST {base}api/action with {"op", "args"} straight to the server (another device editing)
@@ -278,6 +279,19 @@ final class ScenarioRunner: XCTestCase {
             Thread.sleep(forTimeInterval: step["seconds"] as? Double ?? 1)
             return "waited"
         case "wait_for", "expect":
+            // "scroll": true looks further down the list too (rows below the fold aren't built until shown)
+            if step["scroll"] as? Bool == true && step["gone"] as? Bool != true {
+                do {
+                    return "found " + describe(try find(step))
+                } catch {
+                    if kind == "expect" {
+                        failures.append("\(current): expect not found: " + selector(step))
+                        capture("FAIL-expect")
+                        return "EXPECT FAILED not found: " + selector(step)
+                    }
+                    throw error
+                }
+            }
             let timeout = step["timeout"] as? Double ?? 10
             let index = step["index"] as? Int ?? 0
             let gone = step["gone"] as? Bool == true

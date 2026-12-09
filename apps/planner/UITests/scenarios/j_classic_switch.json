@@ -2,7 +2,7 @@
   "name": "Classic look switch: on from the Ask gear, classic screens, off from Diagnostics",
   "steps": [
     {"do": "launch", "setup": true, "look": "default"},
-    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "wait_for", "contains": "Read chapter 7", "timeout": 25},
     {"do": "expect", "label": "Today tab", "type": "button", "timeout": 5, "note": "starts on the new look"},
     {"do": "tap", "label": "Ask tab", "type": "button"},
     {"do": "wait", "seconds": 1.5},
@@ -17,7 +17,7 @@
     {"do": "wait", "seconds": 2},
     {"do": "expect", "label": "Today tab", "type": "button", "gone": true, "timeout": 8, "note": "classic has no tab bar"},
     {"do": "expect", "contains": "Later today", "gone": true, "timeout": 3, "note": "classic keeps the plain Plan header"},
-    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 15},
+    {"do": "wait_for", "contains": "Read chapter 7", "timeout": 15},
     {"do": "screenshot", "name": "classic-home"},
     {"do": "tap", "contains": "App version", "type": "button"},
     {"do": "wait_for", "label": "Classic look", "type": "switch", "timeout": 8},
