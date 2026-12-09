@@ -4,7 +4,7 @@
   "day": "2026-12-09"
  },
  "config": {
-  "version": "2026-12-08.2",
+  "version": "2026-12-08.3",
   "kill": false,
   "kill_message": "Planner is paused for a fix. Back soon.",
   "refresh_s": 15,

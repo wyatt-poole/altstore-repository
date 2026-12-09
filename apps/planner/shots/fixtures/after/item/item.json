@@ -4,7 +4,7 @@
   "id": "t_pset"
  },
  "config": {
-  "version": "2026-12-08.2",
+  "version": "2026-12-08.3",
   "kill": false,
   "kill_message": "Planner is paused for a fix. Back soon.",
   "refresh_s": 15,
@@ -63,7 +63,7 @@
   "blocks": [
    {
     "type": "button",
-    "label": "Done",
+    "label": "Mark as Done",
     "icon": "checkmark",
     "style": "primary",
     "full": true,

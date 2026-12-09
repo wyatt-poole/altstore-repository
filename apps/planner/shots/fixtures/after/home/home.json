@@ -2,7 +2,7 @@
  "name": "home",
  "args": {},
  "config": {
-  "version": "2026-12-08.2",
+  "version": "2026-12-08.3",
   "kill": false,
   "kill_message": "Planner is paused for a fix. Back soon.",
   "refresh_s": 15,
@@ -57,7 +57,7 @@
  },
  "screen": {
   "title": "Wed, Dec 9",
-  "subtitle": "Today",
+  "subtitle": "",
   "nav_title": "planner",
   "toolbar": [
    {

@@ -17,6 +17,8 @@ struct ScreenList<Header: View>: View {
     var bottomPadding: CGFloat = 0
     /// Home only: a quiet "Planner 2.3.0 (build N)" line under the last section, like Settings > About.
     var showsVersion = false
+    /// Tapping the version line opens the debug panel (the old hidden gestures were hard to hit).
+    var onVersionTap: (() -> Void)? = nil
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -38,9 +40,18 @@ struct ScreenList<Header: View>: View {
                 if showsVersion {
                     Section {
                     } footer: {
-                        Text(AppInfo.line)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityLabel("App version \(AppInfo.version), build \(AppInfo.build)")
+                        Button {
+                            onVersionTap?()
+                        } label: {
+                            Text(AppInfo.line)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("App version \(AppInfo.version), build \(AppInfo.build)")
+                        .accessibilityHint("Opens diagnostics")
                     }
                 }
                 if bottomPadding > 0 {
