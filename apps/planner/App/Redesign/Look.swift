@@ -83,6 +83,8 @@ struct LookCircleButton: View {
     var prominent = false
     var size: CGFloat = 52
     var showCaption = true
+    /// A short caption to show instead of the server label (the label stays the accessibility label).
+    var caption: String? = nil
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
@@ -93,7 +95,7 @@ struct LookCircleButton: View {
             store.tap(block["action"], fallback: destructive ? "warning" : (prominent ? "success" : "light"))
         } label: {
             IconCircle(icon: LookIcons.icon(for: block),
-                       label: showCaption ? LookIcons.caption(label) : nil,
+                       label: showCaption ? (caption ?? LookIcons.caption(label)) : nil,
                        prominent: prominent,
                        tint: destructive ? DS.red : nil,
                        size: size)

@@ -23,6 +23,8 @@ struct ScreenList<Header: View>: View {
     /// right above the first cell, like Settings) instead of a footer on an empty section,
     /// which left a tall blank gap under the bar.
     var leadNote: String? = nil
+    /// 2.4: extra rows after the last block (the new look's "More options" switch on task sheets).
+    var trailing: AnyView? = nil
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -46,6 +48,9 @@ struct ScreenList<Header: View>: View {
                             GroupSection(group: group)
                         }
                     }
+                }
+                if let trailing {
+                    trailing
                 }
                 if showsVersion {
                     Section {
