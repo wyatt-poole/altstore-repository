@@ -34,6 +34,19 @@ struct RootView: View {
     @EnvironmentObject var settings: AppSettings
 
     var body: some View {
+        #if DEBUG
+        // Redesign mockups (App/Mockups), only when launched with -mockup <screen>.
+        if let mock = MockupScreen.launchArgument {
+            MockupRoot(screen: mock)
+        } else {
+            live
+        }
+        #else
+        live
+        #endif
+    }
+
+    @ViewBuilder private var live: some View {
         if let server = settings.serverURL {
             // .id makes a fresh web view if a new setup link changes the server.
             HomeView(server: server)
