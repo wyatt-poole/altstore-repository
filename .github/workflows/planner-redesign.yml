@@ -1,0 +1,100 @@
+name: Planner redesign mockups
+
+# Builds the Planner app (Debug) for the iOS Simulator and screenshots the redesign mockups
+# (apps/planner/App/Mockups, launched with -mockup <screen>) in light and dark.
+# Build only: nothing is released and apps.json is never touched. PNGs go to the
+# claude/planner-shots branch (folder claude_planner-redesign) and a workflow artifact.
+on:
+  push:
+    branches: ['claude/planner-redesign']
+    paths:
+      - 'apps/planner/**'
+      - '.github/workflows/planner-redesign.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: planner-redesign
+  cancel-in-progress: true
+
+jobs:
+  mockups:
+    runs-on: macos-15-intel
+    defaults:
+      run:
+        working-directory: apps/planner
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build for the simulator
+        run: |
+          xcodegen generate
+          set -o pipefail
+          xcodebuild -project Planner.xcodeproj -scheme Planner -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E -A3 'error:|BUILD' | tail -n 80
+
+      - name: Boot a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          rts=sorted([k for k in d if 'iOS' in k], key=lambda k: [int(x) for x in k.split('iOS-')[1].split('-')])
+          for rt in reversed(rts):
+              ph=[x for x in d[rt] if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]
+              if ph: print(ph[-1]['udid']); break")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Screenshots
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          BID=com.wyattpoole.planner
+          OUT="$RUNNER_TEMP/shots"; mkdir -p "$OUT"
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Planner.app
+          xcrun simctl status_bar "$UDID" override --time "2:05" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl launch "$UDID" $BID -mockup today >/dev/null; sleep 20; xcrun simctl terminate "$UDID" $BID || true
+          for mode in light dark; do
+            xcrun simctl ui "$UDID" appearance $mode
+            for scr in today detail ask review week; do
+              xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
+              xcrun simctl launch "$UDID" $BID -mockup $scr >/dev/null
+              case $scr in today|week) sleep 14 ;; *) sleep 24 ;; esac
+              xcrun simctl io "$UDID" screenshot "$OUT/${scr}_${mode}.png" >/dev/null && echo "shot ${scr}_${mode}"
+            done
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planner-redesign-${{ github.run_number }}
+          path: ${{ runner.temp }}/shots
+
+      - name: Push the screenshots to claude/planner-shots
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          DIR=$(echo "${{ github.ref_name }}" | tr '/' '_')
+          for attempt in 1 2 3; do
+            rm -rf out
+            git clone -q --depth 1 --branch claude/planner-shots "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" out || exit 1
+            rm -rf "out/$DIR" && mkdir -p "out/$DIR" && cp shots/*.png "out/$DIR/"
+            git -C out add -A && git -C out commit -qm "Planner redesign mockups, run ${{ github.run_number }}" || break
+            git -C out push -q origin claude/planner-shots && break
+            sleep 5
+          done
