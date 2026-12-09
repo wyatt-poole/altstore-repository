@@ -187,8 +187,11 @@ final class ScenarioRunner: XCTestCase {
             let name = describe(el)
             let count = step["count"] as? Int ?? 1
             let gap = step["interval"] as? Double ?? 0
-            if count == 1 {
+            if count == 1 && el.isHittable {
                 el.tap()
+            } else if count == 1 {
+                // overlays (toasts) can report not hittable: tap where it is drawn
+                el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             } else {
                 // same spot each time, without looking the element up again (fast like a real thumb)
                 let spot = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))

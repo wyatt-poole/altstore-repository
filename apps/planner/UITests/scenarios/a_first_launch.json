@@ -23,11 +23,11 @@
     {"do": "wait", "seconds": 1.5},
     {"do": "tap", "label": "Done", "type": "button", "in": "content"},
     {"do": "expect", "contains": "Done: Read chapter", "timeout": 4},
-    {"do": "screenshot", "name": "completed-toast"},
     {"do": "expect_item", "id": "t_reading", "field": "d", "equals": 1, "soft": true},
-    {"do": "tap", "label": "Undo", "type": "button", "in": "content", "timeout": 3},
+    {"do": "screenshot", "name": "completed-toast"},
+    {"do": "tap", "label": "Undo", "type": "button", "in": "content", "timeout": 3, "scroll": false, "note": "the Undo in the toast, not the toolbar one"},
     {"do": "wait", "seconds": 2},
-    {"do": "expect_item", "id": "t_reading", "field": "d", "equals": 0, "soft": true},
+    {"do": "expect_item", "id": "t_reading", "field": "d", "equals": 0, "soft": true, "note": "undo put it back"},
     {"do": "screenshot", "name": "after-undo"}
   ]
 }
