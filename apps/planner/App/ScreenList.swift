@@ -19,6 +19,10 @@ struct ScreenList<Header: View>: View {
     var showsVersion = false
     /// Tapping the version line opens the debug panel (the old hidden gestures were hard to hit).
     var onVersionTap: (() -> Void)? = nil
+    /// Sheets: the screen's subtitle, shown as the first group's header (explanatory text
+    /// right above the first cell, like Settings) instead of a footer on an empty section,
+    /// which left a tall blank gap under the bar.
+    var leadNote: String? = nil
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -28,11 +32,17 @@ struct ScreenList<Header: View>: View {
         ScrollViewReader { proxy in
             List {
                 header()
+                if let note = note, !noteFitsFirstGroup {
+                    Section {
+                    } header: {
+                        NoteText(text: note)
+                    }
+                }
                 ForEach(parts) { part in
                     if let section = part.section {
                         ListSection(block: section)
                     } else {
-                        ForEach(Grouping.groups(part.blocks, idPrefix: part.id)) { group in
+                        ForEach(groups(part)) { group in
                             GroupSection(group: group)
                         }
                     }
@@ -67,14 +77,45 @@ struct ScreenList<Header: View>: View {
             .scrollContentBackground(.hidden)
             .background(theme.bg.ignoresSafeArea())
             .listSectionSpacing(.compact)
+            .modifier(HardTopEdge(enabled: showsVersion))
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await refresh() }
             .onChange(of: store.scrollTarget) { _, target in
                 guard let target else { return }
-                withAnimation { proxy.scrollTo(target, anchor: .center) }
+                // Near the top, with room left for the target's section header (.top hid the
+                // header under the bar; .center left the status row half hidden behind the title).
+                let anchor = UnitPoint(x: 0.5, y: 0.1)
+                withAnimation { proxy.scrollTo(target, anchor: anchor) }
                 store.scrollTarget = nil
+                // Once more after the first layout pass: right after launch the rows may not
+                // exist yet and the first scroll does nothing.
+                Task {
+                    try? await Task.sleep(nanoseconds: 400_000_000)
+                    withAnimation { proxy.scrollTo(target, anchor: anchor) }
+                }
             }
         }
+    }
+
+    private var note: String? {
+        guard let leadNote, !leadNote.isEmpty else { return nil }
+        return leadNote
+    }
+
+    /// True when the first part is a run of loose blocks whose first group has no header.
+    private var noteFitsFirstGroup: Bool {
+        guard let first = parts.first, first.section == nil,
+              let group = Grouping.groups(first.blocks, idPrefix: first.id).first else { return false }
+        return group.header == nil && !group.blocks.isEmpty
+    }
+
+    private func groups(_ part: Part) -> [BlockGroup] {
+        var out = Grouping.groups(part.blocks, idPrefix: part.id)
+        if let note, noteFitsFirstGroup, part.id == parts.first?.id, !out.isEmpty {
+            out[0].header = note
+            out[0].isNote = true
+        }
+        return out
     }
 
     private struct Part: Identifiable {
@@ -112,6 +153,8 @@ struct BlockGroup: Identifiable {
     var header: String?
     var footer: String?
     var blocks: [JSON]
+    /// The header is a sheet's note: plain footnote text, not a section title.
+    var isNote = false
 }
 
 enum Grouping {
@@ -216,7 +259,13 @@ struct GroupSection: View {
             Section {
                 BlockRows(blocks: group.blocks)
             } header: {
-                if let header = group.header { Text(header).textCase(nil) }
+                if let header = group.header {
+                    if group.isNote {
+                        NoteText(text: header)
+                    } else {
+                        Text(header).textCase(nil)
+                    }
+                }
             } footer: {
                 if let footer = group.footer { Text(footer) }
             }
@@ -360,7 +409,7 @@ struct BlockRow: View {
         let defaults = store.flag("row_defaults")
         let leading = RowActions.leading(block)
         let trailing = RowActions.trailing(block, synthesize: defaults)
-        let menu = store.flag("row_menus") ? RowActions.menu(block, synthesize: defaults) : []
+        let menu = store.flag("row_menus") ? RowActions.menu(block, synthesize: defaults, today: store.serverToday) : []
 
         BlockView(block: block)
             .environment(\.inListRow, true)
@@ -470,7 +519,8 @@ enum RowActions {
         return out
     }
 
-    static func menu(_ row: JSON, synthesize: Bool) -> [JSON] {
+    /// today = the server's own "today" day key (its day can end later than midnight), if known.
+    static func menu(_ row: JSON, synthesize: Bool, today: String? = nil) -> [JSON] {
         if let given = row["menu"].array { return given }
         guard row["type"].string == "row" else { return [] }
         var out: [JSON] = []
@@ -497,12 +547,16 @@ enum RowActions {
         if let action = row["action"], action.object != nil {
             out.append(item("Details", "info.circle", action))
         }
+        // Labels follow the server's task sheet: "Later Today" / "Tomorrow" on today's rows,
+        // "To the End" / "Next Day" on later days. Today is the server's day (it can run past
+        // midnight), not the phone's calendar date.
+        let onToday = row["drag_group"].string.map { $0 == (today ?? dayFormat.string(from: Date())) } ?? true
         var moves: [JSON] = []
         if !done && !locked {
-            moves.append(item("Later Today", "arrow.down.to.line", op("to_end", ["id": id])))
+            moves.append(item(onToday ? "Later Today" : "To the End", "arrow.down.to.line", op("to_end", ["id": id])))
         }
         if !done {
-            moves.append(item(isToday(row["drag_group"].string) ? "Tomorrow" : "Next Day", "arrow.right",
+            moves.append(item(onToday ? "Tomorrow" : "Next Day", "arrow.right",
                               op("move", ["id": id, "day": .string("next")])))
             moves.append(locked ? item("Unlock", "lock.open", op("unlock", ["id": id]))
                                 : item("Pin to Time", "lock", op("lock", ["id": id])))
@@ -516,14 +570,45 @@ enum RowActions {
         return out
     }
 
-    private static let dayFormat: DateFormatter = {
+    static let dayFormat: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
         return f
     }()
 
-    private static func isToday(_ key: String?) -> Bool {
-        key == dayFormat.string(from: Date())
+}
+
+/// Home only (iOS 26): rows that scroll under the title bar go behind a solid edge
+/// instead of showing through half blurred (the status row looked half hidden).
+struct HardTopEdge: ViewModifier {
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        // Swift 6.2 = Xcode 26, the first SDK with scrollEdgeEffectStyle; older Xcodes
+        // (the UI test runner) build without it.
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *), enabled {
+            content.scrollEdgeEffectStyle(.hard, for: .top)
+        } else {
+            content
+        }
+        #else
+        content
+        #endif
+    }
+}
+
+/// A sheet's note above its first group: footnote, regular weight, secondary, sentence case
+/// (iOS 26 draws plain section headers as bold titles).
+struct NoteText: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.footnote)
+            .fontWeight(.regular)
+            .foregroundStyle(.secondary)
+            .textCase(nil)
     }
 }

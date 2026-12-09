@@ -13,6 +13,23 @@ final class ScreenStore: ObservableObject {
     @Published private(set) var home: JSON?
     /// Last config seen (also cached, so colors survive a cold offline start).
     @Published private(set) var config: JSON?
+
+    /// The server's "today" as a day key, read from home: when the day switcher's "Today"
+    /// button is the selected (primary) one, the day shown is today, and its plan section is
+    /// "day-<key>". Nil when another day is shown or the server doesn't say.
+    var serverToday: String? {
+        guard let blocks = home?["screen"]["blocks"].array else { return nil }
+        let showingToday = blocks.contains { block in
+            (block["children"].array ?? []).contains {
+                $0["label"].string == "Today" && ["primary", "green"].contains($0["style"].string ?? "")
+            }
+        }
+        guard showingToday else { return nil }
+        for block in blocks {
+            if let id = block["id"].string, id.hasPrefix("day-") { return String(id.dropFirst(4)) }
+        }
+        return nil
+    }
     @Published var sheet: SheetState?
     @Published private(set) var online = true
     @Published var toast: ToastState?

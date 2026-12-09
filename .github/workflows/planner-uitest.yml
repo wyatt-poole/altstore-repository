@@ -1,0 +1,217 @@
+name: Planner UI tests
+
+# Runs the real Planner app in the iOS Simulator against a local test server with
+# made-up data, and plays the JSON scenarios in apps/planner/UITests/scenarios.
+#
+# The harness (this workflow, UITests/, uitest-server/) comes from the branch the
+# workflow runs on; the app code comes from the "ref" input, so any branch of the app
+# can be tested. Output (screenshots, step logs, summary.json, video, server log) is
+# uploaded as the artifact "planner-uitest-<run number>".
+#
+# Dispatch:
+#   gh api -X POST repos/<owner>/<repo>/actions/workflows/planner-uitest.yml/dispatches \
+#     -f ref=<harness branch> -f inputs[ref]=main -f inputs[scenario]=all
+on:
+  # pushes to the harness branch run it too (also registers the workflow so it can be dispatched)
+  push:
+    branches: [claude/planner-uitests, claude/planner-231]
+    paths:
+      - 'apps/planner/App/**'
+      - 'apps/planner/UITests/**'
+      - 'apps/planner/uitest-server/**'
+      - '.github/workflows/planner-uitest.yml'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: App code to test (branch, tag or SHA). Empty = the workflow's own branch
+        default: ''
+      scenario:
+        description: Scenario names without .json, comma separated, or all
+        default: all
+      runner:
+        description: macOS runner label
+        default: macos-15
+      device:
+        description: Simulator to prefer (empty = newest iPhone Pro)
+        default: ''
+      results_branch:
+        description: Also push the results (no xcresult) to this branch, replacing it. Empty = artifact only
+        default: planner-uitest-results
+
+permissions:
+  contents: write   # only for the optional results branch
+
+concurrency:
+  group: planner-uitest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uitest:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 75
+    env:
+      OUT: ${{ github.workspace }}/uitest-out
+      PORT: '8899'
+      TZ: America/New_York
+    steps:
+      - name: Check out the harness
+        uses: actions/checkout@v4
+        with:
+          path: harness
+
+      - name: Check out the app to test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          path: app
+
+      - name: Put the harness into the app checkout
+        run: |
+          set -e
+          mkdir -p "$OUT"
+          rm -rf app/apps/planner/UITests app/apps/planner/uitest-server
+          cp -R harness/apps/planner/UITests app/apps/planner/UITests
+          cp -R harness/apps/planner/uitest-server app/apps/planner/uitest-server
+          python3 harness/apps/planner/scripts/add_uitests_to_project.py app/apps/planner/project.yml
+          echo "app: $(git -C app rev-parse --short HEAD), harness: $(git -C harness rev-parse --short HEAD)" | tee "$OUT/versions.txt"
+
+      - name: Start the test server
+        run: |
+          app/apps/planner/uitest-server/run_server.sh "$RUNNER_TEMP/server" "$PORT"
+          curl -s "http://127.0.0.1:$PORT/planner/testtoken/api/screen?name=home" | head -c 400; echo
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: app/apps/planner
+        run: xcodegen generate
+
+      - name: Pick and boot a simulator
+        run: |
+          xcodebuild -version
+          UDID=$(PREFER="${{ inputs.device }}" python3 - <<'EOF'
+          import json, os, re, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          def ver(rt):
+              m = re.search(r"iOS-(\d+)-(\d+)", rt)
+              return (int(m.group(1)), int(m.group(2))) if m else None
+          runtimes = sorted((r for r in data["devices"] if ver(r)), key=ver, reverse=True)
+          prefer = [p for p in [os.environ.get("PREFER", "")] if p] + ["iPhone 17 Pro", "iPhone 16 Pro"]
+          for rt in runtimes:
+              devs = data["devices"][rt]
+              for name in prefer:
+                  for d in devs:
+                      if d["name"] == name:
+                          print(d["udid"]); raise SystemExit
+              for pat in (r"^iPhone \d+ Pro$", r"^iPhone"):
+                  for d in devs:
+                      if re.search(pat, d["name"]):
+                          print(d["udid"]); raise SystemExit
+          raise SystemExit("no iPhone simulator found")
+          EOF
+          )
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$UDID" | tee -a "$OUT/versions.txt"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          # a steady status bar in the screenshots
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+
+      - name: Build for testing
+        working-directory: app/apps/planner
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project Planner.xcodeproj \
+            -scheme PlannerUITests \
+            -destination "id=$UDID" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$OUT/build.log" | grep -E 'error|warning: |BUILD|TEST' | tail -n 80
+
+      - name: Run the scenarios (with screen recording)
+        id: run
+        working-directory: app/apps/planner
+        env:
+          TEST_RUNNER_OUT_DIR: ${{ env.OUT }}
+          TEST_RUNNER_SCENARIO_DIR: ${{ github.workspace }}/app/apps/planner/UITests/scenarios
+          TEST_RUNNER_SCENARIOS: ${{ inputs.scenario || 'all' }}
+          TEST_RUNNER_SERVER_BASE: http://127.0.0.1:8899/planner/testtoken/
+          TEST_RUNNER_SEED_PATH: ${{ runner.temp }}/server/seed.json
+        run: |
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/screen.mp4" > "$OUT/video.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/video.pid"
+          sleep 2
+          set +e
+          set -o pipefail
+          for attempt in 1 2; do
+            rm -rf "$OUT/Results.xcresult"
+            xcodebuild test-without-building \
+              -project Planner.xcodeproj \
+              -scheme PlannerUITests \
+              -destination "id=$UDID" \
+              -derivedDataPath build \
+              -resultBundlePath "$OUT/Results.xcresult" \
+              2>&1 | tee "$OUT/test.log" | grep -E 'Test Case|error|failed|passed|TEST' | tail -n 80
+            status=$?
+            # the test runner sometimes dies before the first step (simulator hiccup): try once more
+            [ -f "$OUT/summary.json" ] && break
+            echo "no summary.json after attempt $attempt"
+            cp "$OUT/test.log" "$OUT/test-attempt$attempt.log"
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          kill -INT "$(cat "$RUNNER_TEMP/video.pid")" 2>/dev/null
+          sleep 4
+          true
+
+      - name: Collect logs
+        if: always()
+        run: |
+          cp "$RUNNER_TEMP"/server/planner_server.log "$OUT/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/server/planner/changes.jsonl "$OUT/server_changes.jsonl" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/server/server.out "$OUT/server.out" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/server/seed.json "$OUT/seed.json" 2>/dev/null || true
+          [ -f "$OUT/summary.json" ] && cat "$OUT/summary.json" || echo "no summary.json"
+          echo "== server log"; tail -n 60 "$OUT/planner_server.log" 2>/dev/null || true
+          for f in "$OUT"/*/steps.jsonl; do echo "== $f"; cut -c1-400 "$f"; done 2>/dev/null || true
+          for f in "$OUT"/*/FAIL-*-tree.txt; do echo "== $f"; head -c 6000 "$f"; echo; done 2>/dev/null || true
+          ls -R "$OUT" | grep -v '^$' | head -150 || true
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planner-uitest-${{ github.run_number }}
+          path: uitest-out
+          retention-days: 14
+
+      - name: Push results to a branch
+        if: always() && (inputs.results_branch || 'planner-uitest-results') != ''
+        env:
+          BRANCH: ${{ inputs.results_branch || 'planner-uitest-results' }}
+        run: |
+          # screenshots, logs and the video (no xcresult), as one commit on an orphan branch
+          set -e
+          R="$RUNNER_TEMP/results"
+          rm -rf "$R"; mkdir -p "$R"
+          rsync -a --exclude 'Results.xcresult' --exclude 'screen.mp4' "$OUT"/ "$R"/
+          # the video only when it is small (big pushes time out); it is always in the artifact
+          if [ -f "$OUT/screen.mp4" ] && [ $(stat -f%z "$OUT/screen.mp4") -lt 15000000 ]; then cp "$OUT/screen.mp4" "$R/"; fi
+          cd "$R"
+          echo "run ${{ github.run_id }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > RUN.txt
+          git init -q
+          git checkout -q -b "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Planner UI test results, run ${{ github.run_number }}"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config http.postBuffer 524288000
+          for attempt in 1 2 3; do git push -q -f origin "$BRANCH" && break; sleep 10; done
+
+      - name: Fail if a scenario failed
+        if: steps.run.outputs.status != '0'
+        run: |
+          echo "UI tests failed (see summary.json and the FAIL-* screenshots in the artifact)"
+          exit 1

@@ -4,7 +4,7 @@ name: Planner screenshots
 # in light and dark, served by a local stand-in server. Nothing is published: the PNGs are a workflow artifact.
 on:
   push:
-    branches: ['claude/planner-polish', 'claude/planner-polish-before']
+    branches: ['claude/planner-polish', 'claude/planner-polish-before', 'claude/planner-231']
     paths:
       - 'apps/planner/**'
       - '.github/workflows/planner-shots.yml'

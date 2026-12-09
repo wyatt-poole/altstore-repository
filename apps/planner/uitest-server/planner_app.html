@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Web front end for the Planner. It holds NO planner logic: it draws the same screen JSON the phone app draws
+   (planner_screens.py via api/screen) and sends taps back as the same actions (api/action). Change the screens
+   on the server and both front ends change together.
+   Colours below are defaults; the server's config.colors overrides them on every load. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--card:light-dark(#fff,#221f1c);--card2:light-dark(#f4f1ec,#2a2622);
+  --ink:light-dark(#141210,#f1ede8);--mute:light-dark(#5f5a54,#a9a29a);--line:light-dark(#d6d1ca,#38332e);
+  --brick:light-dark(#c8371e,#e0573d);--green:light-dark(#2f6b3a,#7fc58b);
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overscroll-behavior-y:none}
+body{padding-bottom:calc(100px + var(--safe-b))}
+button{font:inherit;color:inherit}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar: title, subtitle, toolbar (Undo / Redo), live dot */
+#top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + var(--safe-t)) 16px 8px}
+#top .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#top .tt{flex:1}
+#top h1{margin:0;font-size:24px;line-height:1.1}
+#top .st{color:var(--mute);font-size:14px;font-weight:600}
+#toolbar{display:flex;gap:6px}
+#sync{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+#sync.live{background:var(--green)}#sync.off{background:var(--brick)}
+#offline{max-width:680px;margin:6px auto 0;color:var(--brick);font-size:13px;font-weight:700}
+main{max-width:680px;margin:0 auto;padding:12px 14px;display:grid;gap:12px}
+
+/* generic blocks */
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.15}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.green{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn.destructive{color:var(--brick);border-color:var(--brick);background:transparent}
+.btn.full{width:100%}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.hstack{display:flex;gap:8px;flex-wrap:wrap}
+.hstack>.full{flex:1 1 0;width:auto}
+.hstack>.btn{padding:0 8px}
+[data-id=daynav] .btn{white-space:nowrap}
+.card{background:var(--card);border-radius:16px;padding:14px;display:grid;gap:8px}
+.card.outline{border:2px solid var(--brick)}
+.card.plain{border:1px solid var(--line)}
+.text.caption{font-size:13px;font-weight:600;letter-spacing:.02em}
+.text.body{font-size:16px}
+.text.headline{font-size:18px;font-weight:700}
+.text.title{font-size:21px;font-weight:700;line-height:1.2}
+.banner{background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 14px}
+.banner .bt{font-weight:700;font-size:17px}
+.banner .bs{font-size:14px;opacity:.9}
+.banner.late{background:var(--brick);color:#fff}
+.banner.early{background:var(--green);color:var(--bg)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress>i{display:block;height:100%}
+hr.divider{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+
+/* sections (folding ones use <details>) */
+.section h2,.section summary{font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.section summary{cursor:pointer;list-style:none;padding:6px 0}
+.section summary::-webkit-details-marker{display:none}
+.section summary::before{content:"\25B8";margin-right:6px}
+.section details[open] summary::before{content:"\25BE"}
+.section summary .lbl{flex:1}
+.section .trail{font-weight:600;text-transform:none;letter-spacing:0}
+.section ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.section .kids{display:grid;gap:8px}
+
+/* rows */
+li.row{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;min-height:54px;position:relative;touch-action:pan-y;transition:background .15s}
+li.row.hl{border:2px solid var(--brick)}
+li.row.lk{background:var(--card2)}
+li.row.ind{margin-left:22px;border-left:4px solid var(--green)}
+li.row.dim .tl,li.row.dim .tm{color:var(--mute)}
+li.row.strike .tl{text-decoration:line-through}
+li.row .ck{flex:none;width:46px;align-self:stretch;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+li.row .ck i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--bg)}
+li.row .ck.on i{background:var(--green);border-color:var(--green)}
+li.row .ck.on i::after{content:"\2713";font-size:14px;font-weight:700}
+li.row .tm{flex:none;width:4.4em;font-weight:700;font-variant-numeric:tabular-nums;padding-left:12px;display:flex;align-items:center;gap:2px}
+li.row .ck+.tm{padding-left:0}
+li.row .tm svg.ic{width:12px;height:12px}
+li.row .bd{flex:1;padding:8px 6px 8px 0;cursor:pointer}
+li.row .tl{font-weight:600;line-height:1.25}
+li.row .sb{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{margin-left:6px;font-size:11px;font-weight:700;color:#fff;padding:1px 7px;border-radius:8px;vertical-align:2px;white-space:nowrap}
+li.row .acts{display:none;gap:4px;padding-right:4px}
+@media (hover:hover){li.row:hover .acts{display:flex}}
+li.row .acts button{border:1px solid var(--line);background:var(--card2);border-radius:8px;min-height:30px;padding:0 8px;font-size:13px;font-weight:700;cursor:pointer}
+.grip{flex:none;width:40px;align-self:stretch;display:grid;place-items:center;color:var(--mute);font-size:20px;cursor:grab;touch-action:none;user-select:none}
+li.row.dragging{z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.28);transform:scale(1.02);border-color:var(--brick)}
+li.row.sw-l{background:var(--green)}li.row.sw-r{background:var(--brick)}
+
+/* floating buttons */
+#fab{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(12px + var(--safe-b));background:linear-gradient(transparent,var(--bg) 40%);pointer-events:none}
+#fab .btn{pointer-events:auto;min-height:52px;border-radius:26px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:0 20px}
+
+/* sheet: bottom sheet on a phone, centred panel on a wide screen */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:30}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--card);border-radius:20px 20px 0 0;max-height:88vh;overflow:auto;max-width:640px;margin:0 auto;padding:10px 16px calc(18px + var(--safe-b))}
+@media (min-width:760px){#sheet{top:8vh;bottom:auto;left:50%;right:auto;width:520px;transform:translateX(-50%);border-radius:18px;max-height:84vh}}
+#sheet .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:-10px;background:var(--card);padding:6px 0;z-index:2}
+#sheet h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+#sheet .x{border:0;background:var(--card2);border-radius:50%;width:34px;height:34px;cursor:pointer;display:grid;place-items:center}
+#sheetBody{display:grid;gap:12px}
+.field{display:grid;gap:6px}
+.field .lab{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.field input,.field textarea{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field .line{display:flex;gap:8px;align-items:center}
+.field .line input{flex:1}
+.stepper .line input{flex:none;width:5em;text-align:center;font-weight:700}
+.stepper .line .btn{width:52px;font-size:22px;padding:0}
+
+/* toast with an optional action (Undo / Redo) */
+#toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-weight:600;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast button{border:1px solid var(--bg);background:transparent;color:var(--bg);border-radius:8px;min-height:34px;padding:0 10px;font-weight:700;cursor:pointer;flex:none}
+#kill{max-width:520px;margin:20vh auto;padding:20px;text-align:center;font-size:18px;font-weight:700}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="top"><div class="in">
+  <div class="tt"><h1 id="title">Planner</h1><div class="st" id="subtitle"></div></div>
+  <div id="toolbar"></div><span id="sync" title="Live"></span>
+</div><div id="offline" hidden></div></div>
+<main id="main"></main>
+<div id="kill" hidden></div>
+<div id="fab"></div>
+<div id="scrim" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" hidden><div class="hd"><h3 id="sheetTitle"></h3><button class="x" id="sheetClose" aria-label="Close">&#x2715;</button></div><div id="sheetBody"></div></div>
+<div id="toast" hidden></div>
+<script>
+"use strict";
+// ---------- basics ----------
+// Every route lives under /planner/<token>/, so API paths are relative to the page's folder.
+const BASE = (() => { let p = location.pathname.replace(/index\.html$/, ""); return p.endsWith("/") ? p : p + "/"; })();
+const $ = id => document.getElementById(id);
+let home = null;          // last home screen JSON
+let sheet = null;         // {name, args} of the open sheet, or null
+let config = {};
+let drawn = 0;            // counts home redraws, so a slow poll never paints over a newer screen
+let busy = 0;             // >0 while an action runs or a row is being dragged: polling waits
+let queue = Promise.resolve();   // actions run one at a time, in tap order
+const openSections = {};  // remembers folded/unfolded sections across refreshes
+
+// make an element: h("div", {class: "x", onclick: fn}, child, "text", ...)
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+  return e;
+}
+
+// small line icons for the SF Symbol names the server sends (unknown names just show no icon)
+const ICONS = {
+  "chevron.left": "M15 5l-7 7 7 7", "chevron.right": "M9 5l7 7-7 7",
+  "sun.max": "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  "checkmark": "M5 12.5l4.5 4.5L19 7", "xmark": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14",
+  "play.fill": "M7 5l12 7-12 7z", "slider.horizontal.3": "M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0M16 5v4M10 10v4M18 15v4",
+  "arrow.clockwise": "M20 12a8 8 0 11-2.3-5.7M20 4v5h-5", "trash": "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+  "bubble.left": "M4 5h16v11H9l-5 4z", "text.bubble": "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  "arrow.uturn.backward": "M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3", "arrow.uturn.forward": "M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3",
+  "wand.and.stars": "M4 20L16 8M14 4v3M12.5 5.5h3M19 10v3M17.5 11.5h3", "lock": "M6 11h12v9H6zM8 11V8a4 4 0 018 0v3",
+  "lock.open": "M6 11h12v9H6zM8 11V8a4 4 0 017.5-2", "flag": "M5 21V4h11l-2 4 2 4H5",
+  "arrow.up": "M12 19V5M6 11l6-6 6 6", "arrow.down": "M12 5v14M6 13l6 6 6-6",
+  "sparkles": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z",
+};
+function icon(name) {
+  if (!ICONS[name]) return null;
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", ICONS[name]);
+  s.append(p); return s;
+}
+
+// colours come as a theme name ("brick"), a {light, dark} pair, or a plain hex
+function color(c) {
+  if (!c) return null;
+  if (typeof c === "object") return `light-dark(${c.light}, ${c.dark})`;
+  if (/^#/.test(c)) return c;
+  return `var(--${c})`;
+}
+
+function applyConfig(cfg) {
+  config = cfg || {};
+  for (const [k, v] of Object.entries(config.colors || {})) document.documentElement.style.setProperty("--" + k, color(v));
+  $("kill").hidden = !config.kill;
+  $("kill").textContent = config.kill_message || "";
+  $("main").hidden = $("fab").hidden = !!config.kill;
+}
+
+// ---------- server calls ----------
+async function api(path, body) {
+  const r = await fetch(BASE + path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {cache: "no-store"});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+const screenUrl = (name, args) => "api/screen?name=" + encodeURIComponent(name) + "&args=" + encodeURIComponent(JSON.stringify(args || {}));
+
+function online(ok) {
+  $("sync").className = ok ? "live" : "off";
+  $("offline").hidden = ok;
+  $("offline").textContent = (config.labels && config.labels.offline) || "Offline, retrying";
+}
+
+async function refresh() {
+  if (busy) return;
+  const seq = drawn;
+  try {
+    const doc = await api(screenUrl("home", {}));
+    if (busy || seq !== drawn) return;   // an action ran meanwhile and already drew a newer screen
+    applyConfig(doc.config);
+    renderHome(doc.screen);
+    online(true);
+  } catch (e) { online(false); }
+}
+
+// One tap = one action. Three kinds: {op, args} goes to the server, {sheet, args} opens a sheet,
+// {hook} runs on this device. `extra` adds the value of a control (text, stepper, time).
+function run(action, extra) {
+  if (!action) return;
+  if (action.hook) return hooks([action.hook]);
+  if (action.sheet) return openSheet(action.sheet, action.args);
+  if (!action.op) return;
+  queue = queue.then(() => post(action, extra));
+  return queue;
+}
+
+async function post(action, extra) {
+  busy++;
+  try {
+    const res = await api("api/action", {op: action.op, args: Object.assign({}, action.args || {}, extra || {})});
+    online(true);
+    if (res.screen) { applyConfig(res.screen.config); renderHome(res.screen.screen); }
+    if (res.close_sheet) closeSheet();
+    else if (res.sheet) showSheet(res.sheet);
+    else if (sheet) await reloadSheet();   // keep an open sheet current with the change
+    hooks(res.hooks || []);
+  } catch (e) {
+    toast({text: "Couldn't do that: " + e.message});
+    online(!/fetch/i.test(e.message));
+  } finally { busy--; }
+}
+
+// ---------- hooks (things the server asks this device to do) ----------
+function hooks(list) {
+  for (const k of list || []) {
+    if (k.type === "toast") toast(k);
+    else if (k.type === "haptic") haptic(k.style);
+    else if (k.type === "scroll_to") { const e = document.querySelector(`[data-id="${CSS.escape(k.id)}"]`); if (e) e.scrollIntoView({behavior: "smooth", block: "start"}); }
+    else if (k.type === "open_url") { const w = window.open(k.url, "_blank", "noopener"); if (!w) toast({text: "Open the link", action_label: "Open", action: {hook: {type: "open_url", url: k.url}}}); }
+    else if (k.type === "clipboard") copy(k.text);
+  }
+}
+function haptic(style) {
+  try { window.webkit.messageHandlers.native.postMessage({type: "haptic", style: style || "light"}); } catch (_) {}
+  if (navigator.vibrate) navigator.vibrate(style === "success" || style === "warning" ? [12, 40, 12] : 10);
+}
+function copy(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => copyOld(text));
+  copyOld(text);
+}
+function copyOld(text) {
+  const t = h("textarea", {style: {position: "fixed", opacity: 0}}); t.value = text;
+  document.body.append(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove();
+}
+let toastTimer = 0;
+function toast(k) {
+  const t = $("toast");
+  t.replaceChildren(h("span", {}, k.text || ""));
+  if (k.action_label && k.action)
+    t.append(h("button", {onclick: () => { t.hidden = true; run(k.action); }}, k.action_label));
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, k.action ? 6000 : 3000);
+}
+
+// ---------- home ----------
+function renderHome(sc) {
+  home = sc;
+  drawn++;
+  document.title = sc.title ? sc.title + " · Planner" : "Planner";
+  $("title").textContent = sc.title || "";
+  $("subtitle").textContent = sc.subtitle || "";
+  $("toolbar").replaceChildren(...(sc.toolbar || []).map(b => button(b, "sm")));
+  $("main").replaceChildren(...(sc.blocks || []).map(block));
+  $("fab").replaceChildren(...(sc.fab || []).map(b => button(b)));
+}
+
+// one server block -> one element
+function block(b) {
+  switch (b.type) {
+    case "hstack": return h("div", {class: "hstack", "data-id": b.id, style: b.spacing != null ? {gap: b.spacing + "px"} : null}, (b.children || []).map(block));
+    case "card": return h("div", {class: "card " + (b.tone || ""), "data-id": b.id}, (b.children || []).map(block));
+    case "text": return h("div", {class: "text " + (b.style || "body"), style: {color: color(b.color)}}, b.text || "");
+    case "banner": return h("div", {class: "banner " + (b.tone || ""), "data-id": b.id, "data-test": "banner"},
+      h("div", {class: "bt"}, b.text || ""), b.sub ? h("div", {class: "bs"}, b.sub) : null);
+    case "progress": return h("div", {class: "progress"}, h("i", {style: {width: Math.max(0, Math.min(1, b.value || 0)) * 100 + "%", background: color(b.color || "green")}}));
+    case "button": return button(b);
+    case "divider": return h("hr", {class: "divider"});
+    case "section": return section(b);
+    case "row": return row(b);
+    case "textfield": return textfield(b);
+    case "stepper": return stepper(b);
+    case "timepicker": return timepicker(b);
+    default: return h("div", {class: "text caption", style: {color: "var(--mute)"}}, "(" + b.type + ")");
+  }
+}
+
+function button(b, size) {
+  const cls = ["btn", b.style || "secondary", b.full ? "full" : "", size || ""].join(" ");
+  return h("button", {class: cls, type: "button", onclick: () => run(b.action)}, icon(b.icon), b.label || "");
+}
+
+function section(b) {
+  const kids = b.children || [];
+  // rows go in a list (so they can be dragged); anything else stacks under them
+  const body = kids.every(k => k.type === "row")
+    ? h("ul", {"data-group": b.id}, kids.map(row))
+    : h("div", {class: "kids"}, kids.map(block));
+  const head = [h("span", {class: "lbl"}, b.title || ""), b.trailing ? h("span", {class: "trail"}, b.trailing) : null];
+  if (!b.collapsible) return h("section", {class: "section", "data-id": b.id}, h("h2", {}, head), body);
+  const open = b.id in openSections ? openSections[b.id] : !b.collapsed;
+  const d = h("details", {open}, h("summary", {}, head), body);
+  d.addEventListener("toggle", () => { openSections[b.id] = d.open; });
+  return h("section", {class: "section", "data-id": b.id}, d);
+}
+
+function row(r) {
+  const cls = ["row", r.highlight && "hl", r.lock && "lk", r.indent && "ind", r.dim && "dim", r.strike && "strike"].filter(Boolean).join(" ");
+  const li = h("li", {class: cls, "data-id": r.id, "data-drag": r.draggable ? r.drag_group || "" : null});
+  if (r.check) li.append(h("button", {class: "ck" + (r.check.on ? " on" : ""), type: "button", "aria-label": r.check.on ? "Mark not done" : "Mark done",
+    onclick: e => { e.stopPropagation(); run(r.check.action); }}, h("i")));
+  if (r.time != null || r.lock) li.append(h("span", {class: "tm", style: {color: color(r.time_color)}}, r.time || "", r.lock ? icon("lock") : null));
+  const title = h("div", {class: "tl"}, r.title || "");
+  if (r.badge) title.append(h("span", {class: "badge", style: {background: color(r.badge.color || "brick")}}, r.badge.text));
+  li.append(h("div", {class: "bd", onclick: () => run(r.action)}, title, r.sub ? h("div", {class: "sb"}, r.sub) : null));
+  // swipe actions: swipe on touch, small buttons on hover with a mouse
+  const sw = r.swipe || {};
+  const acts = [...(sw.leading || []), ...(sw.trailing || [])];
+  if (acts.length) li.append(h("div", {class: "acts"}, acts.map(a => h("button", {type: "button", title: a.label, style: {color: color(a.color)},
+    onclick: e => { e.stopPropagation(); run(a.action); }}, a.label))));
+  if (r.draggable) li.append(h("span", {class: "grip", "aria-label": "Drag to reorder", title: "Drag to reorder", onpointerdown: e => startDrag(e, li)}, "≡"));
+  swipe(li, sw);
+  return li;
+}
+
+// touch swipe: right = first leading action (Done), left = first trailing action (Delete)
+function swipe(li, sw) {
+  const L = (sw.leading || [])[0], R = (sw.trailing || [])[0];
+  if (!L && !R) return;
+  let x0 = 0, y0 = 0, dx = 0, on = false;
+  li.addEventListener("pointerdown", e => { if (e.pointerType !== "touch" || e.target.closest(".grip,.ck")) return; x0 = e.clientX; y0 = e.clientY; dx = 0; on = true; });
+  li.addEventListener("pointermove", e => {
+    if (!on) return;
+    dx = e.clientX - x0;
+    if (Math.abs(e.clientY - y0) > Math.abs(dx) + 6) { on = false; li.style.transform = ""; return; }
+    if ((dx > 0 && !L) || (dx < 0 && !R)) dx = 0;
+    li.style.transform = `translateX(${dx}px)`;
+    li.classList.toggle("sw-l", dx > 90); li.classList.toggle("sw-r", dx < -90);
+  });
+  const end = () => {
+    if (!on) return; on = false;
+    li.style.transform = ""; li.classList.remove("sw-l", "sw-r");
+    if (dx > 90 && L) run(L.action); else if (dx < -90 && R) run(R.action);
+  };
+  li.addEventListener("pointerup", end); li.addEventListener("pointercancel", end);
+}
+
+// drag to reorder by the grip: the row moves live among its siblings; on drop the new order of the
+// draggable rows goes to the server as {op: "reorder", args: {group, ids}} (locked rows keep their slots there)
+function startDrag(e, li) {
+  e.preventDefault();
+  const ul = li.parentElement, group = li.dataset.drag;
+  const before = [...ul.children].filter(x => x.dataset.drag === group).map(x => x.dataset.id).join(",");
+  busy++;
+  li.classList.add("dragging");
+  // listen on the whole page: moving the row in the DOM would drop a pointer capture on the row itself
+  const move = ev => {
+    const y = ev.clientY;
+    for (const sib of ul.children) {
+      if (sib === li) continue;
+      const r = sib.getBoundingClientRect();
+      if (y > r.top && y < r.bottom) {
+        if (y < r.top + r.height / 2) ul.insertBefore(li, sib);
+        else {   // below a row: land after its whole stack (indented rows stay under their head)
+          let after = sib.nextElementSibling;
+          while (after && after !== li && after.classList.contains("ind") && !li.classList.contains("ind")) after = after.nextElementSibling;
+          ul.insertBefore(li, after);
+        }
+        break;
+      }
+    }
+  };
+  const up = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+    li.classList.remove("dragging");
+    busy--;
+    const ids = [...ul.children].filter(x => x.dataset.drag === group).map(x => x.dataset.id);
+    if (ids.join(",") !== before) run({op: "reorder", args: {group, ids}});
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+}
+
+// ---------- inputs (they send their value as args.value) ----------
+function textfield(b) {
+  const inp = b.multiline ? h("textarea", {placeholder: b.placeholder || ""}) : h("input", {type: "text", placeholder: b.placeholder || "", enterkeyhint: b.submit_label ? "send" : "done"});
+  inp.value = b.value || "";
+  let sent = b.value || "";
+  const send = () => { const v = inp.value; if (b.submit_label ? !v.trim() : v === sent) return; sent = v; run(b.action, {value: v}); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && (!b.multiline || e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } });
+  if (!b.submit_label) inp.addEventListener("change", send);      // e.g. rename: saves when you leave the box
+  return h("label", {class: "field textfield"}, b.label ? h("span", {class: "lab"}, b.label) : null,
+    b.submit_label ? h("div", {class: b.multiline ? "" : "line", style: b.multiline ? {display: "grid", gap: "8px"} : null}, inp,
+      h("button", {class: "btn primary", type: "button", onclick: send}, b.submit_label)) : inp);
+}
+
+function stepper(b) {
+  const step = b.step || 1, lo = b.min != null ? b.min : -1e9, hi = b.max != null ? b.max : 1e9;
+  const num = h("input", {type: "number", inputmode: "numeric", min: b.min, max: b.max, step});
+  num.value = b.value;
+  const set = v => { v = Math.max(lo, Math.min(hi, Math.round(+v))); if (isNaN(v) || v === b.value) { num.value = b.value; return; } num.value = v; run(b.action, {value: v}); };
+  num.addEventListener("change", () => set(num.value));
+  return h("div", {class: "field stepper"}, h("span", {class: "lab"}, b.label || ""),
+    h("div", {class: "line"},
+      h("button", {class: "btn", type: "button", "aria-label": "Less", onclick: () => set((+b.value || 0) - step)}, "−"),
+      num,
+      h("button", {class: "btn", type: "button", "aria-label": "More", onclick: () => set((+b.value || 0) + step)}, "+")));
+}
+
+function timepicker(b) {
+  const inp = h("input", {type: "time"});
+  inp.value = b.value || "";
+  inp.addEventListener("change", () => { if (inp.value && inp.value !== b.value) run(b.action, {value: inp.value}); });
+  return h("label", {class: "field timepicker"}, h("span", {class: "lab"}, b.label || ""), inp);
+}
+
+// ---------- sheets ----------
+async function openSheet(name, args) {
+  sheet = {name, args: args || {}};
+  try { const doc = await api(screenUrl(name, args)); showSheet(doc); }
+  catch (e) { toast({text: "Couldn't open that: " + e.message}); closeSheet(); }
+}
+async function reloadSheet() {
+  if (!sheet) return;
+  try { showSheet(await api(screenUrl(sheet.name, sheet.args))); } catch (_) {}
+}
+function showSheet(doc) {
+  sheet = {name: doc.name, args: doc.args || {}};
+  const body = $("sheetBody"), el = $("sheet"), keep = el.hidden ? 0 : el.scrollTop;
+  $("sheetTitle").textContent = doc.screen.title || "";
+  body.replaceChildren(...(doc.screen.blocks || []).map(block));
+  const wasHidden = el.hidden;
+  $("scrim").hidden = el.hidden = false;
+  el.scrollTop = keep;
+  if (wasHidden) { const f = body.querySelector("textarea, input[type=text]"); if (f && !f.value) f.focus(); }
+}
+function closeSheet() { sheet = null; $("scrim").hidden = $("sheet").hidden = true; }
+$("sheetClose").onclick = closeSheet;
+$("scrim").onclick = closeSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet) closeSheet(); });
+
+// ---------- staying current ----------
+// poll every config.refresh_s (default 20 s), refresh when the tab comes back, and listen for saves made elsewhere
+let pollTimer = 0;
+function schedulePoll() { clearTimeout(pollTimer); pollTimer = setTimeout(() => { refresh().finally(schedulePoll); }, ((config.refresh_s || 20) * 1000)); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+window.addEventListener("focus", refresh);
+try {
+  const es = new EventSource(BASE + "api/events");
+  es.addEventListener("state", () => refresh());
+} catch (_) {}
+refresh().finally(schedulePoll);
+</script>
+</body></html>

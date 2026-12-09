@@ -256,6 +256,9 @@ struct ToolbarBlock: View {
     /// when one exists ("plus" -> "plus.circle.fill"), like Reminders.
     private var icon: String? {
         guard let icon = block["icon"].string else { return nil }
+        // iOS 26 draws every bar button on its own glass circle: a filled circle inside it
+        // would be a circle in a circle, so the plain symbol is used there.
+        if #available(iOS 26.0, *) { return icon }
         if bottom, (block["style"].string ?? "") == "primary", !icon.contains(".circle"),
            UIImage(systemName: icon + ".circle.fill") != nil {
             return icon + ".circle.fill"
@@ -266,10 +269,15 @@ struct ToolbarBlock: View {
     @ViewBuilder
     private func labelView(_ label: String, icon: String?) -> some View {
         if let icon {
-            if showTitle {
-                Label(label, systemImage: icon)
-                    .labelStyle(.titleAndIcon)
-                    .fontWeight(.semibold)
+            if showTitle && !label.isEmpty {
+                // An HStack, not a Label: iOS 26 bar buttons draw a Label icon-only even with
+                // .titleAndIcon, and the contract says the first bottom item shows its title.
+                HStack(spacing: 6) {
+                    Image(systemName: icon)
+                    Text(label)
+                }
+                .fontWeight(.semibold)
+                .fixedSize()
             } else {
                 Label(label, systemImage: icon)
                     .labelStyle(.iconOnly)
@@ -301,13 +309,8 @@ struct SheetView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(theme.bg.ignoresSafeArea())
                 } else {
-                    ScreenList(screen: screen, refresh: { await store.refreshSheet() }) {
-                        if let subtitle = screen["subtitle"].string, !subtitle.isEmpty {
-                            Section {
-                            } footer: {
-                                Text(subtitle)
-                            }
-                        }
+                    ScreenList(screen: screen, refresh: { await store.refreshSheet() },
+                               leadNote: screen["subtitle"].string) {
                         if (screen["blocks"].array ?? []).isEmpty {
                             EmptyScreen(screen: screen)
                         }
@@ -317,6 +320,19 @@ struct SheetView: View {
             .navigationTitle(screen["title"].string ?? "")
             .navigationBarTitleDisplayMode(screen["title_display"].string == "large" ? .large : .inline)
             .toolbar {
+                if screen["title_display"].string != "large", let title = screen["title"].string, !title.isEmpty {
+                    // Long task names wrap to a second line (a little smaller) instead of
+                    // being cut off with "..." like the system's one-line inline title.
+                    ToolbarItem(placement: .principal) {
+                        Text(title)
+                            .font(title.count > 26 ? .subheadline.weight(.semibold) : .headline)
+                            .foregroundStyle(theme.ink)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
                 if close["hidden"].bool != true {
                     if close["placement"].string == "leading" {
                         ToolbarItem(placement: .cancellationAction) { closeButton(close) }

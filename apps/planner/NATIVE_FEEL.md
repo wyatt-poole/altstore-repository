@@ -142,3 +142,13 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 ### Sheets and diagnostics (2.3)
 - With no `close.label`, a sheet's close button is the standard checkmark symbol (iOS 26+), so a task's "Mark as Done" row never sits next to a second "Done" (Toolbars HIG: prefer standard symbols; P15). A server `close.label` still shows text.
 - Diagnostics: tap the version line at the bottom of home. The 2 s title long-press only existed with a subtitle or the inline title, and the three-finger press rarely fired over the List.
+
+### Buttons and alignment (2.3.1)
+- Card buttons draw icon + title by hand (HStack), with explicit colours: iOS 26 gave a Label's icon the tint inside a filled button (an invisible play icon on Start) and spread icon and title apart. No icon = no reserved slot, the title is centred.
+- Filled buttons pick white or black text by contrast on the fill (the dark mode accent is light, so it gets black, like Apple's own light fills). All card buttons are semibold capsules of one height.
+- Rows line up on the title's first line (time, tick, lock, badge), like Reminders, instead of centring on a two-line title.
+- Sheet titles wrap to two lines (smaller when long) instead of "Lecture 12: second-order specs (HW...". The sheet note sits right under the bar, no tall blank gap.
+- iOS 26 bottom bar: plain "plus" (a filled circle inside the glass circle looked doubled). Home's top edge is the hard style so rows don't show half through the title. `scroll_to` puts the target near the top, its section header still showing.
+- The compact banner drops a leading text glyph since it already shows an SF Symbol.
+- Bottom bar: the first item shows its title beside the icon ("+ Add"), drawn as an HStack because iOS 26 bar buttons draw a Label icon-only.
+- Built-in row menu labels match the server's task sheet ("Later Today" / "Tomorrow" on today's rows, "To the End" / "Next Day" on later days), with today taken from the server's home (its day can run past midnight), not the phone's date.
