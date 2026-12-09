@@ -84,8 +84,15 @@ struct ScreenList<Header: View>: View {
                 guard let target else { return }
                 // Near the top, with room left for the target's section header (.top hid the
                 // header under the bar; .center left the status row half hidden behind the title).
-                withAnimation { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.1)) }
+                let anchor = UnitPoint(x: 0.5, y: 0.1)
+                withAnimation { proxy.scrollTo(target, anchor: anchor) }
                 store.scrollTarget = nil
+                // Once more after the first layout pass: right after launch the rows may not
+                // exist yet and the first scroll does nothing.
+                Task {
+                    try? await Task.sleep(nanoseconds: 400_000_000)
+                    withAnimation { proxy.scrollTo(target, anchor: anchor) }
+                }
             }
         }
     }
