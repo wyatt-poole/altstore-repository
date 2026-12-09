@@ -59,6 +59,7 @@ final class ScreenStore: ObservableObject {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 12
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.httpAdditionalHeaders = ["X-App-Version": AppInfo.header]
         return URLSession(configuration: config)
     }()
 

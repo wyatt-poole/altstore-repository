@@ -15,6 +15,10 @@ struct ScreenList<Header: View>: View {
     let refresh: () async -> Void
     /// Extra empty space under the last section (the floating bar needs it).
     var bottomPadding: CGFloat = 0
+    /// Home only: a quiet "Planner 2.3.0 (build N)" line under the last section, like Settings > About.
+    var showsVersion = false
+    /// Tapping the version line opens the debug panel (the old hidden gestures were hard to hit).
+    var onVersionTap: (() -> Void)? = nil
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -31,6 +35,23 @@ struct ScreenList<Header: View>: View {
                         ForEach(Grouping.groups(part.blocks, idPrefix: part.id)) { group in
                             GroupSection(group: group)
                         }
+                    }
+                }
+                if showsVersion {
+                    Section {
+                    } footer: {
+                        Button {
+                            onVersionTap?()
+                        } label: {
+                            Text(AppInfo.line)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("App version \(AppInfo.version), build \(AppInfo.build)")
+                        .accessibilityHint("Opens diagnostics")
                     }
                 }
                 if bottomPadding > 0 {
@@ -252,7 +273,7 @@ struct ListSection: View {
                     Image(systemName: "chevron.right")
                         .fontWeight(.semibold)
                         .imageScale(.small)
-                        .foregroundStyle(theme.brick)
+                        .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(collapsed ? 0 : 90))
                         .accessibilityHidden(true)
                 }
@@ -335,6 +356,7 @@ struct BlockRow: View {
         let floating = ["spacer", "image"].contains(type)
             || (type == "banner" && !BannerBlock.isCompact(block))
             || (type == "card" && block["inset"].bool == false)
+            || (type == "hstack" && SegmentRow.isPicker(block))
         let defaults = store.flag("row_defaults")
         let leading = RowActions.leading(block)
         let trailing = RowActions.trailing(block, synthesize: defaults)
@@ -354,16 +376,17 @@ struct BlockRow: View {
         if floating {
             Color.clear
         } else if type == "banner" {
-            BannerBlock.tint(block, theme: theme).opacity(0.12).background(theme.card)
+            // 2.3: plain cell; the tone shows in the icon and the bar only (no colored slab)
+            theme.card
         } else if type == "card" {
             let tone = block["tone"].string ?? "plain"
             if tone == "outline" {
-                theme.brick.opacity(0.07).background(theme.card)
+                theme.card
             } else {
                 CardBlock.background(tone: tone, theme: theme)
             }
         } else if block["highlight"].bool == true {
-            theme.brick.opacity(0.1).background(theme.card)
+            theme.accent.opacity(0.07).background(theme.card)
         } else {
             theme.card
         }

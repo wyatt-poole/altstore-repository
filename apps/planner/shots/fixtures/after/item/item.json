@@ -1,0 +1,224 @@
+{
+ "name": "item",
+ "args": {
+  "id": "t_pset"
+ },
+ "config": {
+  "version": "2026-12-08.3",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Lecture 12: second-order specs (HW6 P4)",
+  "subtitle": "3:00 to 4:00 \u00b7 Due Friday 11:59 PM",
+  "blocks": [
+   {
+    "type": "button",
+    "label": "Mark as Done",
+    "icon": "checkmark",
+    "style": "primary",
+    "full": true,
+    "action": {
+     "op": "tick",
+     "args": {
+      "id": "t_pset",
+      "close": true
+     }
+    }
+   },
+   {
+    "type": "textfield",
+    "label": "Name",
+    "value": "Lecture 12: second-order specs (HW6 P4)",
+    "placeholder": "Task name",
+    "action": {
+     "op": "rename",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "stepper",
+    "label": "Minutes",
+    "value": 60,
+    "step": 5,
+    "min": 5,
+    "max": 600,
+    "action": {
+     "op": "minutes",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "divider"
+   },
+   {
+    "type": "timepicker",
+    "label": "Set time",
+    "value": "15:00",
+    "action": {
+     "op": "set_time",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "button",
+    "label": "Lock at 3:00",
+    "icon": "lock",
+    "style": "secondary",
+    "action": {
+     "op": "lock",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "button",
+    "label": "Make It a Marker",
+    "icon": "flag",
+    "style": "secondary",
+    "action": {
+     "op": "set_note",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "menu",
+    "label": "Do Alongside",
+    "icon": "square.stack",
+    "items": [
+     {
+      "label": "With the One Above",
+      "icon": "arrow.up",
+      "action": {
+       "op": "merge",
+       "args": {
+        "id": "t_pset",
+        "dir": "up"
+       }
+      }
+     },
+     {
+      "label": "With the One Below",
+      "icon": "arrow.down",
+      "action": {
+       "op": "merge",
+       "args": {
+        "id": "t_pset",
+        "dir": "down"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "divider"
+   },
+   {
+    "type": "menu",
+    "label": "Move",
+    "icon": "arrow.right.circle",
+    "items": [
+     {
+      "label": "Later Today",
+      "icon": "arrow.down.to.line",
+      "action": {
+       "op": "to_end",
+       "args": {
+        "id": "t_pset",
+        "close": true
+       }
+      }
+     },
+     {
+      "label": "Tomorrow",
+      "icon": "arrow.right",
+      "action": {
+       "op": "move",
+       "args": {
+        "id": "t_pset",
+        "day": "2026-12-10",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "divider"
+   },
+   {
+    "type": "button",
+    "label": "Delete",
+    "icon": "trash",
+    "style": "destructive",
+    "action": {
+     "op": "delete",
+     "args": {
+      "id": "t_pset",
+      "close": true
+     }
+    }
+   }
+  ]
+ },
+ "hooks": [],
+ "scripts": {}
+}

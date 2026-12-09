@@ -50,7 +50,7 @@ struct HomeView: View {
                 .overlay(alignment: .bottom) { ToastHost() }
                 .confirmDialog(store: store, inSheet: false)
         }
-        .tint(store.theme.brick)
+        .tint(store.theme.accent)
         .environmentObject(store)
         .environment(\.theme, store.theme)
         .sheet(item: $store.sheet) { _ in
@@ -58,7 +58,7 @@ struct HomeView: View {
                 .environmentObject(store)
                 .environment(\.theme, store.theme)
                 .environmentObject(settings)
-                .tint(store.theme.brick)
+                .tint(store.theme.accent)
         }
         .sheet(isPresented: $store.showDebug) {
             DebugView()
@@ -101,7 +101,7 @@ struct HomeView: View {
             }
         } else if store.home != nil {
             ScreenList(screen: screen, refresh: { await store.refreshHome() },
-                       bottomPadding: fabStyle == "floating" ? 72 : 0) {
+                       bottomPadding: fabStyle == "floating" ? 72 : 0, showsVersion: true, onVersionTap: { openDebug() }) {
                 header
                 if (screen["blocks"].array ?? []).isEmpty {
                     EmptyScreen(screen: screen)
@@ -335,11 +335,29 @@ struct SheetView: View {
         .interactiveDismissDisabled(screen["dismissable"].bool == false)
     }
 
+    @ViewBuilder
     private func closeButton(_ close: JSON?) -> some View {
-        Button(close["label"].string ?? "Done") {
-            store.sheet = nil
+        if let label = close["label"].string {
+            Button(label) {
+                store.sheet = nil
+            }
+            .fontWeight(close["placement"].string == "leading" ? .regular : .semibold)
+        } else if #available(iOS 26.0, *) {
+            // 2.3: the standard symbol instead of a word, like Apple's own sheets
+            // (and no second "Done" next to a task's Done row)
+            Button {
+                store.sheet = nil
+            } label: {
+                Label("Done", systemImage: "checkmark")
+            }
+            .labelStyle(.iconOnly)
+            .accessibilityLabel("Done")
+        } else {
+            Button("Done") {
+                store.sheet = nil
+            }
+            .fontWeight(.semibold)
         }
-        .fontWeight(close["placement"].string == "leading" ? .regular : .semibold)
     }
 
     static func detents(_ json: JSON?) -> Set<PresentationDetent> {
@@ -460,7 +478,7 @@ struct ToastView: View {
                     store.tap(action)
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.brick)
+                .foregroundStyle(theme.accent)
                 .frame(minHeight: 44)
             }
         }

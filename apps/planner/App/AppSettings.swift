@@ -58,3 +58,12 @@ final class AppSettings: ObservableObject {
         return parts.url
     }
 }
+
+/// The installed app's version, shown plainly at the bottom of home ("Planner 2.3.0 (build 14)")
+/// and sent to the server on every request as X-App-Version ("2.3.0 (14)").
+enum AppInfo {
+    static var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?" }
+    static var build: String { Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?" }
+    static var header: String { "\(version) (\(build))" }
+    static var line: String { "Planner \(version) (build \(build))" }
+}

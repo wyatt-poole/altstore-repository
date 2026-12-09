@@ -1,0 +1,811 @@
+{
+ "name": "home",
+ "args": {},
+ "config": {
+  "version": "2026-12-08.3",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Wed, Dec 9",
+  "subtitle": "",
+  "nav_title": "planner",
+  "toolbar": [
+   {
+    "type": "button",
+    "label": "Undo",
+    "icon": "arrow.uturn.backward",
+    "style": "secondary",
+    "action": {
+     "op": "undo",
+     "args": {}
+    }
+   },
+   {
+    "type": "button",
+    "id": "replan",
+    "label": "Re-plan",
+    "icon": "arrow.triangle.2.circlepath",
+    "style": "secondary",
+    "action": {
+     "op": "replan_check",
+     "args": {
+      "day": "2026-12-09"
+     }
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "type": "hstack",
+    "id": "daynav",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Earlier",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "hook": {
+        "type": "toast",
+        "text": "No earlier days kept"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Today",
+      "style": "primary",
+      "full": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "today"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Thu",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-10"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "banner",
+    "id": "banner",
+    "text": "\u25f7 Done ~7:35 \u00b7 5 left \u00b7 on track",
+    "sub": "",
+    "tone": "early",
+    "progress": 0.2
+   },
+   {
+    "type": "text",
+    "text": "Time-sensitive: Lecture 12: second-order specs (HW6 P4), 4:30  Statics lecture",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "card",
+    "id": "now",
+    "tone": "plain",
+    "children": [
+     {
+      "type": "text",
+      "text": "Now",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "Lecture 12: second-order poles (HW6 P3)",
+      "style": "headline"
+     },
+     {
+      "type": "text",
+      "text": "25 min left \u00b7 ends 2:30",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "progress",
+      "value": 0.4444444444444444,
+      "color": "accent",
+      "label": "Time used"
+     },
+     {
+      "type": "hstack",
+      "spacing": 10,
+      "children": [
+       {
+        "type": "button",
+        "label": "Done",
+        "icon": "checkmark",
+        "style": "primary",
+        "full": true,
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_reading"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "+5 min",
+        "icon": "plus",
+        "style": "secondary",
+        "full": true,
+        "action": {
+         "op": "more",
+         "args": {
+          "id": "t_reading"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "action": {
+     "sheet": "item",
+     "args": {
+      "id": "t_reading"
+     }
+    }
+   },
+   {
+    "type": "section",
+    "id": "day-2026-12-09",
+    "title": "Plan",
+    "trailing": "1:45 to 7:35",
+    "children": [
+     {
+      "type": "row",
+      "id": "t_reading",
+      "time": "1:45",
+      "title": "Lecture 12: second-order poles (HW6 P3)",
+      "sub": "25 min left",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": true,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_reading"
+        }
+       }
+      },
+      "badge": {
+       "text": "started",
+       "color": "accent"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_reading"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_reading"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_reading"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_pset",
+      "time": "2:40",
+      "title": "Lecture 12: second-order specs (HW6 P4)",
+      "sub": "60 min",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "badge": {
+       "text": "due",
+       "color": "brick"
+      },
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_pset"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_pset"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_pset"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_pset"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_class",
+      "time": "4:30",
+      "title": "Statics lecture",
+      "sub": "until 5:35",
+      "strike": false,
+      "indent": false,
+      "lock": true,
+      "highlight": false,
+      "dim": false,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_class"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_class"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_class"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_class"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_lunch",
+      "time": "5:35",
+      "title": "Lunch",
+      "sub": "30 min",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_lunch"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_lunch"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_lunch"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_lunch"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_lab",
+      "time": "6:15",
+      "title": "Lab report: methods section",
+      "sub": "50 min",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_lab"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_lab"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_lab"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_lab"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_flash",
+      "time": "7:15",
+      "title": "Biology flash cards",
+      "sub": "20 min",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_flash"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_flash"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Done",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_flash"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_flash"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "free-2026-12-09",
+      "time": "7:45",
+      "title": "Free time",
+      "sub": "315 min, shrinks first when you run late",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "action": {
+       "sheet": "free",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     },
+     {
+      "type": "row",
+      "id": "bed-2026-12-09",
+      "time": "1:00",
+      "title": "Bed",
+      "sub": "set time",
+      "strike": false,
+      "indent": false,
+      "lock": true,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "done-2026-12-09",
+    "title": "2 done",
+    "collapsible": true,
+    "collapsed": true,
+    "children": [
+     {
+      "type": "row",
+      "id": "t_wake",
+      "time": "1:05",
+      "title": "Breakfast + coffee",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_wake"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_wake"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Undo",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_wake"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_wake"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_email",
+      "time": "1:05",
+      "title": "Reply to lab partner",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_email"
+        }
+       }
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_email"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Undo",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_email"
+          }
+         }
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_email"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "more",
+    "title": "More",
+    "collapsible": true,
+    "collapsed": true,
+    "footer": "Make Current Times the Goal resets the pace colours to on track. Nothing moves.",
+    "children": [
+     {
+      "type": "button",
+      "label": "Make Current Times the Goal",
+      "icon": "flag.checkered",
+      "style": "secondary",
+      "action": {
+       "sheet": "confirm_goal",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Backups",
+      "icon": "clock.arrow.circlepath",
+      "style": "secondary",
+      "chevron": true,
+      "action": {
+       "sheet": "backups",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Trash",
+      "icon": "trash",
+      "style": "secondary",
+      "chevron": true,
+      "value_text": "1",
+      "action": {
+       "sheet": "trash",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Open Claude Chat",
+      "icon": "bubble.left",
+      "style": "secondary",
+      "action": {
+       "hook": {
+        "type": "open_url",
+        "url": "https://claude.ai"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fab": [
+   {
+    "type": "button",
+    "label": "Add",
+    "icon": "plus",
+    "style": "primary",
+    "action": {
+     "sheet": "add",
+     "args": {
+      "day": "2026-12-09"
+     }
+    }
+   },
+   {
+    "type": "button",
+    "label": "Ask Claude",
+    "icon": "sparkles",
+    "style": "secondary",
+    "action": {
+     "sheet": "ask",
+     "args": {}
+    }
+   }
+  ]
+ },
+ "hooks": [],
+ "scripts": {}
+}
