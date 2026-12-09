@@ -585,11 +585,17 @@ struct HardTopEdge: ViewModifier {
     let enabled: Bool
 
     func body(content: Content) -> some View {
+        // Swift 6.2 = Xcode 26, the first SDK with scrollEdgeEffectStyle; older Xcodes
+        // (the UI test runner) build without it.
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *), enabled {
             content.scrollEdgeEffectStyle(.hard, for: .top)
         } else {
             content
         }
+        #else
+        content
+        #endif
     }
 }
 
