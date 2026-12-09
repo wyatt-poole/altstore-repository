@@ -67,10 +67,11 @@ final class ScenarioRunner: XCTestCase {
             let ok = run(scenario: name)
             summary.append(["scenario": name, "ok": ok, "seconds": Int(Date().timeIntervalSince(started)),
                             "failures": failures.filter { $0.hasPrefix(name + ":") }])
+            // written after every scenario, so a crash later still leaves the earlier results
+            let data = try JSONSerialization.data(withJSONObject: ["scenarios": summary, "failures": failures],
+                                                  options: [.prettyPrinted, .sortedKeys])
+            try data.write(to: outDir.appendingPathComponent("summary.json"))
         }
-        let data = try JSONSerialization.data(withJSONObject: ["scenarios": summary, "failures": failures],
-                                              options: [.prettyPrinted, .sortedKeys])
-        try data.write(to: outDir.appendingPathComponent("summary.json"))
         if !failures.isEmpty {
             XCTFail("\(failures.count) step(s) failed:\n" + failures.joined(separator: "\n"))
         }
@@ -183,6 +184,7 @@ final class ScenarioRunner: XCTestCase {
             return resetServer()
         case "tap":
             let el = try find(step)
+            let name = describe(el)
             let count = step["count"] as? Int ?? 1
             let gap = step["interval"] as? Double ?? 0
             if count == 1 {
@@ -195,24 +197,27 @@ final class ScenarioRunner: XCTestCase {
                     if gap > 0 && k < count - 1 { Thread.sleep(forTimeInterval: gap) }
                 }
             }
-            return "tapped \(describe(el)) x\(count)"
+            return "tapped \(name) x\(count)"
         case "double_tap":
             let el = try find(step)
+            let name = describe(el)
             el.doubleTap()
-            return "double tapped \(describe(el))"
+            return "double tapped \(name)"
         case "long_press":
             let el = try find(step)
+            let name = describe(el)
             el.press(forDuration: step["seconds"] as? Double ?? 1.2)
-            return "long pressed \(describe(el))"
+            return "long pressed \(name)"
         case "swipe":
             let el = try find(step)
+            let name = describe(el)
             switch step["dir"] as? String ?? "left" {
             case "right": el.swipeRight()
             case "up": el.swipeUp()
             case "down": el.swipeDown()
             default: el.swipeLeft()
             }
-            return "swiped \(step["dir"] ?? "left") on \(describe(el))"
+            return "swiped \(step["dir"] ?? "left") on \(name)"
         case "scroll":
             let times = step["times"] as? Int ?? 1
             for _ in 0..<times {
@@ -299,9 +304,10 @@ final class ScenarioRunner: XCTestCase {
             return base.matching(NSPredicate(format: "label CONTAINS[c] %@", text))
         }
         if let title = step["row"] as? String {
-            let cells = app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title))
-            if cells.count > 0 { return cells }
-            return app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title))
+            // a planner row is one button whose label joins time, title and subtitle
+            let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title))
+            if rows.count > 0 { return rows }
+            return app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title))
         }
         throw StepError("no label / contains / row / id in step")
     }
@@ -331,7 +337,8 @@ final class ScenarioRunner: XCTestCase {
             }
         }
         if let spec = region as? [String: Any], let title = spec["row"] as? String {
-            let cell = app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+            var cell = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
+            if !cell.exists { cell = app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch }
             guard cell.exists else { throw StepError("row not found for in: \(title)") }
             let band = cell.frame
             return els.filter { $0.frame.midY >= band.minY && $0.frame.midY <= band.maxY }
