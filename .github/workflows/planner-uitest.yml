@@ -14,7 +14,7 @@ name: Planner UI tests
 on:
   # pushes to the harness branch run it too (also registers the workflow so it can be dispatched)
   push:
-    branches: [claude/planner-uitests]
+    branches: [claude/planner-uitests, claude/planner-231]
     paths:
       - 'apps/planner/UITests/**'
       - 'apps/planner/uitest-server/**'

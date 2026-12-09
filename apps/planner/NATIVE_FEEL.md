@@ -150,3 +150,5 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 - Sheet titles wrap to two lines (smaller when long) instead of "Lecture 12: second-order specs (HW...". The sheet note sits right under the bar, no tall blank gap.
 - iOS 26 bottom bar: plain "plus" (a filled circle inside the glass circle looked doubled). Home's top edge is the hard style so rows don't show half through the title. `scroll_to` puts the target near the top, its section header still showing.
 - The compact banner drops a leading text glyph since it already shows an SF Symbol.
+- Bottom bar: the first item shows its title beside the icon ("+ Add"), drawn as an HStack because iOS 26 bar buttons draw a Label icon-only.
+- Built-in row menu labels match the server's task sheet ("Later Today" / "Tomorrow" on today's rows, "To the End" / "Next Day" on later days), with today taken from the server's home (its day can run past midnight), not the phone's date.

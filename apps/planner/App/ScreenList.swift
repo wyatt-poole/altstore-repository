@@ -409,7 +409,7 @@ struct BlockRow: View {
         let defaults = store.flag("row_defaults")
         let leading = RowActions.leading(block)
         let trailing = RowActions.trailing(block, synthesize: defaults)
-        let menu = store.flag("row_menus") ? RowActions.menu(block, synthesize: defaults) : []
+        let menu = store.flag("row_menus") ? RowActions.menu(block, synthesize: defaults, today: store.serverToday) : []
 
         BlockView(block: block)
             .environment(\.inListRow, true)
@@ -519,7 +519,8 @@ enum RowActions {
         return out
     }
 
-    static func menu(_ row: JSON, synthesize: Bool) -> [JSON] {
+    /// today = the server's own "today" day key (its day can end later than midnight), if known.
+    static func menu(_ row: JSON, synthesize: Bool, today: String? = nil) -> [JSON] {
         if let given = row["menu"].array { return given }
         guard row["type"].string == "row" else { return [] }
         var out: [JSON] = []
@@ -546,12 +547,16 @@ enum RowActions {
         if let action = row["action"], action.object != nil {
             out.append(item("Details", "info.circle", action))
         }
+        // Labels follow the server's task sheet: "Later Today" / "Tomorrow" on today's rows,
+        // "To the End" / "Next Day" on later days. Today is the server's day (it can run past
+        // midnight), not the phone's calendar date.
+        let onToday = row["drag_group"].string.map { $0 == (today ?? dayFormat.string(from: Date())) } ?? true
         var moves: [JSON] = []
         if !done && !locked {
-            moves.append(item("Later Today", "arrow.down.to.line", op("to_end", ["id": id])))
+            moves.append(item(onToday ? "Later Today" : "To the End", "arrow.down.to.line", op("to_end", ["id": id])))
         }
         if !done {
-            moves.append(item(isToday(row["drag_group"].string) ? "Tomorrow" : "Next Day", "arrow.right",
+            moves.append(item(onToday ? "Tomorrow" : "Next Day", "arrow.right",
                               op("move", ["id": id, "day": .string("next")])))
             moves.append(locked ? item("Unlock", "lock.open", op("unlock", ["id": id]))
                                 : item("Pin to Time", "lock", op("lock", ["id": id])))
@@ -565,16 +570,13 @@ enum RowActions {
         return out
     }
 
-    private static let dayFormat: DateFormatter = {
+    static let dayFormat: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
         return f
     }()
 
-    private static func isToday(_ key: String?) -> Bool {
-        key == dayFormat.string(from: Date())
-    }
 }
 
 /// Home only (iOS 26): rows that scroll under the title bar go behind a solid edge

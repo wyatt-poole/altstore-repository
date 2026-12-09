@@ -269,10 +269,15 @@ struct ToolbarBlock: View {
     @ViewBuilder
     private func labelView(_ label: String, icon: String?) -> some View {
         if let icon {
-            if showTitle {
-                Label(label, systemImage: icon)
-                    .labelStyle(.titleAndIcon)
-                    .fontWeight(.semibold)
+            if showTitle && !label.isEmpty {
+                // An HStack, not a Label: iOS 26 bar buttons draw a Label icon-only even with
+                // .titleAndIcon, and the contract says the first bottom item shows its title.
+                HStack(spacing: 6) {
+                    Image(systemName: icon)
+                    Text(label)
+                }
+                .fontWeight(.semibold)
+                .fixedSize()
             } else {
                 Label(label, systemImage: icon)
                     .labelStyle(.iconOnly)
