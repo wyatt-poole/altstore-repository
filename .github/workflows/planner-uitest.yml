@@ -16,6 +16,7 @@ on:
   push:
     branches: [claude/planner-uitests, claude/planner-231]
     paths:
+      - 'apps/planner/App/**'
       - 'apps/planner/UITests/**'
       - 'apps/planner/uitest-server/**'
       - '.github/workflows/planner-uitest.yml'
