@@ -164,6 +164,7 @@ jobs:
           cp "$RUNNER_TEMP"/server/server.out "$OUT/server.out" 2>/dev/null || true
           cp "$RUNNER_TEMP"/server/seed.json "$OUT/seed.json" 2>/dev/null || true
           [ -f "$OUT/summary.json" ] && cat "$OUT/summary.json" || echo "no summary.json"
+          echo "== server log"; tail -n 60 "$OUT/planner_server.log" 2>/dev/null || true
           for f in "$OUT"/*/steps.jsonl; do echo "== $f"; cut -c1-400 "$f"; done 2>/dev/null || true
           for f in "$OUT"/*/FAIL-*-tree.txt; do echo "== $f"; head -c 6000 "$f"; echo; done 2>/dev/null || true
           ls -R "$OUT" | grep -v '^$' | head -150 || true
@@ -185,7 +186,9 @@ jobs:
           set -e
           R="$RUNNER_TEMP/results"
           rm -rf "$R"; mkdir -p "$R"
-          rsync -a --exclude 'Results.xcresult' "$OUT"/ "$R"/
+          rsync -a --exclude 'Results.xcresult' --exclude 'screen.mp4' "$OUT"/ "$R"/
+          # the video only when it is small (big pushes time out); it is always in the artifact
+          if [ -f "$OUT/screen.mp4" ] && [ $(stat -f%z "$OUT/screen.mp4") -lt 15000000 ]; then cp "$OUT/screen.mp4" "$R/"; fi
           cd "$R"
           echo "run ${{ github.run_id }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > RUN.txt
           git init -q
@@ -195,7 +198,8 @@ jobs:
           git add -A
           git commit -q -m "Planner UI test results, run ${{ github.run_number }}"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push -q -f origin "$BRANCH"
+          git config http.postBuffer 524288000
+          for attempt in 1 2 3; do git push -q -f origin "$BRANCH" && break; sleep 10; done
 
       - name: Fail if a scenario failed
         if: steps.run.outputs.status != '0'

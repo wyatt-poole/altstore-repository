@@ -11,7 +11,7 @@
     {"do": "scroll", "dir": "down", "times": 2},
     {"do": "screenshot", "name": "home-scrolled"},
     {"do": "scroll", "dir": "up", "times": 3},
-    {"do": "tap", "row": "Read chapter 7", "index": -1},
+    {"do": "tap", "row": "Read chapter 7"},
     {"do": "wait_for", "contains": "Minutes", "timeout": 10},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "task-sheet"},

@@ -19,7 +19,7 @@
     {"do": "expect_item", "id": "t_flash", "field": "d", "equals": 1, "soft": true},
     {"do": "screenshot", "name": "after-swipe-done"},
     {"do": "scroll", "dir": "up", "times": 3},
-    {"do": "long_press", "row": "Problem set 4", "index": -1},
+    {"do": "long_press", "row": "Problem set 4"},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "long-press-menu"},
     {"do": "tap", "label": "Tomorrow", "type": "button"},

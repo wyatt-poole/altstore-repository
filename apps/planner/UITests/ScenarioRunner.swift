@@ -305,9 +305,8 @@ final class ScenarioRunner: XCTestCase {
         }
         if let title = step["row"] as? String {
             // a planner row is one button whose label joins time, title and subtitle
-            let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title))
-            if rows.count > 0 { return rows }
-            return app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title))
+            // (cards that only show the title as text don't count; off-screen rows turn up by scrolling)
+            return app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title))
         }
         throw StepError("no label / contains / row / id in step")
     }
@@ -337,8 +336,7 @@ final class ScenarioRunner: XCTestCase {
             }
         }
         if let spec = region as? [String: Any], let title = spec["row"] as? String {
-            var cell = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
-            if !cell.exists { cell = app.cells.containing(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch }
+            let cell = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", title)).firstMatch
             guard cell.exists else { throw StepError("row not found for in: \(title)") }
             let band = cell.frame
             return els.filter { $0.frame.midY >= band.minY && $0.frame.midY <= band.maxY }
