@@ -206,7 +206,11 @@ final class ScenarioRunner: XCTestCase {
             let count = step["count"] as? Int ?? 1
             let gap = step["interval"] as? Double ?? 0
             let spotX = step["dx"] as? Double ?? 0.5, spotY = step["dy"] as? Double ?? 0.5
-            if count == 1 {
+            if count == 1 && el.elementType == .switch && step["dx"] == nil {
+                // a SwiftUI Toggle row: the real switch is a child of the row's switch element
+                let knob = el.switches.firstMatch
+                if knob.exists { knob.tap() } else { el.tap() }
+            } else if count == 1 {
                 // tap where it is drawn (asking XCTest about hittability can fail hard on swipe
                 // buttons and toasts, which stops the whole run)
                 el.coordinate(withNormalizedOffset: CGVector(dx: spotX, dy: spotY)).tap()

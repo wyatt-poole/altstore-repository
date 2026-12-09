@@ -16,7 +16,7 @@
     {"do": "wait", "seconds": 1},
     {"do": "wait_for", "label": "Leave alarm", "type": "switch", "timeout": 5, "scroll": true},
     {"do": "expect", "label": "Leave alarm", "type": "switch", "value": "0", "timeout": 3},
-    {"do": "tap", "label": "Leave alarm", "type": "switch", "dx": 0.92},
+    {"do": "tap", "label": "Leave alarm", "type": "switch"},
     {"do": "wait", "seconds": 2.5},
     {"do": "expect_item", "id": "t_lunch", "field": "leave_alarm", "equals": true, "soft": true},
     {"do": "expect", "label": "Leave alarm", "type": "switch", "value": "1", "timeout": 3},
