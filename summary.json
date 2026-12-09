@@ -1,0 +1,31 @@
+{
+  "failures" : [
+
+  ],
+  "scenarios" : [
+    {
+      "failures" : [
+
+      ],
+      "ok" : true,
+      "scenario" : "a_first_launch",
+      "seconds" : 283
+    },
+    {
+      "failures" : [
+
+      ],
+      "ok" : true,
+      "scenario" : "b_swipes_menus",
+      "seconds" : 382
+    },
+    {
+      "failures" : [
+
+      ],
+      "ok" : true,
+      "scenario" : "c_rapid_taps_live_edits",
+      "seconds" : 186
+    }
+  ]
+}

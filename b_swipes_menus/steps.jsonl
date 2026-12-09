@@ -1,0 +1,40 @@
+{"detail":"launched, setup link (app.open)","do":"launch","ms":46286,"n":1,"result":"ok","step":{"do":"launch","setup":true}}
+{"detail":"found 2","do":"wait_for","ms":3452,"n":2,"result":"ok","step":{"contains":"Problem set 4","do":"wait_for","timeout":25}}
+{"detail":"waited","do":"wait","ms":1577,"n":3,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":999,"n":4,"result":"ok","step":{"do":"screenshot","name":"home"}}
+{"detail":"swiped left on 9:5:45, Lab report: methods section, 50 min · Use the template","do":"swipe","ms":22628,"n":5,"result":"ok","step":{"dir":"left","do":"swipe","row":"Lab report"}}
+{"detail":"waited","do":"wait","ms":1948,"n":6,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1148,"n":7,"result":"ok","step":{"do":"screenshot","name":"swipe-left-lab-report"}}
+{"detail":"tapped 9:Later x1","do":"tap","ms":13890,"n":8,"result":"ok","step":{"do":"tap","in":{"row":"Lab report"},"label":"Later","type":"button"}}
+{"detail":"waited","do":"wait","ms":3140,"n":9,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"saved","do":"screenshot","ms":1115,"n":10,"result":"ok","step":{"do":"screenshot","name":"after-later"}}
+{"detail":"swiped right on 9:5:45, Biology flash cards, 20 min · 20 cards, then stop","do":"swipe","ms":8311,"n":11,"result":"ok","step":{"dir":"right","do":"swipe","row":"Biology flash cards"}}
+{"detail":"waited","do":"wait","ms":1828,"n":12,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1367,"n":13,"result":"ok","step":{"do":"screenshot","name":"swipe-right-flash-cards"}}
+{"detail":"tapped 9:Done x1","do":"tap","ms":14708,"n":14,"result":"ok","step":{"do":"tap","in":{"row":"Biology flash cards"},"label":"Done","type":"button"}}
+{"detail":"waited","do":"wait","ms":3174,"n":15,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_flash ok (in 2026-12-09)","do":"expect_item","ms":877,"n":16,"result":"ok","step":{"do":"expect_item","equals":1,"field":"d","id":"t_flash","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1929,"n":17,"result":"ok","step":{"do":"screenshot","name":"after-swipe-done"}}
+{"detail":"scrolled up x3","do":"scroll","ms":15649,"n":18,"result":"ok","step":{"dir":"up","do":"scroll","times":3}}
+{"detail":"long pressed 9:3:27, Problem set 4: questions 1 to 3, 60 min · runs into a ","do":"long_press","ms":80895,"n":19,"result":"ok","step":{"do":"long_press","row":"Problem set 4"}}
+{"detail":"waited","do":"wait","ms":1799,"n":20,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1426,"n":21,"result":"ok","step":{"do":"screenshot","name":"long-press-menu"}}
+{"detail":"tapped 9:Tomorrow x1","do":"tap","ms":71229,"n":22,"result":"ok","step":{"do":"tap","label":"Tomorrow","note":"the row menu uses the server's label for today's rows, like the task sheet"}}
+{"detail":"waited","do":"wait","ms":3144,"n":23,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_pset ok (in 2026-12-10)","do":"expect_item","ms":856,"n":24,"result":"ok","step":{"do":"expect_item","id":"t_pset","in_day":"tomorrow","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1152,"n":25,"result":"ok","step":{"do":"screenshot","name":"after-move-tomorrow"}}
+{"detail":"swiped left on 9:5:05, Lunch, 30 min","do":"swipe","ms":6816,"n":26,"result":"ok","step":{"dir":"left","do":"swipe","row":"Lunch"}}
+{"detail":"waited","do":"wait","ms":1850,"n":27,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"tapped 9:Delete x1","do":"tap","ms":14864,"n":28,"result":"ok","step":{"do":"tap","in":{"row":"Lunch"},"label":"Delete","type":"button"}}
+{"detail":"waited","do":"wait","ms":3650,"n":29,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_lunch ok (in trash)","do":"expect_item","ms":746,"n":30,"result":"ok","step":{"do":"expect_item","id":"t_lunch","in_day":"trash","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1465,"n":31,"result":"ok","step":{"do":"screenshot","name":"after-delete"}}
+{"detail":"scrolled up x3","do":"scroll","ms":16282,"n":32,"result":"ok","step":{"dir":"up","do":"scroll","times":3}}
+{"detail":"tapped 9:Trash x1","do":"tap","ms":9480,"n":33,"result":"ok","step":{"do":"tap","in":"navbar","label":"Trash","type":"button"}}
+{"detail":"found 2","do":"wait_for","ms":8848,"n":34,"result":"ok","step":{"contains":"Lunch","do":"wait_for","timeout":8}}
+{"detail":"waited","do":"wait","ms":1535,"n":35,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":817,"n":36,"result":"ok","step":{"do":"screenshot","name":"trash-sheet"}}
+{"detail":"tapped 9:Lunch, from Wednesday, deleted 2:35 x1","do":"tap","ms":7106,"n":37,"result":"ok","step":{"do":"tap","row":"Lunch"}}
+{"detail":"waited","do":"wait","ms":3176,"n":38,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_lunch ok (in 2026-12-09)","do":"expect_item","ms":472,"n":39,"result":"ok","step":{"do":"expect_item","id":"t_lunch","in_day":"today","soft":true}}
+{"detail":"saved","do":"screenshot","ms":777,"n":40,"result":"ok","step":{"do":"screenshot","name":"after-restore"}}

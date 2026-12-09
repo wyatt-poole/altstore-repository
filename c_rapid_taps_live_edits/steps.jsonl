@@ -1,0 +1,34 @@
+{"detail":"launched, setup link (app.open)","do":"launch","ms":28977,"n":1,"result":"ok","step":{"do":"launch","setup":true}}
+{"detail":"found 2","do":"wait_for","ms":4385,"n":2,"result":"ok","step":{"contains":"Read chapter 7","do":"wait_for","timeout":25}}
+{"detail":"waited","do":"wait","ms":1826,"n":3,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1640,"n":4,"result":"ok","step":{"do":"screenshot","name":"home"}}
+{"detail":"double tapped 9:+5 min","do":"double_tap","ms":7272,"n":5,"result":"ok","step":{"do":"double_tap","label":"+5 min","type":"button"}}
+{"detail":"waited","do":"wait","ms":3298,"n":6,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":1476,"n":7,"result":"ok","step":{"do":"expect_item","equals":50,"field":"m","id":"t_reading","note":"debounce: a double tap adds 5 once","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1621,"n":8,"result":"ok","step":{"do":"screenshot","name":"after-double-plus5"}}
+{"detail":"waited","do":"wait","ms":3725,"n":9,"result":"ok","step":{"do":"wait","seconds":1.5}}
+{"detail":"tapped 9:+5 min x1","do":"tap","ms":9387,"n":10,"result":"ok","step":{"do":"tap","label":"+5 min","note":"one plain tap, to compare with the double tap","type":"button"}}
+{"detail":"waited","do":"wait","ms":3003,"n":11,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":1161,"n":12,"result":"ok","step":{"do":"expect_item","equals":55,"field":"m","id":"t_reading","note":"45 + 5 (double) + 5 (single)","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1212,"n":13,"result":"ok","step":{"do":"screenshot","name":"after-single-plus5"}}
+{"detail":"double tapped 9:Done","do":"double_tap","ms":4809,"n":14,"result":"ok","step":{"do":"double_tap","in":"content","label":"Done","type":"button"}}
+{"detail":"waited","do":"wait","ms":3160,"n":15,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":370,"n":16,"result":"ok","step":{"do":"expect_item","equals":1,"field":"d","id":"t_reading","soft":true}}
+{"detail":"t_pset ok (in 2026-12-09)","do":"expect_item","ms":475,"n":17,"result":"ok","step":{"do":"expect_item","equals":0,"field":"d","id":"t_pset","note":"the second tap must not finish the next task","soft":true}}
+{"detail":"saved","do":"screenshot","ms":902,"n":18,"result":"ok","step":{"do":"screenshot","name":"after-double-done"}}
+{"detail":"tapped 9:5:45, Lab report: methods section, 50 min · Use the template x1","do":"tap","ms":19015,"n":19,"result":"ok","step":{"do":"tap","row":"Lab report"}}
+{"detail":"found 4","do":"wait_for","ms":5518,"n":20,"result":"ok","step":{"contains":"Minutes","do":"wait_for","timeout":10}}
+{"detail":"waited","do":"wait","ms":1387,"n":21,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":588,"n":22,"result":"ok","step":{"do":"screenshot","name":"sheet-open"}}
+{"detail":"server minutes -> 200","do":"server","ms":337,"n":23,"result":"ok","step":{"args":{"id":"t_lab","m":75},"do":"server","note":"another device changes the open task","op":"minutes"}}
+{"detail":"waited","do":"wait","ms":20356,"n":24,"result":"ok","step":{"do":"wait","seconds":20}}
+{"detail":"found 6","do":"expect","ms":8462,"n":25,"result":"ok","step":{"contains":"75","do":"expect","timeout":5}}
+{"detail":"saved","do":"screenshot","ms":771,"n":26,"result":"ok","step":{"do":"screenshot","name":"sheet-after-server-minutes"}}
+{"detail":"server rename -> 200","do":"server","ms":586,"n":27,"result":"ok","step":{"args":{"id":"t_lab","title":"Lab report: results section"},"do":"server","op":"rename"}}
+{"detail":"waited","do":"wait","ms":20536,"n":28,"result":"ok","step":{"do":"wait","seconds":20}}
+{"detail":"found 3","do":"expect","ms":5208,"n":29,"result":"ok","step":{"contains":"results section","do":"expect","timeout":5}}
+{"detail":"saved","do":"screenshot","ms":1062,"n":30,"result":"ok","step":{"do":"screenshot","name":"sheet-after-server-rename"}}
+{"detail":"server delete -> 200","do":"server","ms":814,"n":31,"result":"ok","step":{"args":{"id":"t_lab"},"do":"server","op":"delete"}}
+{"detail":"waited","do":"wait","ms":20594,"n":32,"result":"ok","step":{"do":"wait","seconds":20}}
+{"detail":"gone","do":"expect","ms":758,"n":33,"result":"ok","step":{"contains":"Minutes","do":"expect","gone":true,"timeout":5}}
+{"detail":"saved","do":"screenshot","ms":980,"n":34,"result":"ok","step":{"do":"screenshot","name":"after-server-delete"}}

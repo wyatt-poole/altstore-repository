@@ -1,0 +1,31 @@
+{"detail":"launched","do":"launch","ms":34834,"n":1,"result":"ok","step":{"do":"launch","fresh":true}}
+{"detail":"waited","do":"wait","ms":2708,"n":2,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"saved","do":"screenshot","ms":1627,"n":3,"result":"ok","step":{"do":"screenshot","name":"setup-screen"}}
+{"detail":"setup link (system open)","do":"open_setup","ms":67642,"n":4,"result":"ok","step":{"do":"open_setup"}}
+{"detail":"tapped Allow","do":"system_alert","n":0,"result":"ok"}
+{"detail":"found 2","do":"wait_for","ms":10587,"n":5,"result":"ok","step":{"contains":"Read chapter 7","do":"wait_for","timeout":25}}
+{"detail":"waited","do":"wait","ms":1906,"n":6,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1253,"n":7,"result":"ok","step":{"do":"screenshot","name":"home"}}
+{"detail":"scrolled down x2","do":"scroll","ms":12198,"n":8,"result":"ok","step":{"dir":"down","do":"scroll","times":2}}
+{"detail":"saved","do":"screenshot","ms":1648,"n":9,"result":"ok","step":{"do":"screenshot","name":"home-scrolled"}}
+{"detail":"scrolled up x3","do":"scroll","ms":12957,"n":10,"result":"ok","step":{"dir":"up","do":"scroll","times":3}}
+{"detail":"tapped 9:Now, Read chapter 7: heat exchangers, 45 min · ends 3:12 if  x1","do":"tap","ms":54524,"n":11,"result":"ok","step":{"do":"tap","row":"Read chapter 7"}}
+{"detail":"found 4","do":"wait_for","ms":7665,"n":12,"result":"ok","step":{"contains":"Minutes","do":"wait_for","timeout":10}}
+{"detail":"waited","do":"wait","ms":1518,"n":13,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":905,"n":14,"result":"ok","step":{"do":"screenshot","name":"task-sheet"}}
+{"detail":"tapped 9:Minutes, 45, Increment x1","do":"tap","ms":10558,"n":15,"result":"ok","step":{"do":"tap","id":"Increment","type":"button"}}
+{"detail":"waited","do":"wait","ms":3310,"n":16,"result":"ok","step":{"do":"wait","seconds":2.5}}
+{"detail":"saved","do":"screenshot","ms":1145,"n":17,"result":"ok","step":{"do":"screenshot","name":"minutes-plus-5"}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":615,"n":18,"result":"ok","step":{"do":"expect_item","equals":50,"field":"m","id":"t_reading","soft":true}}
+{"detail":"tapped 9:Done x1","do":"tap","ms":18116,"n":19,"result":"ok","step":{"do":"tap","in":"navbar","label":"Done","type":"button"}}
+{"detail":"waited","do":"wait","ms":2417,"n":20,"result":"ok","step":{"do":"wait","seconds":1.5}}
+{"detail":"found 4","do":"wait_for","ms":5075,"n":21,"result":"ok","step":{"contains":"Start","do":"wait_for","note":"the sheet is gone and the Now card is back before tapping its Done","timeout":10}}
+{"detail":"waited","do":"wait","ms":1739,"n":22,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"tapped 9:Done x1","do":"tap","ms":7678,"n":23,"result":"ok","step":{"do":"tap","in":"content","label":"Done","type":"button"}}
+{"detail":"found 1","do":"expect","ms":3522,"n":24,"result":"ok","step":{"contains":"Done: Read chapter","do":"expect","timeout":4}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":682,"n":25,"result":"ok","step":{"do":"expect_item","equals":1,"field":"d","id":"t_reading","soft":true}}
+{"detail":"saved","do":"screenshot","ms":964,"n":26,"result":"ok","step":{"do":"screenshot","name":"completed-toast"}}
+{"detail":"tapped 9:Undo x1","do":"tap","ms":9290,"n":27,"result":"ok","step":{"do":"tap","in":"content","label":"Undo","note":"the Undo in the toast, not the toolbar one","scroll":false,"timeout":3,"type":"button"}}
+{"detail":"waited","do":"wait","ms":2810,"n":28,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"t_reading ok (in 2026-12-09)","do":"expect_item","ms":1026,"n":29,"result":"ok","step":{"do":"expect_item","equals":0,"field":"d","id":"t_reading","note":"undo put it back","soft":true}}
+{"detail":"saved","do":"screenshot","ms":1272,"n":30,"result":"ok","step":{"do":"screenshot","name":"after-undo"}}

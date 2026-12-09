@@ -1,0 +1,15 @@
+2026-12-09 14:05:30 planner server listening on 127.0.0.1:8899 (ALT test copy, scheduler off)
+2026-12-09 14:29:06 action2 minutes
+2026-12-09 14:29:44 action2 tick
+2026-12-09 14:30:01 action2 undo
+2026-12-09 14:31:35 action2 to_end
+2026-12-09 14:32:06 action2 tick
+2026-12-09 14:35:02 action2 move
+2026-12-09 14:35:32 action2 delete
+2026-12-09 14:36:22 action2 restore
+2026-12-09 14:37:11 action2 more
+2026-12-09 14:37:31 action2 more
+2026-12-09 14:37:41 action2 tick
+2026-12-09 14:38:14 action2 minutes
+2026-12-09 14:38:44 action2 rename
+2026-12-09 14:39:12 action2 delete
