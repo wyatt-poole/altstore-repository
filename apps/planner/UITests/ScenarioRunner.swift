@@ -25,7 +25,8 @@ import XCTest
 //                 "in_day": "today" | "tomorrow" | "trash" checks where it is
 //   open_url      open any URL in the app
 //   drag          press a row, then drag it onto "to" (a selector, e.g. {"row": "Lab report"}); "to_dy" = where on
-//                 the target to drop (0 top ... 1 bottom, default 0.5), "hold" = press seconds before moving (default 1)
+//                 the target to drop (0 top ... 1 bottom, default 0.5), "hold" = press seconds before moving (default 1),
+//                 "velocity" = points per second while moving (default: XCTest's default)
 //   expect_order  server state: item "first" sits above item "then" in the same day
 //   expect_count  server state: the list state["key"] (notes, proposals ...) has "equals" entries
 //   server        also {"path": "api/propose", "body": {...}} to POST any other route
@@ -227,8 +228,9 @@ final class ScenarioRunner: XCTestCase {
             let target = try find(toStep)
             let from = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             let dest = target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: step["to_dy"] as? Double ?? 0.5))
+            let speed = step["velocity"] as? Double
             from.press(forDuration: step["hold"] as? Double ?? 1.0, thenDragTo: dest,
-                       withVelocity: .slow, thenHoldForDuration: 0.6)
+                       withVelocity: speed.map { XCUIGestureVelocity(CGFloat($0)) } ?? .default, thenHoldForDuration: 0.6)
             return "dragged \(name) to \(describe(target))"
         case "expect_order":
             return try expectOrder(step)
