@@ -82,9 +82,9 @@ struct ScreenList<Header: View>: View {
             .refreshable { await refresh() }
             .onChange(of: store.scrollTarget) { _, target in
                 guard let target else { return }
-                // .top lands the target right under the bar; .center used to leave whatever
-                // sat above it (the status row) half hidden behind the title.
-                withAnimation { proxy.scrollTo(target, anchor: .top) }
+                // Near the top, with room left for the target's section header (.top hid the
+                // header under the bar; .center left the status row half hidden behind the title).
+                withAnimation { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.1)) }
                 store.scrollTarget = nil
             }
         }

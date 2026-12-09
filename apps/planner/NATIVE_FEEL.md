@@ -148,5 +148,5 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 - Filled buttons pick white or black text by contrast on the fill (the dark mode accent is light, so it gets black, like Apple's own light fills). All card buttons are semibold capsules of one height.
 - Rows line up on the title's first line (time, tick, lock, badge), like Reminders, instead of centring on a two-line title.
 - Sheet titles wrap to two lines (smaller when long) instead of "Lecture 12: second-order specs (HW...". The sheet note sits right under the bar, no tall blank gap.
-- iOS 26 bottom bar: plain "plus" (a filled circle inside the glass circle looked doubled). Home's top edge is the hard style so rows don't show half through the title. `scroll_to` puts the target at the top.
+- iOS 26 bottom bar: plain "plus" (a filled circle inside the glass circle looked doubled). Home's top edge is the hard style so rows don't show half through the title. `scroll_to` puts the target near the top, its section header still showing.
 - The compact banner drops a leading text glyph since it already shows an SF Symbol.
