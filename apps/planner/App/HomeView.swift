@@ -305,20 +305,7 @@ struct SheetView: View {
                         .background(theme.bg.ignoresSafeArea())
                 } else {
                     ScreenList(screen: screen, refresh: { await store.refreshSheet() },
-                               tightTop: !(screen["subtitle"].string ?? "").isEmpty) {
-                        if let subtitle = screen["subtitle"].string, !subtitle.isEmpty {
-                            // A note right under the bar, lined up with the rows' text (an empty
-                            // section's footer left a tall blank gap above it).
-                            Section {
-                                Text(subtitle)
-                                    .font(.footnote)
-                                    .foregroundStyle(theme.mute)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .listRowBackground(Color.clear)
-                                    .listRowSeparator(.hidden)
-                                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 0, trailing: 16))
-                            }
-                        }
+                               leadNote: screen["subtitle"].string) {
                         if (screen["blocks"].array ?? []).isEmpty {
                             EmptyScreen(screen: screen)
                         }

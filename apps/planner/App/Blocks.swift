@@ -629,29 +629,22 @@ struct ButtonBlock: View {
         .minimumScaleFactor(0.8)
     }
 
-    /// Inside cards: system bordered buttons (filled for primary/green, tinted for the rest).
-    /// Every style gets the same height for its size, and an explicit text and icon colour:
-    /// filled buttons pick white or black, whichever reads better on the fill.
-    @ViewBuilder
+    /// Inside cards: capsule buttons shaped like the system's bordered ones (filled for
+    /// primary/green, a light tint for the rest). Drawn by CardButtonStyle rather than
+    /// .borderedProminent, which on iOS 26 recolours the title white whatever is asked for.
     private var standard: some View {
         let full = block["full"].bool ?? false
         let filled = style == "primary" || style == "green"
             || (style != "destructive" && block["display"].string == "prominent")
         let fill: Color = colors.isDestructive ? .red : colors.tint
-        let button = Button(role: colors.isDestructive ? .destructive : nil, action: tap) {
+        return Button(role: colors.isDestructive ? .destructive : nil, action: tap) {
             content(filled ? Contrast.onFill(fill, scheme: colorScheme) : fill)
                 .fontWeight(.semibold)
                 .fixedSize(horizontal: !full, vertical: false)
                 .frame(maxWidth: full ? .infinity : nil)
         }
-        .controlSize(full ? .large : .regular)
-        .buttonBorderShape(.capsule)
+        .buttonStyle(CardButtonStyle(fill: fill, filled: filled, large: full))
         .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
-        if filled {
-            button.buttonStyle(.borderedProminent).tint(fill)
-        } else {
-            button.buttonStyle(.bordered).tint(fill)
-        }
     }
 
     /// The old floating bar look (screen.fab_style = "floating"): a round "+"
@@ -690,6 +683,26 @@ struct ButtonBlock: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label.isEmpty ? (icon ?? "Button") : label)
+    }
+}
+
+/// The card button capsule: the system's large (50 pt) or regular (34 pt) bordered button
+/// heights, a solid fill or a 15% tint, and the usual dim while pressed.
+struct CardButtonStyle: ButtonStyle {
+    let fill: Color
+    let filled: Bool
+    let large: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(large ? .body : .subheadline)
+            .padding(.horizontal, large ? 20 : 14)
+            .frame(minHeight: large ? 50 : 34)
+            .background(filled ? fill : fill.opacity(0.15), in: Capsule())
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.7 : (isEnabled ? 1 : 0.4))
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 

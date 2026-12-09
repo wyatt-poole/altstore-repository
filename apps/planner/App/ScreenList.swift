@@ -19,8 +19,10 @@ struct ScreenList<Header: View>: View {
     var showsVersion = false
     /// Tapping the version line opens the debug panel (the old hidden gestures were hard to hit).
     var onVersionTap: (() -> Void)? = nil
-    /// Sheets with a note under the bar: start the content right under it.
-    var tightTop = false
+    /// Sheets: the screen's subtitle, shown as the first group's header (explanatory text
+    /// right above the first cell, like Settings) instead of a footer on an empty section,
+    /// which left a tall blank gap under the bar.
+    var leadNote: String? = nil
     @ViewBuilder var header: () -> Header
 
     @EnvironmentObject private var store: ScreenStore
@@ -30,11 +32,17 @@ struct ScreenList<Header: View>: View {
         ScrollViewReader { proxy in
             List {
                 header()
+                if let note = note, !noteFitsFirstGroup {
+                    Section {
+                    } header: {
+                        Text(note).textCase(nil)
+                    }
+                }
                 ForEach(parts) { part in
                     if let section = part.section {
                         ListSection(block: section)
                     } else {
-                        ForEach(Grouping.groups(part.blocks, idPrefix: part.id)) { group in
+                        ForEach(groups(part)) { group in
                             GroupSection(group: group)
                         }
                     }
@@ -69,7 +77,6 @@ struct ScreenList<Header: View>: View {
             .scrollContentBackground(.hidden)
             .background(theme.bg.ignoresSafeArea())
             .listSectionSpacing(.compact)
-            .contentMargins(.top, tightTop ? 0 : nil, for: .scrollContent)
             .modifier(HardTopEdge(enabled: showsVersion))
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await refresh() }
@@ -81,6 +88,26 @@ struct ScreenList<Header: View>: View {
                 store.scrollTarget = nil
             }
         }
+    }
+
+    private var note: String? {
+        guard let leadNote, !leadNote.isEmpty else { return nil }
+        return leadNote
+    }
+
+    /// True when the first part is a run of loose blocks whose first group has no header.
+    private var noteFitsFirstGroup: Bool {
+        guard let first = parts.first, first.section == nil,
+              let group = Grouping.groups(first.blocks, idPrefix: first.id).first else { return false }
+        return group.header == nil && !group.blocks.isEmpty
+    }
+
+    private func groups(_ part: Part) -> [BlockGroup] {
+        var out = Grouping.groups(part.blocks, idPrefix: part.id)
+        if let note, noteFitsFirstGroup, part.id == parts.first?.id, !out.isEmpty {
+            out[0].header = note
+        }
+        return out
     }
 
     private struct Part: Identifiable {
