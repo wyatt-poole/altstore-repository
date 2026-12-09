@@ -135,3 +135,6 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 ### Version, plainly (2.3)
 - Home ends with a quiet footer line "Planner 2.3.0 (build N)", like Settings > About (the debug panel still has the details).
 - Every request carries `X-App-Version: 2.3.0 (N)`; the server keeps it (`planner_screens.APP_VERSION`) and logs changes.
+
+### Segmented rows (2.3)
+- An hstack of 3+ buttons with no icons draws as the system segmented control (`Picker(.segmented)`) on a clear row, like Calendar's Day / Week / Month (P16). The primary button is the selected segment; picking another runs its action. With icons it keeps the 2.2 icon-over-label row.

@@ -345,6 +345,7 @@ struct BlockRow: View {
         let floating = ["spacer", "image"].contains(type)
             || (type == "banner" && !BannerBlock.isCompact(block))
             || (type == "card" && block["inset"].bool == false)
+            || (type == "hstack" && SegmentRow.isPicker(block))
         let defaults = store.flag("row_defaults")
         let leading = RowActions.leading(block)
         let trailing = RowActions.trailing(block, synthesize: defaults)

@@ -681,13 +681,23 @@ struct SegmentRow: View {
         return !kids.isEmpty && kids.allSatisfy { $0["type"].string == "button" }
     }
 
+    /// Text-only segments (no icons) draw as the system segmented control, like Calendar's
+    /// Day / Week / Month. The "primary" (or "green") button is the selected one.
+    static func isPicker(_ block: JSON) -> Bool {
+        fits(block) && (block["children"].array ?? []).allSatisfy { $0["icon"].string == nil }
+    }
+
     var body: some View {
-        HStack(spacing: 6) {
-            ForEach(indexed(block["children"].array ?? [])) { item in
-                segment(item.block)
+        if SegmentRow.isPicker(block) {
+            SegmentPicker(buttons: (block["children"].array ?? []).filter { $0.object != nil })
+        } else {
+            HStack(spacing: 6) {
+                ForEach(indexed(block["children"].array ?? [])) { item in
+                    segment(item.block)
+                }
             }
+            .padding(.vertical, 2)
         }
-        .padding(.vertical, 2)
     }
 
     private func segment(_ button: JSON) -> some View {
@@ -713,6 +723,36 @@ struct SegmentRow: View {
         .buttonStyle(.borderless)
         .accessibilityLabel(label)
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// A native segmented Picker over server buttons: picking a segment runs that button's action.
+/// The selection follows the server (the selected segment is the one sent as primary).
+struct SegmentPicker: View {
+    let buttons: [JSON]
+    @EnvironmentObject private var store: ScreenStore
+    @State private var picked: Int?
+
+    private var serverSelected: Int? {
+        buttons.firstIndex { ["primary", "green"].contains($0["style"].string ?? "") }
+    }
+
+    var body: some View {
+        Picker("", selection: Binding(
+            get: { picked ?? serverSelected },
+            set: { index in
+                guard let index, index != (picked ?? serverSelected) else { return }
+                picked = index
+                store.tap(buttons[index]["action"], fallback: "light")
+            })) {
+            ForEach(buttons.indices, id: \.self) { index in
+                Text(buttons[index]["label"].string ?? "").tag(Optional(index))
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        // a new answer from the server decides the selection again
+        .onChange(of: buttons) { _, _ in picked = nil }
     }
 }
 

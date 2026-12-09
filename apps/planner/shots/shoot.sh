@@ -12,6 +12,7 @@ for set in $(ls "$FIX"); do
     for mode in light dark; do
       xcrun simctl ui "$UDID" appearance $mode
       xcrun simctl terminate "$UDID" $BID 2>/dev/null
+      xcrun simctl spawn "$UDID" defaults write $BID askedForNotifications -bool YES
       xcrun simctl spawn "$UDID" defaults write $BID serverURL "http://127.0.0.1:8765/$set/$scn/"
       xcrun simctl launch "$UDID" $BID >/dev/null
       sleep 9
