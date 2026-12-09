@@ -109,7 +109,7 @@ struct AskSheet: View {
                 HStack(spacing: 8) {
                     chip("Running late", "clock")
                     chip("What's next?", "arrow.forward")
-                    chip("Tomorrow", "calendar")
+                    chip("Re-plan", "arrow.triangle.2.circlepath")
                 }
             }
             .scrollIndicators(.hidden)
@@ -159,10 +159,10 @@ struct AskSheet: View {
 
     private func chip(_ text: String, _ icon: String) -> some View {
         Label(text, systemImage: icon)
-            .font(.subheadline.weight(.medium))
+            .font(.footnote.weight(.medium))
             .foregroundStyle(DS.ink)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 9)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .background(Capsule().fill(DS.card))
             .overlay(Capsule().strokeBorder(DS.border, lineWidth: 1))
     }

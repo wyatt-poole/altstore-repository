@@ -148,7 +148,12 @@ struct MockupRoot: View {
             }
         }
         .tint(DS.accent)
-        .onAppear { showSheet = [.detail, .ask, .review].contains(screen) }
+        .onAppear {
+            // Present a beat after launch so the screenshot always catches the sheet.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                showSheet = [.detail, .ask, .review].contains(screen)
+            }
+        }
         .sheet(isPresented: $showSheet) { sheet }
     }
 
