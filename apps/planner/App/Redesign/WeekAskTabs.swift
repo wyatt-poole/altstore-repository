@@ -10,6 +10,7 @@ struct WeekTab: View {
     var onOpenDay: () -> Void
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
+    @Environment(\.lookChromeHeight) private var chromeHeight
     @State private var week: JSON?
     @State private var loaded = false
 
@@ -51,7 +52,7 @@ struct WeekTab: View {
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 4)
-                    .padding(.bottom, 20)
+                    .padding(.bottom, 20 + chromeHeight)
                 }
                 .scrollIndicators(.hidden)
                 .refreshable { await load() }
@@ -279,6 +280,7 @@ struct WeekTab: View {
 struct AskTab: View {
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
+    @Environment(\.lookChromeHeight) private var chromeHeight
     @State private var ask: JSON?
     @State private var text = ""
     @State private var sending = false
@@ -474,7 +476,7 @@ struct AskTab: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.bottom, 8 + chromeHeight)
         .background(theme.bg.opacity(0.98).ignoresSafeArea())
     }
 

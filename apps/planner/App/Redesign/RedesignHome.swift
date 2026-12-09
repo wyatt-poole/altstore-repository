@@ -23,10 +23,8 @@ struct RedesignHome: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                // room for the floating bars, so the last row can scroll clear of them
-                Color.clear.frame(height: keyboardUp ? 0 : (tab == .ask ? 96 : 128))
-            }
+            // each tab leaves room for the floating bars itself (LookChrome.height)
+            .environment(\.lookChromeHeight, keyboardUp ? 0 : (tab == .ask ? LookChrome.ask : LookChrome.full))
             if !keyboardUp {
                 LookBottomChrome(tab: $tab)
             }
@@ -51,6 +49,25 @@ struct RedesignHome: View {
             LookLaunch.apply(store: store, tab: $tab)
             #endif
         }
+    }
+}
+
+// MARK: - Room for the bars
+
+/// How much of the bottom the floating bars cover, so content can scroll clear of them.
+enum LookChrome {
+    static let full: CGFloat = 140    // add bar + tab bar
+    static let ask: CGFloat = 84      // tab bar only
+}
+
+private struct LookChromeHeightKey: EnvironmentKey {
+    static let defaultValue: CGFloat = LookChrome.full
+}
+
+extension EnvironmentValues {
+    var lookChromeHeight: CGFloat {
+        get { self[LookChromeHeightKey.self] }
+        set { self[LookChromeHeightKey.self] = newValue }
     }
 }
 
@@ -107,6 +124,7 @@ struct TodayList: View {
     let screen: JSON
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
+    @Environment(\.lookChromeHeight) private var chromeHeight
 
     private var blocks: [JSON] { (screen["blocks"].array ?? []).filter { $0.object != nil } }
 
@@ -180,6 +198,7 @@ struct TodayList: View {
             .scrollContentBackground(.hidden)
             .background(theme.bg.ignoresSafeArea())
             .listSectionSpacing(.compact)
+            .contentMargins(.bottom, chromeHeight, for: .scrollContent)
             .environment(\.newLook, true)
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await store.refreshHome() }
