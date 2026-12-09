@@ -187,10 +187,9 @@ final class ScenarioRunner: XCTestCase {
             let name = describe(el)
             let count = step["count"] as? Int ?? 1
             let gap = step["interval"] as? Double ?? 0
-            if count == 1 && el.isHittable {
-                el.tap()
-            } else if count == 1 {
-                // overlays (toasts) can report not hittable: tap where it is drawn
+            if count == 1 {
+                // tap where it is drawn (asking XCTest about hittability can fail hard on swipe
+                // buttons and toasts, which stops the whole run)
                 el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             } else {
                 // same spot each time, without looking the element up again (fast like a real thumb)
@@ -320,7 +319,7 @@ final class ScenarioRunner: XCTestCase {
         if let region = step["in"] {
             els = try narrow(els, to: region)
         }
-        let shown = els.filter { $0.isHittable }
+        let shown = els.filter { onScreen($0) }
         return shown.isEmpty ? els : shown
     }
 
@@ -358,7 +357,7 @@ final class ScenarioRunner: XCTestCase {
             let n = found.count
             if n > 0 && (index >= 0 ? n > index : n >= -index) {
                 let el = found[index >= 0 ? index : n + index]
-                if el.isHittable { return el }
+                if onScreen(el) { return el }
                 // found but off screen: scroll toward it
                 if mayScroll && scrolls < 8 {
                     scrollArea().swipeUp(velocity: .slow)
@@ -381,8 +380,17 @@ final class ScenarioRunner: XCTestCase {
 
     /// The list on top: the sheet's when a sheet is open, else home.
     func scrollArea() -> XCUIElement {
-        let lists = app.collectionViews.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+        let lists = app.collectionViews.allElementsBoundByIndex.filter { $0.exists && onScreen($0) }
         return lists.last ?? app.windows.firstMatch
+    }
+
+    /// On screen with a usable size. Used instead of isHittable, which can record a hard failure.
+    func onScreen(_ el: XCUIElement) -> Bool {
+        guard el.exists else { return false }
+        let f = el.frame
+        guard !f.isEmpty, f.width > 1, f.height > 1 else { return false }
+        let screen = app.windows.firstMatch.frame
+        return screen.contains(CGPoint(x: f.midX, y: f.midY))
     }
 
     func describe(_ el: XCUIElement) -> String {
