@@ -31,7 +31,7 @@ for mode in light dark; do
         # shellcheck disable=SC2086
         xcrun simctl launch "$UDID" $BID $ARGS >/dev/null
         sleep 14
-        case "$ARGS" in *lookSheet*|*lookScrollTo*) sleep 8 ;; esac
+        case "$ARGS" in *lookSheet*|*lookScrollTo*|*lookSettings*) sleep 8 ;; esac
         xcrun simctl io "$UDID" screenshot "$out" >/dev/null
         # a blank frame compresses tiny; a real screen is well over 150 KB
         size=$(stat -f%z "$out" 2>/dev/null || echo 0)

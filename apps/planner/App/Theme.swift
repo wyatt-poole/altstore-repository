@@ -48,8 +48,12 @@ struct Theme {
     func redesigned() -> Theme {
         var copy = self
         copy.redesign = true
+        copy.accentID = LookAccent.current.id
         return copy
     }
+
+    /// The new look's accent choice; part of the theme so views redraw when it changes.
+    var accentID = ""
 
     private func ds(_ token: String, _ fallback: Color) -> Color { colors["ds_" + token] ?? fallback }
 

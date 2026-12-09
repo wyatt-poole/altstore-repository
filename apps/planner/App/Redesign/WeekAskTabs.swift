@@ -136,7 +136,7 @@ struct WeekTab: View {
                             .font(.callout.weight(.semibold).monospacedDigit())
                             .foregroundStyle(day.today ? DS.onAccent : theme.ink)
                             .frame(width: 34, height: 34)
-                            .background(Circle().fill(day.today ? theme.accent : Color.clear))
+                            .accentBackground(Circle(), on: day.today)
                         // how full the day is, as a short bar
                         ZStack(alignment: .bottom) {
                             Capsule().fill(DS.well).frame(width: 6, height: 30)
@@ -366,6 +366,14 @@ struct AskTab: View {
             }
         }
         .task(id: store.home?["screen"]) { await load() }
+        .onAppear {
+            #if DEBUG
+            // simulator screenshots: -lookSettings YES opens the gear sheet
+            if UserDefaults.standard.bool(forKey: "lookSettings") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showSettings = true }
+            }
+            #endif
+        }
         .task {
             // the reply shows up on the server a little later: look again while the tab is open
             while !Task.isCancelled {
@@ -461,7 +469,7 @@ struct AskTab: View {
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(DS.onAccent)
                         .frame(width: 36, height: 36)
-                        .background(Circle().fill(canSend ? theme.accent : DS.ink3))
+                        .accentBackground(Circle(), on: canSend, off: DS.ink3)
                 }
                 .buttonStyle(.plain)
                 .disabled(!canSend)
@@ -520,7 +528,7 @@ struct AskTab: View {
 
 // MARK: - Settings
 
-/// The gear in Ask: the look switch, and the way to diagnostics.
+/// The gear in Ask: the accent, the look switch, and the way to diagnostics.
 struct LookSettingsSheet: View {
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.dismiss) private var dismiss
@@ -529,6 +537,13 @@ struct LookSettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    AccentPicker()
+                } header: {
+                    Text("Accent")
+                } footer: {
+                    Text("Colors the Done button, the selected day, Now and the other filled buttons. Animated ones stay still when Reduce Motion is on.")
+                }
                 Section {
                     Toggle("Classic look", isOn: $classicLook)
                 } footer: {
@@ -552,6 +567,6 @@ struct LookSettingsSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 }

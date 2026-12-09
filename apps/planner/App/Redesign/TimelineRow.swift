@@ -99,7 +99,7 @@ struct TimelineRowView: View {
                     } else {
                         Circle()
                             .strokeBorder(ringColor, lineWidth: isNow ? 0 : 2)
-                            .background(Circle().fill(isNow ? theme.accent : Color.clear))
+                            .accentBackground(Circle(), on: isNow)
                             .frame(width: 18, height: 18)
                         if isNow {
                             Circle().fill(DS.onAccent).frame(width: 6, height: 6)

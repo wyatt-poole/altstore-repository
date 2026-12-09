@@ -15,9 +15,13 @@ enum DS {
     static let ink = Palette.dynamic("#1D1B18", "#F3EFE9")
     static let ink2 = Palette.dynamic("#6E6860", "#A69F96")
     static let ink3 = Palette.dynamic("#ABA49A", "#6B655E")
-    static let accent = Palette.dynamic("#C2603A", "#E48A60")
-    static let onAccent = Palette.dynamic("#FFFFFF", "#1E130D")
-    static let accentSoft = Palette.dynamic("#F7E7DD", "#37241A")
+    /// The accent he picked (Ask > gear > Accent; Claude orange by default). See Accent.swift.
+    static var accent: Color { LookAccent.current.base }
+    static var onAccent: Color { LookAccent.current.onFill }
+    static var accentSoft: Color {
+        let current = LookAccent.current
+        return current.id == "claude" ? Palette.dynamic("#F7E7DD", "#37241A") : current.base.opacity(0.16)
+    }
     static let green = Palette.dynamic("#3C7A4C", "#80C792")
     static let greenSoft = Palette.dynamic("#E4EFE5", "#1C2E21")
     static let amber = Palette.dynamic("#A8681A", "#E6AC52")
@@ -97,7 +101,10 @@ struct Pill: View {
     var icon: String? = nil
     var tone: Tone = .neutral
 
+    @AppStorage(LookAccent.key) private var accentID = LookAccent.fallback.id
+
     var body: some View {
+        let _ = accentID    // redraw when the accent changes
         HStack(spacing: 4) {
             if let icon {
                 Image(systemName: icon).font(.system(size: 10, weight: .bold))
@@ -121,14 +128,16 @@ struct IconCircle: View {
     var prominent = false
     var tint: Color? = nil
     var size: CGFloat = 52
+    @AppStorage(LookAccent.key) private var accentID = LookAccent.fallback.id
 
     var body: some View {
+        let _ = accentID    // redraw when the accent changes
         VStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: size * 0.36, weight: .semibold))
                 .frame(width: size, height: size)
                 .foregroundStyle(prominent ? DS.onAccent : (tint ?? DS.ink))
-                .background(Circle().fill(prominent ? DS.accent : DS.well))
+                .accentBackground(Circle(), on: prominent, off: DS.well)
             if let label {
                 Text(label).font(.caption2.weight(.medium)).foregroundStyle(DS.ink2).lineLimit(1)
             }
@@ -142,8 +151,10 @@ struct CapsuleButton: View {
     var title: String
     var icon: String? = nil
     var prominent = true
+    @AppStorage(LookAccent.key) private var accentID = LookAccent.fallback.id
 
     var body: some View {
+        let _ = accentID    // redraw when the accent changes
         HStack(spacing: 6) {
             if let icon { Image(systemName: icon).font(.subheadline.weight(.semibold)) }
             Text(title).font(.body.weight(.semibold))
@@ -151,7 +162,7 @@ struct CapsuleButton: View {
         .frame(maxWidth: .infinity)
         .frame(height: 50)
         .foregroundStyle(prominent ? DS.onAccent : DS.ink)
-        .background(Capsule().fill(prominent ? DS.accent : DS.well))
+        .accentBackground(Capsule(), on: prominent, off: DS.well)
     }
 }
 

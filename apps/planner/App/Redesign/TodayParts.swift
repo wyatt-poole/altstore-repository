@@ -143,7 +143,7 @@ struct DayNavStrip: View {
                     }
                     .foregroundStyle(selected ? DS.onAccent : theme.ink)
                     .frame(maxWidth: .infinity, minHeight: 36)
-                    .background(Capsule().fill(selected ? theme.accent : Color.clear))
+                    .accentBackground(Capsule(), on: selected)
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -247,7 +247,7 @@ struct NowHero: View {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(DS.well)
-                            Capsule().fill(theme.accent)
+                            AccentFill().clipShape(Capsule())
                                 .frame(width: geo.size.width * min(max(progress, 0), 1))
                         }
                     }
