@@ -15,7 +15,7 @@
     {"do": "wait_for", "contains": "Minutes", "timeout": 10},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "task-sheet"},
-    {"do": "tap", "label": "Increment", "type": "button"},
+    {"do": "tap", "id": "Increment", "type": "button"},
     {"do": "wait", "seconds": 2.5},
     {"do": "screenshot", "name": "minutes-plus-5"},
     {"do": "expect_item", "id": "t_reading", "field": "m", "equals": 50, "soft": true},
