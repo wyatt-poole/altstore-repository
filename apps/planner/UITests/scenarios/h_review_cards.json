@@ -1,0 +1,25 @@
+{
+  "name": "Review cards: approve one, deny one",
+  "steps": [
+    {"do": "launch", "setup": true},
+    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "server", "path": "api/propose", "body": {"text": "Make the lab report 40 min", "action": {"op": "minutes", "id": "t_lab", "m": 40}}},
+    {"do": "server", "path": "api/propose", "body": {"text": "Cut flash cards to 5 min", "action": {"op": "minutes", "id": "t_flash", "m": 5}}},
+    {"do": "wait", "seconds": 20},
+    {"do": "scroll", "dir": "up", "times": 2},
+    {"do": "wait_for", "contains": "Make the lab report 40 min", "timeout": 15},
+    {"do": "wait", "seconds": 1},
+    {"do": "screenshot", "name": "review-cards"},
+    {"do": "tap", "label": "Approve", "type": "button", "index": 0},
+    {"do": "wait", "seconds": 2.5},
+    {"do": "expect_item", "id": "t_lab", "field": "m", "equals": 40, "soft": true, "note": "approve applied the change"},
+    {"do": "expect", "contains": "Make the lab report 40 min", "gone": true, "timeout": 5},
+    {"do": "screenshot", "name": "after-approve"},
+    {"do": "tap", "label": "Deny", "type": "button", "index": 0},
+    {"do": "wait", "seconds": 2.5},
+    {"do": "expect_item", "id": "t_flash", "field": "m", "equals": 20, "soft": true, "note": "deny changed nothing"},
+    {"do": "expect_count", "key": "proposals", "equals": 0, "soft": true},
+    {"do": "expect", "contains": "Cut flash cards", "gone": true, "timeout": 5},
+    {"do": "screenshot", "name": "after-deny"}
+  ]
+}

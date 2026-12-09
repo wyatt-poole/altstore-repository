@@ -1,0 +1,21 @@
+{
+  "name": "Add a day note, see it, delete it",
+  "steps": [
+    {"do": "launch", "setup": true},
+    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "wait", "seconds": 1},
+    {"do": "type", "placeholder": "Add a note for", "text": "Bring the calculator"},
+    {"do": "wait", "seconds": 1},
+    {"do": "screenshot", "name": "note-typed"},
+    {"do": "tap", "label": "Save note", "type": "button", "scroll": false},
+    {"do": "wait", "seconds": 2.5},
+    {"do": "expect_count", "key": "notes", "equals": 1, "soft": true},
+    {"do": "expect", "label": "Delete note", "type": "button", "timeout": 8},
+    {"do": "screenshot", "name": "note-saved"},
+    {"do": "tap", "label": "Delete note", "type": "button"},
+    {"do": "wait", "seconds": 2.5},
+    {"do": "expect_count", "key": "notes", "equals": 0, "soft": true},
+    {"do": "expect", "label": "Delete note", "type": "button", "gone": true, "timeout": 8},
+    {"do": "screenshot", "name": "note-deleted"}
+  ]
+}

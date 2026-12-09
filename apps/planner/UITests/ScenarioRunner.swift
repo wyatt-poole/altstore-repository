@@ -23,14 +23,23 @@ import XCTest
 //   expect_item   read the server state: item "id" field "field" (d, m, t ...) must equal "equals";
 //                 "in_day": "today" | "tomorrow" | "trash" checks where it is
 //   open_url      open any URL in the app
+//   drag          press a row, then drag it onto "to" (a selector, e.g. {"row": "Lab report"}); "to_dy" = where on
+//                 the target to drop (0 top ... 1 bottom, default 0.5), "hold" = press seconds before moving (default 1)
+//   expect_order  server state: item "first" sits above item "then" in the same day
+//   expect_count  server state: the list state["key"] (notes, proposals ...) has "equals" entries
+//   server        also {"path": "api/propose", "body": {...}} to POST any other route
+//   launch        "look": "default" leaves the look to the app's own switch (no -classicLook argument)
 //
 // Finding elements (any step that needs one):
 //   "label": exact accessibility label     "contains": text the label contains
 //   "row": a list row whose text contains this (cells first, then buttons)
-//   "id": accessibility identifier         "type": button | text | cell | field | any (default: any)
+//   "id": accessibility identifier         "type": button | text | cell | field | switch | any (default: any)
+//   "placeholder": a text field whose placeholder contains this
+//   "value": only matches whose value is this (a switch: "1" on, "0" off)
 //   "index": which match (default 0, negative counts from the end)
 //   "in": "navbar" | "toolbar" | "content" | {"row": "title"} narrows where to look
 //   "scroll": false stops it scrolling down to look for the element
+// tap also takes "dx" / "dy": where on the element to tap (0...1, default 0.5; a switch row needs dx ~0.9)
 // Every step may set "optional": true (a miss is logged, not a failure) and "note".
 //
 // Environment (xcodebuild passes TEST_RUNNER_<NAME> as <NAME>):
@@ -171,7 +180,10 @@ final class ScenarioRunner: XCTestCase {
                 app.launchArguments = ["-serverURL", ""]
             }
             // 2.4: CLASSIC_LOOK=1 runs the scenario on the classic (2.3) screens, else the new look.
-            app.launchArguments += ["-classicLook", env["CLASSIC_LOOK"] == "1" ? "YES" : "NO"]
+            // "look": "default" skips the argument, so the in-app switch (which writes UserDefaults) can take effect.
+            if step["look"] as? String != "default" {
+                app.launchArguments += ["-classicLook", env["CLASSIC_LOOK"] == "1" ? "YES" : "NO"]
+            }
             app.launch()
             dismissSystemAlerts()
             if step["setup"] as? Bool == true {
@@ -191,10 +203,11 @@ final class ScenarioRunner: XCTestCase {
             let name = describe(el)
             let count = step["count"] as? Int ?? 1
             let gap = step["interval"] as? Double ?? 0
+            let spotX = step["dx"] as? Double ?? 0.5, spotY = step["dy"] as? Double ?? 0.5
             if count == 1 {
                 // tap where it is drawn (asking XCTest about hittability can fail hard on swipe
                 // buttons and toasts, which stops the whole run)
-                el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                el.coordinate(withNormalizedOffset: CGVector(dx: spotX, dy: spotY)).tap()
             } else {
                 // same spot each time, without looking the element up again (fast like a real thumb)
                 let spot = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -204,6 +217,22 @@ final class ScenarioRunner: XCTestCase {
                 }
             }
             return "tapped \(name) x\(count)"
+        case "drag":
+            let el = try find(step)
+            let name = describe(el)
+            guard let to = step["to"] as? [String: Any] else { throw StepError("drag needs \"to\"") }
+            var toStep = to
+            toStep["scroll"] = false
+            let target = try find(toStep)
+            let from = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let dest = target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: step["to_dy"] as? Double ?? 0.5))
+            from.press(forDuration: step["hold"] as? Double ?? 1.0, thenDragTo: dest,
+                       withVelocity: .slow, thenHoldForDuration: 0.6)
+            return "dragged \(name) to \(describe(target))"
+        case "expect_order":
+            return try expectOrder(step)
+        case "expect_count":
+            return try expectCount(step)
         case "double_tap":
             let el = try find(step)
             let name = describe(el)
@@ -270,6 +299,11 @@ final class ScenarioRunner: XCTestCase {
             capture(step["name"] as? String ?? "shot")
             return "saved"
         case "server":
+            if let path = step["path"] as? String {
+                let (code, _) = http("POST", path, step["body"] ?? [String: Any]())
+                if code != 200 { throw StepError("server answered \(code) to \(path)") }
+                return "server \(path) -> \(code)"
+            }
             let op = step["op"] as? String ?? "noop"
             let args = step["args"] as? [String: Any] ?? [:]
             let (code, _) = http("POST", "api/action", ["op": op, "args": args])
@@ -285,7 +319,7 @@ final class ScenarioRunner: XCTestCase {
     // MARK: Finding elements
 
     func selector(_ step: [String: Any]) -> String {
-        ["label", "contains", "row", "id", "type", "index", "in"].compactMap { k in step[k].map { "\(k)=\($0)" } }
+        ["label", "contains", "row", "id", "placeholder", "value", "type", "index", "in"].compactMap { k in step[k].map { "\(k)=\($0)" } }
             .joined(separator: " ")
     }
 
@@ -295,6 +329,7 @@ final class ScenarioRunner: XCTestCase {
         case "button": base = app.buttons
         case "text": base = app.staticTexts
         case "cell": base = app.cells
+        case "switch": base = app.switches
         case "field": base = app.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@", [
             NSNumber(value: XCUIElement.ElementType.textField.rawValue),
             NSNumber(value: XCUIElement.ElementType.textView.rawValue)]))
@@ -309,6 +344,9 @@ final class ScenarioRunner: XCTestCase {
         if let text = step["contains"] as? String {
             return base.matching(NSPredicate(format: "label CONTAINS[c] %@", text))
         }
+        if let text = step["placeholder"] as? String {
+            return base.matching(NSPredicate(format: "placeholderValue CONTAINS[c] %@", text))
+        }
         if let title = step["row"] as? String {
             // a planner row is one button whose label joins time, title and subtitle
             // (cards that only show the title as text don't count; off-screen rows turn up by scrolling)
@@ -320,6 +358,9 @@ final class ScenarioRunner: XCTestCase {
     /// Matches for a step, narrowed by "in" and ordered with on-screen (hittable) ones first.
     func candidates(_ step: [String: Any]) throws -> [XCUIElement] {
         var els = try matches(step).allElementsBoundByIndex.filter { $0.exists }
+        if let want = step["value"] {
+            els = els.filter { "\($0.value ?? "")" == "\(want)" }
+        }
         if let region = step["in"] {
             els = try narrow(els, to: region)
         }
@@ -487,6 +528,46 @@ final class ScenarioRunner: XCTestCase {
         return result
     }
 
+    func serverState() throws -> [String: Any] {
+        let (code, body) = http("GET", "api/state", nil)
+        guard code == 200, let doc = body as? [String: Any], let state = doc["state"] as? [String: Any] else {
+            throw StepError("can't read server state (\(code))")
+        }
+        return state
+    }
+
+    /// Records a soft miss, or throws.
+    func miss(_ step: [String: Any], _ kind: String, _ msg: String) throws -> String {
+        if step["soft"] as? Bool == true {
+            failures.append("\(current): \(kind) \(msg)")
+            return "EXPECT FAILED " + msg
+        }
+        throw StepError(msg)
+    }
+
+    func expectOrder(_ step: [String: Any]) throws -> String {
+        guard let first = step["first"] as? String, let then = step["then"] as? String else {
+            throw StepError("expect_order needs first and then")
+        }
+        let state = try serverState()
+        for g in state["groups"] as? [[String: Any]] ?? [] {
+            let ids = (g["items"] as? [[String: Any]] ?? []).compactMap { $0["id"] as? String }
+            if let a = ids.firstIndex(of: first), let b = ids.firstIndex(of: then) {
+                if a < b { return "\(first) above \(then) (\(ids.joined(separator: ",")))" }
+                return try miss(step, "expect_order", "\(first) is below \(then): \(ids.joined(separator: ","))")
+            }
+        }
+        return try miss(step, "expect_order", "\(first) and \(then) are not in the same day")
+    }
+
+    func expectCount(_ step: [String: Any]) throws -> String {
+        guard let key = step["key"] as? String else { throw StepError("expect_count needs key") }
+        let want = step["equals"] as? Int ?? 0
+        let have = (try serverState()[key] as? [Any])?.count ?? 0
+        if have == want { return "\(key): \(have)" }
+        return try miss(step, "expect_count", "\(key) has \(have), wanted \(want)")
+    }
+
     func expectItem(_ step: [String: Any]) throws -> String {
         guard let id = step["id"] as? String else { throw StepError("expect_item needs id") }
         let (code, body) = http("GET", "api/state", nil)
@@ -517,7 +598,10 @@ final class ScenarioRunner: XCTestCase {
             }
             if where_ != key { problems.append("\(id) is in \(where_), wanted \(want) (\(key))") }
         }
-        if let field = step["field"] as? String {
+        if let field = step["field"] as? String, let wantSet = step["set"] as? Bool {
+            let isSet = item?[field] != nil && !(item?[field] is NSNull)
+            if isSet != wantSet { problems.append("\(id).\(field) is \(isSet ? "set" : "not set"), wanted \(wantSet ? "set" : "not set")") }
+        } else if let field = step["field"] as? String {
             let have = item?[field].map { "\($0)" } ?? "nil"
             let want = step["equals"].map { "\($0)" } ?? "nil"
             if have != want { problems.append("\(id).\(field) = \(have), wanted \(want)") }

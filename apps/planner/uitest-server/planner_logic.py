@@ -53,6 +53,12 @@ def group_of(state, id_):
     return next((g for g in state.get("groups", []) if any(i.get("id") == id_ for i in g.get("items", []))), None)
 
 
+def notes_on(state, day):
+    """The day notes showing on `day`: from a note's start day on, until the day it was cleared."""
+    return [n for n in state.get("notes") or [] if n.get("start") and n["start"] <= day
+            and (not n.get("cleared") or day < n["cleared"])]
+
+
 def openish(i):
     return not i.get("d") and not is_lock(i) and not i.get("free") and not i.get("bed")
 
@@ -399,7 +405,7 @@ def build_view(state, version, now):
                 "color": pace_color(i, t, alert), "started": bool(t.get("started")) and not i.get("d"), "done": bool(i.get("d")), "locked": lock, "merged": merged, "due": bool(i.get("u")),
                 "now": i["id"] in now_ids, "ended": bool(lock and not i.get("d") and t.get("b") and t["b"] < now), "kind": "free" if i.get("free") else ("bed" if i.get("bed") else "task"),
                 "minutes": i.get("m") or 0, "m0": i.get("m0"), "gone": bool(i.get("gone")), "note": bool(i.get("note")), "lock_time": hhmm(i["fa"]) if (lock and i.get("fa")) else None,
-                "can_drag": openish(i), "can_merge_up": bool(above) and openish(i) and not merged,
+                "leave_alarm": bool(i.get("leave_alarm")) and not i.get("d"), "can_drag": openish(i), "can_merge_up": bool(above) and openish(i) and not merged,
                 "can_merge_down": bool(below) and openish(i) and not merged,
                 "start": fmt(t["a"]) if t.get("a") else "", "end": fmt(t["b"]) if t.get("b") else "",
                 "a_ms": t.get("a"), "b_ms": t.get("b")})
@@ -745,6 +751,29 @@ def apply(state, a, now):
         rebase(state, now)
     elif op == "replan":
         rebase(state, now)
+    elif op == "leave_alarm":
+        # the "Leave alarm" switch in the item sheet (real server: his choice sticks over the auto rule)
+        it["leave_alarm"] = a.get("value", True) not in (False, 0, "0", "false", "off")
+    elif op == "note_add":
+        # a day note: plain text under the plan, carried forward to later days until deleted (same as the real server)
+        g2 = _day(state, a.get("day")) if a.get("day") else None
+        text = (a.get("text") or a.get("value") or "").strip()
+        if not g2 or not text:
+            return "ignored"
+        state.setdefault("notes", []).append({"id": "n" + uuid.uuid4().hex[:8], "text": text[:2000], "at": now, "start": g2["day"]})
+    elif op == "note_delete":
+        n = next((x for x in state.get("notes") or [] if x.get("id") == a.get("nid")), None)
+        if n is None:
+            return "ignored"
+        day = a.get("day") or max(effective_date(now), n["start"])
+        if n not in notes_on(state, day):
+            return "ignored"
+        if day <= n["start"]:
+            state["notes"] = [x for x in state["notes"] if x is not n]
+            if not state["notes"]:
+                state.pop("notes")
+        else:
+            state["notes"] = [dict(x, cleared=day) if x is n else x for x in state["notes"]]
     else:
         return "unknown op"
     normalize(state)

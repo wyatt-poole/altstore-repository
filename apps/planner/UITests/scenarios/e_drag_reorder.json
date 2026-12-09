@@ -1,0 +1,25 @@
+{
+  "name": "Drag a task to reorder, then drag one past a locked step",
+  "steps": [
+    {"do": "launch", "setup": true},
+    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "wait", "seconds": 1},
+    {"do": "scroll", "dir": "down", "times": 1},
+    {"do": "wait", "seconds": 1},
+    {"do": "screenshot", "name": "before-drag"},
+    {"do": "drag", "row": "Biology flash cards", "to": {"row": "Lab report"}, "to_dy": 0.2},
+    {"do": "wait", "seconds": 3},
+    {"do": "screenshot", "name": "after-drag"},
+    {"do": "expect_order", "first": "t_flash", "then": "t_lab", "soft": true},
+    {"do": "server", "op": "lock", "args": {"id": "t_lunch"}, "note": "Lunch becomes a locked step between Problem set 4 and Lab report"},
+    {"do": "wait", "seconds": 20},
+    {"do": "scroll", "dir": "up", "times": 3},
+    {"do": "wait_for", "row": "Problem set 4", "timeout": 10},
+    {"do": "screenshot", "name": "lunch-locked"},
+    {"do": "drag", "row": "Lab report", "to": {"row": "Problem set 4"}, "to_dy": 0.2},
+    {"do": "wait", "seconds": 3},
+    {"do": "screenshot", "name": "after-drag-past-lock"},
+    {"do": "expect_order", "first": "t_lab", "then": "t_lunch", "soft": true, "note": "dragged above the locked Lunch"},
+    {"do": "expect_order", "first": "t_lab", "then": "t_pset", "soft": true}
+  ]
+}

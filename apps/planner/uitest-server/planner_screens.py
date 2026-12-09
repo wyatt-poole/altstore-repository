@@ -147,6 +147,8 @@ def home(view, sel=None, redo_ok=False):
         done = [x for x, r in zip(rows, d["items"]) if r["done"]]
         open_ = [x for x, r in zip(rows, d["items"]) if not r["done"]]
         blocks.append({"type": "section", "id": "day-" + d["key"], "title": "Plan", "trailing": d["range"], "children": open_})
+        if sel >= today:
+            blocks.append(notes_section(d))
         if done:
             blocks.append({"type": "section", "id": "done-" + d["key"], "title": "%d done" % len(done),
                            "collapsible": True, "collapsed": True, "children": done})
@@ -164,6 +166,37 @@ def home(view, sel=None, redo_ok=False):
                          "style": "secondary", "action": act("redo")}] if redo_ok else []), "blocks": blocks,
             "fab": [{"type": "button", "label": "Add", "icon": "plus", "style": "primary", "action": {"sheet": "add", "args": {"day": sel}}},
                     {"type": "button", "label": "Ask Claude", "icon": "sparkles", "style": "primary", "action": {"sheet": "ask", "args": {}}}]}
+
+
+def notes_section(d):
+    """The day's notes (same blocks as the real server's notes_section): one box per saved note with its own
+    Delete, an empty box to add the first one, "Add another note" after that."""
+    kids = []
+    for k, n in enumerate(d.get("notes") or []):
+        kids += [{"type": "textfield", "id": "note-" + n["id"], "label": "Note" if len(d["notes"]) == 1 else "Note %d" % (k + 1),
+                  "value": n["text"], "placeholder": "Note", "multiline": True, "submit_label": "Save",
+                  "accessibility_label": "Note for " + d["title"], "action": act("note_edit", nid=n["id"])},
+                 {"type": "button", "label": "Delete note", "icon": "trash", "style": "destructive",
+                  "accessibility_label": "Delete this note", "action": act("note_delete", nid=n["id"], day=d["key"])}]
+    if d.get("notes"):
+        kids.append({"type": "button", "label": "Add another note", "icon": "plus", "style": "secondary", "full": True,
+                     "action": {"sheet": "day_note", "args": {"day": d["key"]}}})
+    else:
+        kids.append({"type": "textfield", "id": "note-add-" + d["key"], "label": "Note", "value": "",
+                     "placeholder": "Add a note for " + d["title"], "multiline": True, "submit_label": "Save note",
+                     "accessibility_label": "Note for " + d["title"], "action": act("note_add", day=d["key"])})
+    return {"type": "section", "id": "notes-" + d["key"], "title": "Notes",
+            "trailing": str(len(d.get("notes") or [])) if d.get("notes") else "", "children": kids}
+
+
+def day_note_sheet(view, args):
+    day = (args or {}).get("day")
+    d = next((x for x in view["days"] if x["key"] == day), None)
+    if not d:
+        return {"title": "Gone", "gone": True, "blocks": []}
+    return {"title": "New note, " + d["title"], "detents": ["medium"], "blocks": [
+        {"type": "textfield", "id": "note-new-" + day, "label": "Note", "value": "", "placeholder": "Type a note",
+         "multiline": True, "submit_label": "Save note", "action": act("note_add", day=day, close=True)}]}
 
 
 def row(r, day):
@@ -243,6 +276,9 @@ def item_sheet(view, id_):
             blocks.append({"type": "hstack", "spacing": 8, "children": [
                 {"type": "button", "label": "Lock at %s" % (r["start"] or "now"), "icon": "lock", "style": "secondary", "full": True, "action": act("lock", id=id_)},
                 {"type": "button", "label": "Marker (deadline)", "icon": "flag", "style": "secondary", "full": True, "action": act("set_note", id=id_)}]})
+        if not r["done"] and not r.get("note"):
+            blocks.append({"type": "toggle", "id": "leave-" + id_, "label": "Leave alarm", "on": bool(r.get("leave_alarm")),
+                           "action": act("leave_alarm", id=id_)})
         if not r["done"] and not r["locked"]:
             if r["merged"]:
                 blocks.append({"type": "button", "label": "Unmerge", "style": "secondary", "action": act("split", id=id_)})
@@ -321,11 +357,18 @@ def add_sheet(view, args):
         {"type": "text", "text": "30 min to start; change it on the task.", "style": "caption", "color": "mute"}]}
 
 
-def ask_sheet():
+def ask_sheet(state=None):
+    """Like the real server: the conversation (last 4 lines) above the message box. The test server answers
+    every message itself with a fixed line (no Claude routine here)."""
+    thread = [{"type": "text", "text": "%s: %s" % ("You" if m["by"] == "me" else "Claude", m["text"]), "style": "caption",
+               "color": "mute" if m["by"] == "me" else "ink"} for m in ((state or {}).get("ask_thread") or [])[-4:]]
     return {"title": "Ask Claude", "blocks": [
-        {"type": "text", "text": "Opens your main Claude chat with this copied. Paste and send.", "style": "caption", "color": "mute"},
-        {"type": "textfield", "label": "Message", "value": "", "placeholder": "Type your message", "multiline": True,
-         "submit_label": "Send", "action": act("ask")}]}
+        {"type": "text", "text": "Goes to your main Claude chat. The reply shows here.", "style": "caption", "color": "mute"}] +
+        ([{"type": "section", "id": "s-conversation-", "title": "Conversation", "children": thread}] if thread else []) + [
+        {"type": "textfield", "id": "askbox", "label": "Message", "value": "", "placeholder": "Type your message", "multiline": True,
+         "submit_label": "Send", "return_submits": True, "action": act("ask")},
+        {"type": "button", "label": "Open the Claude chat", "icon": "bubble.left", "style": "secondary", "full": True,
+         "action": {"hook": {"type": "open_url", "url": CHAT_URL}}}]}
 
 
 def trash_sheet(view):
@@ -347,18 +390,21 @@ def screen(name, args, state, version, now):
         g = next((x for x in state["groups"] if x.get("day") == d["key"]), {})
         if g.get("planned_at"):
             d["planned_at"] = L.fmt(g["planned_at"])
+        d["notes"] = L.notes_on(state, d["key"])
     if name == "item":
         sc = item_sheet(view, (args or {}).get("id"))
     elif name == "add":
         sc = add_sheet(view, args)
     elif name == "ask":
-        sc = ask_sheet()
+        sc = ask_sheet(state)
     elif name == "trash":
         sc = trash_sheet(view)
     elif name == "free":
         sc = free_sheet(view, args)
     elif name == "other":
         sc = other_sheet(view, args)
+    elif name == "day_note":
+        sc = day_note_sheet(view, args)
     else:
         sc = home(view, state.get("view_day"),
                   redo_ok=state.get("undo_base") is not None and state["undo_base"] < state.get("undo_top", -1))
@@ -444,9 +490,10 @@ def action(op, args, state, now, ask_fn):
         if not text:
             return False, {}
         ask_fn(text)
-        return False, {"close_sheet": True, "hooks": [{"type": "clipboard", "text": text},
-                                                      {"type": "toast", "text": "Copied: paste it in the chat"},
-                                                      {"type": "open_url", "url": CHAT_URL}]}
+        th = state.setdefault("ask_thread", [])
+        th += [{"by": "me", "text": text[:2000]}, {"by": "claude", "text": "Got it (test server reply)."}]
+        return True, {"sheet_name": ("ask", {}), "hooks": [{"type": "haptic", "style": "success"},
+                                                          {"type": "toast", "text": "Sending to Claude", "seconds": 3}]}
     else:
         a = {"op": op}
         a.update(args)
@@ -467,10 +514,12 @@ def action(op, args, state, now, ask_fn):
             hooks += [{"type": "haptic", "style": "success"},
                       {"type": "toast", "text": "Done: " + (it.get("t", "")[:40] if it else ""), "action_label": "Undo",
                        "action": act("untick", id=args.get("id"))}]
+        elif op in ("note_add", "note_delete"):
+            hooks.append({"type": "toast", "text": "Note added" if op == "note_add" else "Note deleted"})
         elif op == "delete":
             hooks += [{"type": "haptic", "style": "warning"},
                       {"type": "toast", "text": "Deleted", "action_label": "Undo", "action": act("restore", index=0)}]
-        if op in ("rename", "minutes", "reset_minutes", "lock", "unlock", "set_time", "merge", "split") and not close:
+        if op in ("rename", "minutes", "reset_minutes", "lock", "unlock", "set_time", "merge", "split", "leave_alarm") and not close:
             sheet = ("item", {"id": args.get("id")})
         if op == "set_goal":
             sheet = ("free", {"day": args.get("day")})

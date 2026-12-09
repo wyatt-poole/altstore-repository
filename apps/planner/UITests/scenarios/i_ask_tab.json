@@ -1,0 +1,19 @@
+{
+  "name": "Ask tab: open it, send a message, see the reply",
+  "steps": [
+    {"do": "launch", "setup": true},
+    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 25},
+    {"do": "tap", "label": "Ask tab", "type": "button"},
+    {"do": "wait_for", "label": "Ask", "timeout": 10},
+    {"do": "wait", "seconds": 2},
+    {"do": "screenshot", "name": "ask-tab"},
+    {"do": "type", "placeholder": "Type your message", "text": "What should I do next?"},
+    {"do": "tap", "label": "Send", "type": "button", "scroll": false},
+    {"do": "wait", "seconds": 3},
+    {"do": "expect", "contains": "You: What should I do next?", "timeout": 10},
+    {"do": "expect", "contains": "Claude: Got it", "timeout": 15, "note": "the test server answers every message"},
+    {"do": "screenshot", "name": "ask-after-send"},
+    {"do": "tap", "label": "Today tab", "type": "button"},
+    {"do": "wait_for", "contains": "Biology flash cards", "timeout": 10}
+  ]
+}
