@@ -22,7 +22,7 @@
     {"do": "long_press", "row": "Problem set 4"},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "long-press-menu"},
-    {"do": "tap", "label": "Next Day", "note": "the row menu says Next Day even on today; the task sheet says Tomorrow"},
+    {"do": "tap", "label": "Tomorrow", "note": "the row menu uses the server's label for today's rows, like the task sheet"},
     {"do": "wait", "seconds": 2},
     {"do": "expect_item", "id": "t_pset", "in_day": "tomorrow", "soft": true},
     {"do": "screenshot", "name": "after-move-tomorrow"},
