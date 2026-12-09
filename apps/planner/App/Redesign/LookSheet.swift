@@ -76,8 +76,10 @@ struct LookSheetView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 8)
                 .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 4, trailing: 4))
             }
         }
     }
@@ -89,13 +91,11 @@ struct LookSheetView: View {
         Button {
             store.sheet = nil
         } label: {
-            Image(systemName: "xmark")
-                .font(.system(size: 13, weight: .bold))
+            Label(label, systemImage: "xmark")
+                .labelStyle(.iconOnly)
+                .fontWeight(.semibold)
                 .foregroundStyle(theme.mute)
-                .frame(width: 30, height: 30)
-                .background(Circle().fill(DS.well))
         }
-        .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 

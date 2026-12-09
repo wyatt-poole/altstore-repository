@@ -25,7 +25,7 @@ struct RedesignHome: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // room for the floating bars, so the last row can scroll clear of them
-                Color.clear.frame(height: keyboardUp ? 0 : (tab == .ask ? 72 : 128))
+                Color.clear.frame(height: keyboardUp ? 0 : (tab == .ask ? 96 : 128))
             }
             if !keyboardUp {
                 LookBottomChrome(tab: $tab)
@@ -39,7 +39,7 @@ struct RedesignHome: View {
         }
         .background(theme.bg.ignoresSafeArea())
         .overlay(alignment: .bottom) {
-            ToastHost().padding(.bottom, keyboardUp ? 8 : (tab == .ask ? 150 : 136))
+            ToastHost().padding(.bottom, keyboardUp ? 8 : (tab == .ask ? 170 : 136))
         }
         .confirmDialog(store: store, inSheet: false)
         .onAppear {
@@ -140,12 +140,16 @@ struct TodayList: View {
                                     onReview: {
                                         if let id = reviewBlock?["id"].string { store.scrollTarget = id }
                                     })
+                    .padding(.top, 10)
+                    .padding(.horizontal, 6)
                     .onLongPressGesture(minimumDuration: 2) { openDebug() }
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 4, trailing: 4))
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 4, trailing: 0))
                     if let dayNav {
                         DayNavStrip(block: dayNav)
                             .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 0, trailing: 0))
                             .id("daynav")
                     }

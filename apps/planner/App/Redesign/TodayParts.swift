@@ -86,18 +86,21 @@ struct TodayHeaderView: View {
     /// "Wed, Dec 9" becomes "December 9" over "Wednesday", like the mockup.
     /// Anything else stays as the server wrote it.
     private var parsed: (weekday: String, date: String)? {
+        // Read the two halves separately: the title has no year, so parsing it whole would
+        // check the weekday against the year 2000.
         guard let raw = screen["title"].string else { return nil }
+        let halves = raw.components(separatedBy: ", ")
+        let names = ["Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday",
+                     "Fri": "Friday", "Sat": "Saturday", "Sun": "Sunday"]
+        guard halves.count == 2, let weekday = names[halves[0]] else { return nil }
         let input = DateFormatter()
         input.locale = Locale(identifier: "en_US_POSIX")
-        input.dateFormat = "EEE, MMM d"
-        guard let date = input.date(from: raw) else { return nil }
-        let weekday = DateFormatter()
-        weekday.locale = Locale(identifier: "en_US_POSIX")
-        weekday.dateFormat = "EEEE"
-        let day = DateFormatter()
-        day.locale = Locale(identifier: "en_US_POSIX")
-        day.dateFormat = "MMMM d"
-        return (weekday.string(from: date), day.string(from: date))
+        input.dateFormat = "MMM d"
+        guard let date = input.date(from: halves[1]) else { return nil }
+        let output = DateFormatter()
+        output.locale = Locale(identifier: "en_US_POSIX")
+        output.dateFormat = "MMMM d"
+        return (weekday, output.string(from: date))
     }
 
     private var title: String { parsed?.weekday ?? screen["title"].string ?? "Planner" }
@@ -212,6 +215,11 @@ struct NowHero: View {
     var body: some View {
         let p = parts
         VStack(alignment: .leading, spacing: 14) {
+            // The text part is one button (opens the task, like tapping its row), so it reads
+            // as the task's title for VoiceOver and UI tests too.
+            Button {
+                if let action = block["action"] { store.tap(action) }
+            } label: {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     if let pill = p.pill, !pill.isEmpty {
@@ -248,14 +256,12 @@ struct NowHero: View {
                     .accessibilityValue("\(Int((min(max(progress, 0), 1)) * 100)) percent")
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
-            .onTapGesture {
-                if let action = block["action"] { store.tap(action) }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityAction(named: "Details") {
-                if let action = block["action"] { store.tap(action) }
-            }
+            .buttonStyle(.plain)
+            .disabled(block["action"] == nil)
+            .accessibilityHint(block["action"] != nil ? "Opens details" : "")
 
             let buttons = ordered(p.buttons)
             if !buttons.isEmpty {
