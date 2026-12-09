@@ -21,6 +21,8 @@
     {"do": "expect_item", "id": "t_reading", "field": "m", "equals": 50, "soft": true},
     {"do": "tap", "label": "Done", "type": "button", "in": "navbar"},
     {"do": "wait", "seconds": 1.5},
+    {"do": "wait_for", "contains": "Start", "timeout": 10, "note": "the sheet is gone and the Now card is back before tapping its Done"},
+    {"do": "wait", "seconds": 1},
     {"do": "tap", "label": "Done", "type": "button", "in": "content"},
     {"do": "expect", "contains": "Done: Read chapter", "timeout": 4},
     {"do": "expect_item", "id": "t_reading", "field": "d", "equals": 1, "soft": true},
