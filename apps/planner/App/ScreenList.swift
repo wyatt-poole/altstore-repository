@@ -35,7 +35,7 @@ struct ScreenList<Header: View>: View {
                 if let note = note, !noteFitsFirstGroup {
                     Section {
                     } header: {
-                        Text(note).textCase(nil)
+                        NoteText(text: note)
                     }
                 }
                 ForEach(parts) { part in
@@ -106,6 +106,7 @@ struct ScreenList<Header: View>: View {
         var out = Grouping.groups(part.blocks, idPrefix: part.id)
         if let note, noteFitsFirstGroup, part.id == parts.first?.id, !out.isEmpty {
             out[0].header = note
+            out[0].isNote = true
         }
         return out
     }
@@ -145,6 +146,8 @@ struct BlockGroup: Identifiable {
     var header: String?
     var footer: String?
     var blocks: [JSON]
+    /// The header is a sheet's note: plain footnote text, not a section title.
+    var isNote = false
 }
 
 enum Grouping {
@@ -249,7 +252,13 @@ struct GroupSection: View {
             Section {
                 BlockRows(blocks: group.blocks)
             } header: {
-                if let header = group.header { Text(header).textCase(nil) }
+                if let header = group.header {
+                    if group.isNote {
+                        NoteText(text: header)
+                    } else {
+                        Text(header).textCase(nil)
+                    }
+                }
             } footer: {
                 if let footer = group.footer { Text(footer) }
             }
@@ -572,5 +581,19 @@ struct HardTopEdge: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+/// A sheet's note above its first group: footnote, regular weight, secondary, sentence case
+/// (iOS 26 draws plain section headers as bold titles).
+struct NoteText: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.footnote)
+            .fontWeight(.regular)
+            .foregroundStyle(.secondary)
+            .textCase(nil)
     }
 }
