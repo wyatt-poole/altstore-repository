@@ -267,9 +267,18 @@ final class ScenarioRunner: XCTestCase {
             }
             return "scrolled \(step["dir"] ?? "down") x\(times)"
         case "type":
-            if step["label"] != nil || step["contains"] != nil || step["id"] != nil {
+            if step["label"] != nil || step["contains"] != nil || step["id"] != nil || step["placeholder"] != nil {
                 let el = try find(step)
                 el.tap()
+                // wait for the keyboard (typing with no focused field fails the whole run, not just the step)
+                if !app.keyboards.firstMatch.waitForExistence(timeout: 3) {
+                    el.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+                    if !app.keyboards.firstMatch.waitForExistence(timeout: 3) {
+                        throw StepError("no keyboard after tapping " + describe(el))
+                    }
+                }
+            } else if !app.keyboards.firstMatch.exists {
+                throw StepError("no field has focus")
             }
             var text = step["text"] as? String ?? ""
             if step["clear"] as? Bool == true {
