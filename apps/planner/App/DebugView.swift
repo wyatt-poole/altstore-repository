@@ -7,10 +7,22 @@ struct DebugView: View {
     @EnvironmentObject private var store: ScreenStore
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(Look.classicKey) private var classicLook = false
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Toggle("Classic look", isOn: $classicLook)
+                } header: {
+                    Text("Look")
+                } footer: {
+                    if store.flag("classic_ui", false) {
+                        Text("The server is asking for the classic look right now (flags.classic_ui).")
+                    } else {
+                        Text("On: the 2.3 screens. Off: the 2.4 look. Same plan either way.")
+                    }
+                }
                 Section("Status") {
                     LabeledContent("Config version", value: store.config["version"].string ?? "none")
                     LabeledContent("Server", value: hostText)

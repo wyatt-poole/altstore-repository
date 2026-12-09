@@ -39,19 +39,73 @@ struct Theme {
         native = !(config["flags"]["theme_surfaces"].bool ?? false)
     }
 
-    var bg: Color { native ? Color(uiColor: .systemGroupedBackground) : (colors["bg"] ?? Palette.bg) }
-    var card: Color { native ? Color(uiColor: .secondarySystemGroupedBackground) : (colors["card"] ?? Palette.card) }
-    var ink: Color { native ? Color.primary : (colors["ink"] ?? Palette.ink) }
-    var mute: Color { native ? Color.secondary : (colors["mute"] ?? Palette.mute) }
-    var brick: Color { colors["brick"] ?? Palette.brick }
+    /// 2.4: the new look (DesignKit's DS palette: warm paper, white cards, warm orange accent).
+    /// False = the classic 2.3 colors exactly as before. Server colors named ds_<token>
+    /// (ds_accent, ds_bg ...) override the new look's tokens.
+    var redesign = false
+
+    /// The same theme in the new look.
+    func redesigned() -> Theme {
+        var copy = self
+        copy.redesign = true
+        return copy
+    }
+
+    private func ds(_ token: String, _ fallback: Color) -> Color { colors["ds_" + token] ?? fallback }
+
+    var bg: Color {
+        if redesign { return ds("bg", DS.bg) }
+        return native ? Color(uiColor: .systemGroupedBackground) : (colors["bg"] ?? Palette.bg)
+    }
+    var card: Color {
+        if redesign { return ds("card", DS.card) }
+        return native ? Color(uiColor: .secondarySystemGroupedBackground) : (colors["card"] ?? Palette.card)
+    }
+    var ink: Color {
+        if redesign { return ds("ink", DS.ink) }
+        return native ? Color.primary : (colors["ink"] ?? Palette.ink)
+    }
+    var mute: Color {
+        if redesign { return ds("ink2", DS.ink2) }
+        return native ? Color.secondary : (colors["mute"] ?? Palette.mute)
+    }
+    var brick: Color {
+        if redesign { return ds("red", DS.red) }
+        return colors["brick"] ?? Palette.brick
+    }
     /// The one calm accent (tappable / primary). config.colors.accent; servers that don't send it keep brick.
-    var accent: Color { colors["accent"] ?? brick }
-    var green: Color { colors["green"] ?? Palette.green }
-    var line: Color { native ? Color(uiColor: .separator) : (colors["line"] ?? Palette.line) }
+    var accent: Color {
+        if redesign { return ds("accent", DS.accent) }
+        return colors["accent"] ?? brick
+    }
+    var green: Color {
+        if redesign { return ds("green", DS.green) }
+        return colors["green"] ?? Palette.green
+    }
+    var line: Color {
+        if redesign { return ds("border", DS.border) }
+        return native ? Color(uiColor: .separator) : (colors["line"] ?? Palette.line)
+    }
 
     /// colorRef = a key of config.colors, a hex string, or {"light","dark"}.
     func color(_ ref: JSON?) -> Color? {
         guard let ref else { return nil }
+        if redesign, let name = ref.string {
+            // The new look keeps its own palette for the named tokens.
+            switch name {
+            case "bg": return bg
+            case "card": return card
+            case "card2": return ds("well", DS.well)
+            case "ink": return ink
+            case "mute": return mute
+            case "line": return line
+            case "brick", "red", "destructive", "system_red": return brick
+            case "green", "system_green": return green
+            case "accent", "tint": return accent
+            case "orange", "yellow": return ds("amber", DS.amber)
+            default: break
+            }
+        }
         if let name = ref.string {
             let surface = ["bg", "card", "card2", "ink", "mute", "line"].contains(name)
             if let named = colors[name], !(native && surface) { return named }

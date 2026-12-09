@@ -1,0 +1,2135 @@
+{
+ "name": "home",
+ "args": {},
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Wed, Dec 9",
+  "subtitle": "",
+  "nav_title": "planner",
+  "toolbar": [
+   {
+    "type": "button",
+    "label": "Undo",
+    "icon": "arrow.uturn.backward",
+    "style": "secondary",
+    "action": {
+     "op": "undo",
+     "args": {}
+    },
+    "accessibility_label": "Undo last change"
+   },
+   {
+    "type": "button",
+    "id": "replan-tb",
+    "label": "Re-plan",
+    "icon": "arrow.triangle.2.circlepath",
+    "style": "secondary",
+    "full": true,
+    "action": {
+     "op": "replan_check",
+     "args": {
+      "day": "2026-12-09"
+     },
+     "confirm": {
+      "title": "Re-plan?",
+      "message": "Checks Calendar, Outlook, Canvas and your plan for changes. You approve each one. Nothing moves until you do.",
+      "button": "Check now"
+     }
+    },
+    "accessibility_label": "Re-plan: check your calendars for changes"
+   }
+  ],
+  "blocks": [
+   {
+    "type": "hstack",
+    "id": "daynav",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Yesterday",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-08"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Today",
+      "style": "primary",
+      "full": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "today"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Tomorrow",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-10"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "picker",
+    "id": "daypick",
+    "label": "Go to date",
+    "value": "2026-12-09",
+    "options": [
+     {
+      "value": "2026-12-02",
+      "label": "Wed, Dec 2"
+     },
+     {
+      "value": "2026-12-03",
+      "label": "Thu, Dec 3"
+     },
+     {
+      "value": "2026-12-04",
+      "label": "Fri, Dec 4"
+     },
+     {
+      "value": "2026-12-05",
+      "label": "Sat, Dec 5"
+     },
+     {
+      "value": "2026-12-06",
+      "label": "Sun, Dec 6"
+     },
+     {
+      "value": "2026-12-07",
+      "label": "Mon, Dec 7"
+     },
+     {
+      "value": "2026-12-08",
+      "label": "Yesterday"
+     },
+     {
+      "value": "2026-12-09",
+      "label": "Today"
+     },
+     {
+      "value": "2026-12-10",
+      "label": "Tomorrow"
+     },
+     {
+      "value": "2026-12-11",
+      "label": "Fri, Dec 11"
+     },
+     {
+      "value": "2026-12-12",
+      "label": "Sat, Dec 12"
+     },
+     {
+      "value": "2026-12-13",
+      "label": "Sun, Dec 13"
+     },
+     {
+      "value": "2026-12-14",
+      "label": "Mon, Dec 14"
+     },
+     {
+      "value": "2026-12-15",
+      "label": "Tue, Dec 15"
+     },
+     {
+      "value": "2026-12-16",
+      "label": "Wed, Dec 16"
+     },
+     {
+      "value": "2026-12-17",
+      "label": "Thu, Dec 17"
+     },
+     {
+      "value": "2026-12-18",
+      "label": "Fri, Dec 18"
+     },
+     {
+      "value": "2026-12-19",
+      "label": "Sat, Dec 19"
+     },
+     {
+      "value": "2026-12-20",
+      "label": "Sun, Dec 20"
+     },
+     {
+      "value": "2026-12-21",
+      "label": "Mon, Dec 21"
+     },
+     {
+      "value": "2026-12-22",
+      "label": "Tue, Dec 22"
+     },
+     {
+      "value": "2026-12-23",
+      "label": "Wed, Dec 23"
+     }
+    ],
+    "action": {
+     "op": "show_day",
+     "args": {}
+    }
+   },
+   {
+    "type": "button",
+    "id": "weekbtn",
+    "label": "Week",
+    "icon": "calendar",
+    "style": "secondary",
+    "full": true,
+    "chevron": true,
+    "accessibility_label": "Show the week",
+    "action": {
+     "sheet": "week",
+     "args": {}
+    }
+   },
+   {
+    "type": "card",
+    "id": "pinned",
+    "tone": "plain",
+    "children": [
+     {
+      "type": "text",
+      "text": "Time-sensitive",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "Problem set 4, questions 1 to 3",
+      "style": "body"
+     },
+     {
+      "type": "text",
+      "text": "4:30p  Statics lecture",
+      "style": "body"
+     }
+    ]
+   },
+   {
+    "type": "card",
+    "id": "review",
+    "tone": "outline",
+    "children": [
+     {
+      "type": "text",
+      "text": "REVIEW · 2",
+      "style": "caption",
+      "color": "brick"
+     },
+     {
+      "type": "hstack",
+      "id": "review-all",
+      "spacing": 8,
+      "children": [
+       {
+        "type": "button",
+        "label": "Approve all",
+        "icon": "checkmark.circle",
+        "style": "green",
+        "full": true,
+        "accessibility_label": "Approve all 2 changes",
+        "action": {
+         "op": "approve_all",
+         "args": {
+          "day": "2026-12-09"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Deny all",
+        "icon": "xmark.circle",
+        "style": "secondary",
+        "full": true,
+        "accessibility_label": "Deny all 2 changes",
+        "action": {
+         "op": "deny_all",
+         "args": {
+          "day": "2026-12-09"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "divider"
+     },
+     {
+      "type": "text",
+      "text": "Move Lab report to tomorrow 11:00 AM (no due date)",
+      "style": "body"
+     },
+     {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+       {
+        "type": "button",
+        "label": "Approve",
+        "icon": "checkmark",
+        "style": "green",
+        "full": true,
+        "accessibility_label": "Approve: Move Lab report to tomorrow 11:00 AM (no due date)",
+        "action": {
+         "op": "approve",
+         "args": {
+          "pid": "p1"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Deny",
+        "icon": "xmark",
+        "style": "secondary",
+        "full": true,
+        "accessibility_label": "Deny: Move Lab report to tomorrow 11:00 AM (no due date)",
+        "action": {
+         "op": "deny",
+         "args": {
+          "pid": "p1"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Edit",
+        "icon": "bubble.left",
+        "style": "secondary",
+        "full": true,
+        "action": {
+         "sheet": "edit",
+         "args": {
+          "pid": "p1"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Trim free time by 15 min to cover the late start",
+      "style": "body"
+     },
+     {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+       {
+        "type": "button",
+        "label": "Approve",
+        "icon": "checkmark",
+        "style": "green",
+        "full": true,
+        "accessibility_label": "Approve: Trim free time by 15 min to cover the late start",
+        "action": {
+         "op": "approve",
+         "args": {
+          "pid": "p2"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Deny",
+        "icon": "xmark",
+        "style": "secondary",
+        "full": true,
+        "accessibility_label": "Deny: Trim free time by 15 min to cover the late start",
+        "action": {
+         "op": "deny",
+         "args": {
+          "pid": "p2"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Edit",
+        "icon": "bubble.left",
+        "style": "secondary",
+        "full": true,
+        "action": {
+         "sheet": "edit",
+         "args": {
+          "pid": "p2"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "banner",
+    "id": "banner",
+    "text": "You'll finish around 8:05p. Bed is 1:00a.",
+    "sub": "",
+    "tone": "early",
+    "progress": 0.26666666666666666
+   },
+   {
+    "type": "card",
+    "id": "now",
+    "tone": "plain",
+    "children": [
+     {
+      "type": "text",
+      "text": "Now",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "Problem set 4, questions 1 to 3",
+      "style": "headline"
+     },
+     {
+      "type": "text",
+      "text": "60 min · ends 3:05p",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "145 min free before Statics lecture 4:30p",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "hstack",
+      "spacing": 10,
+      "children": [
+       {
+        "type": "button",
+        "label": "Start",
+        "icon": "play.fill",
+        "style": "primary",
+        "full": true,
+        "accessibility_label": "Start Problem set 4, questions 1 to 3",
+        "action": {
+         "op": "start",
+         "args": {
+          "id": "t_pset"
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Done",
+        "icon": "checkmark",
+        "style": "secondary",
+        "full": true,
+        "accessibility_label": "Complete Problem set 4, questions 1 to 3",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_pset",
+          "src": "now",
+          "rendered_for": "t_pset",
+          "rv": 100
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Then 4:30p · Statics lecture",
+      "style": "caption",
+      "color": "mute"
+     }
+    ],
+    "action": {
+     "sheet": "item",
+     "args": {
+      "id": "t_pset"
+     }
+    }
+   },
+   {
+    "type": "section",
+    "id": "day-2026-12-09",
+    "title": "Plan",
+    "trailing": "2:05p to 8:05p",
+    "children": [
+     {
+      "type": "row",
+      "id": "start-2026-12-09",
+      "time": "8:30a",
+      "title": "Day starts",
+      "sub": "wake 8:15a · tap to change",
+      "edge": "top",
+      "dim": true,
+      "action": {
+       "sheet": "day_start",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     },
+     {
+      "type": "row",
+      "id": "t_reading",
+      "time": "2:05p",
+      "title": "Chapter 7: heat exchangers",
+      "sub": "45 min · Skim the worked examples first",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_reading"
+        }
+       },
+       "accessibility_label": "Complete Chapter 7: heat exchangers"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_reading"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_reading"
+          }
+         },
+         "accessibility_label": "Complete: Chapter 7: heat exchangers"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_reading"
+          }
+         },
+         "accessibility_label": "Delete: Chapter 7: heat exchangers"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_reading",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Chapter 7: heat exchangers"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_reading"
+          }
+         },
+         "accessibility_label": "More: Chapter 7: heat exchangers"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_reading"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_reading"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_reading",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_reading"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Chapter 7: heat exchangers",
+      "drag_label": "Reorder Chapter 7: heat exchangers"
+     },
+     {
+      "type": "row",
+      "id": "t_pset",
+      "time": "3:00p",
+      "title": "Problem set 4, questions 1 to 3",
+      "sub": "60 min · Due Friday 11:59 PM",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": true,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "badge": {
+       "text": "due",
+       "color": "brick"
+      },
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_pset"
+        }
+       },
+       "accessibility_label": "Complete Problem set 4, questions 1 to 3"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_pset"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_pset"
+          }
+         },
+         "accessibility_label": "Complete: Problem set 4, questions 1 to 3"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_pset"
+          }
+         },
+         "accessibility_label": "Delete: Problem set 4, questions 1 to 3"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_pset",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Problem set 4, questions 1 to 3"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_pset"
+          }
+         },
+         "accessibility_label": "More: Problem set 4, questions 1 to 3"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_pset"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_pset"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_pset",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_pset"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Problem set 4, questions 1 to 3",
+      "drag_label": "Reorder Problem set 4, questions 1 to 3"
+     },
+     {
+      "type": "row",
+      "id": "t_class",
+      "time": "4:30p",
+      "title": "Statics lecture",
+      "sub": "until 5:35p · Room 210",
+      "strike": false,
+      "indent": false,
+      "lock": true,
+      "highlight": false,
+      "dim": false,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_class"
+        }
+       },
+       "accessibility_label": "Complete Statics lecture"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_class"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_class"
+          }
+         },
+         "accessibility_label": "Complete: Statics lecture"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_class"
+          }
+         },
+         "accessibility_label": "Delete: Statics lecture"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_class",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Statics lecture"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_class"
+          }
+         },
+         "accessibility_label": "More: Statics lecture"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_class"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_class"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_class",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_class"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Statics lecture",
+      "drag_label": "Reorder Statics lecture"
+     },
+     {
+      "type": "row",
+      "id": "t_lab",
+      "time": "5:35p",
+      "title": "Lab report: methods section",
+      "sub": "50 min · Use the template",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_lab"
+        }
+       },
+       "accessibility_label": "Complete Lab report: methods section"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_lab"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_lab"
+          }
+         },
+         "accessibility_label": "Complete: Lab report: methods section"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_lab"
+          }
+         },
+         "accessibility_label": "Delete: Lab report: methods section"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_lab",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Lab report: methods section"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_lab"
+          }
+         },
+         "accessibility_label": "More: Lab report: methods section"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_lab"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_lab"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_lab",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_lab"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Lab report: methods section",
+      "drag_label": "Reorder Lab report: methods section"
+     },
+     {
+      "type": "row",
+      "id": "t_gym",
+      "time": "6:35p",
+      "title": "Gym: pull day",
+      "sub": "60 min",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_gym"
+        }
+       },
+       "accessibility_label": "Complete Gym: pull day"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_gym"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_gym"
+          }
+         },
+         "accessibility_label": "Complete: Gym: pull day"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_gym"
+          }
+         },
+         "accessibility_label": "Delete: Gym: pull day"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_gym",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Gym: pull day"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_gym"
+          }
+         },
+         "accessibility_label": "More: Gym: pull day"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_gym"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_gym"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_gym",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_gym"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Gym: pull day",
+      "drag_label": "Reorder Gym: pull day"
+     },
+     {
+      "type": "row",
+      "id": "t_flash",
+      "time": "7:45p",
+      "title": "Biology flash cards",
+      "sub": "20 min · 20 cards, then stop",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": false,
+      "draggable": true,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": false,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_flash"
+        }
+       },
+       "accessibility_label": "Complete Biology flash cards"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_flash"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Complete",
+         "icon": "checkmark",
+         "color": "green",
+         "action": {
+          "op": "tick",
+          "args": {
+           "id": "t_flash"
+          }
+         },
+         "accessibility_label": "Complete: Biology flash cards"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_flash"
+          }
+         },
+         "accessibility_label": "Delete: Biology flash cards"
+        },
+        {
+         "label": "Tomorrow",
+         "icon": "arrow.right",
+         "color": "blue",
+         "action": {
+          "op": "move",
+          "args": {
+           "id": "t_flash",
+           "day": "next"
+          }
+         },
+         "accessibility_label": "Tomorrow: Biology flash cards"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_flash"
+          }
+         },
+         "accessibility_label": "More: Biology flash cards"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Complete",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "tick",
+         "args": {
+          "id": "t_flash"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_flash"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Tomorrow",
+        "icon": "arrow.right",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_flash",
+          "day": "next"
+         }
+        }
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_flash"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Biology flash cards",
+      "drag_label": "Reorder Biology flash cards"
+     },
+     {
+      "type": "row",
+      "id": "free-2026-12-09",
+      "time": "8:15p",
+      "title": "Free time",
+      "sub": "285 min · shrinks first if you run late",
+      "strike": false,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "action": {
+       "sheet": "free",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     },
+     {
+      "type": "row",
+      "id": "bed-2026-12-09",
+      "time": "1:00a",
+      "title": "Bed",
+      "sub": "tap to change",
+      "strike": false,
+      "indent": false,
+      "lock": true,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "bed-2026-12-09"
+       }
+      },
+      "edge": "bottom"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "notes-2026-12-09",
+    "title": "Notes",
+    "trailing": "",
+    "children": [
+     {
+      "type": "textfield",
+      "id": "note-add-2026-12-09",
+      "label": "Note",
+      "value": "",
+      "placeholder": "Add a note for Wednesday",
+      "multiline": true,
+      "submit_label": "Save note",
+      "accessibility_label": "Note for Wednesday",
+      "action": {
+       "op": "note_add",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "done-2026-12-09",
+    "title": "4 done",
+    "collapsible": true,
+    "collapsed": true,
+    "children": [
+     {
+      "type": "row",
+      "id": "t_wake",
+      "time": "1:05p",
+      "title": "Breakfast + coffee",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_wake"
+        }
+       },
+       "accessibility_label": "Mark Breakfast + coffee not done"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_wake"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Not done",
+         "icon": "arrow.uturn.backward",
+         "color": "gray",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_wake"
+          }
+         },
+         "accessibility_label": "Not done: Breakfast + coffee"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_wake"
+          }
+         },
+         "accessibility_label": "Delete: Breakfast + coffee"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_wake"
+          }
+         },
+         "accessibility_label": "More: Breakfast + coffee"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Mark as not done",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "untick",
+         "args": {
+          "id": "t_wake"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_wake"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_wake"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Breakfast + coffee",
+      "drag_label": "Reorder Breakfast + coffee"
+     },
+     {
+      "type": "row",
+      "id": "t_email",
+      "time": "1:05p",
+      "title": "Reply to lab partner",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_email"
+        }
+       },
+       "accessibility_label": "Mark Reply to lab partner not done"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_email"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Not done",
+         "icon": "arrow.uturn.backward",
+         "color": "gray",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_email"
+          }
+         },
+         "accessibility_label": "Not done: Reply to lab partner"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_email"
+          }
+         },
+         "accessibility_label": "Delete: Reply to lab partner"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_email"
+          }
+         },
+         "accessibility_label": "More: Reply to lab partner"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Mark as not done",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "untick",
+         "args": {
+          "id": "t_email"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_email"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_email"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Reply to lab partner",
+      "drag_label": "Reorder Reply to lab partner"
+     },
+     {
+      "type": "row",
+      "id": "t_quiz",
+      "time": "1:05p",
+      "title": "Quiz 6 review",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_quiz"
+        }
+       },
+       "accessibility_label": "Mark Quiz 6 review not done"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_quiz"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Not done",
+         "icon": "arrow.uturn.backward",
+         "color": "gray",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_quiz"
+          }
+         },
+         "accessibility_label": "Not done: Quiz 6 review"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_quiz"
+          }
+         },
+         "accessibility_label": "Delete: Quiz 6 review"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_quiz"
+          }
+         },
+         "accessibility_label": "More: Quiz 6 review"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Mark as not done",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "untick",
+         "args": {
+          "id": "t_quiz"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_quiz"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_quiz"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Quiz 6 review",
+      "drag_label": "Reorder Quiz 6 review"
+     },
+     {
+      "type": "row",
+      "id": "t_lunch",
+      "time": "1:05p",
+      "title": "Lunch",
+      "sub": "",
+      "strike": true,
+      "indent": false,
+      "lock": false,
+      "highlight": false,
+      "dim": true,
+      "draggable": false,
+      "drag_group": "2026-12-09",
+      "check": {
+       "on": true,
+       "action": {
+        "op": "tap_check",
+        "args": {
+         "id": "t_lunch"
+        }
+       },
+       "accessibility_label": "Mark Lunch not done"
+      },
+      "action": {
+       "sheet": "item",
+       "args": {
+        "id": "t_lunch"
+       }
+      },
+      "swipe": {
+       "leading": [
+        {
+         "label": "Not done",
+         "icon": "arrow.uturn.backward",
+         "color": "gray",
+         "action": {
+          "op": "untick",
+          "args": {
+           "id": "t_lunch"
+          }
+         },
+         "accessibility_label": "Not done: Lunch"
+        }
+       ],
+       "trailing": [
+        {
+         "label": "Delete",
+         "icon": "trash",
+         "color": "brick",
+         "action": {
+          "op": "delete",
+          "args": {
+           "id": "t_lunch"
+          }
+         },
+         "accessibility_label": "Delete: Lunch"
+        },
+        {
+         "label": "More",
+         "icon": "ellipsis.circle",
+         "color": "gray",
+         "action": {
+          "sheet": "item",
+          "args": {
+           "id": "t_lunch"
+          }
+         },
+         "accessibility_label": "More: Lunch"
+        }
+       ],
+       "exact": true
+      },
+      "menu": [
+       {
+        "label": "Mark as not done",
+        "icon": "checkmark.circle",
+        "action": {
+         "op": "untick",
+         "args": {
+          "id": "t_lunch"
+         }
+        }
+       },
+       {
+        "label": "Details",
+        "icon": "info.circle",
+        "action": {
+         "sheet": "item",
+         "args": {
+          "id": "t_lunch"
+         }
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "label": "Delete",
+        "icon": "trash",
+        "role": "destructive",
+        "action": {
+         "op": "delete",
+         "args": {
+          "id": "t_lunch"
+         }
+        }
+       }
+      ],
+      "hint": "Opens details for Lunch",
+      "drag_label": "Reorder Lunch"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "more",
+    "title": "More",
+    "collapsible": true,
+    "collapsed": true,
+    "children": [
+     {
+      "type": "button",
+      "label": "Reset pace (make current times the goal)",
+      "icon": "clock",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "confirm_goal",
+       "args": {}
+      }
+     },
+     {
+      "type": "text",
+      "text": "Your current times become the goal. Pace colours reset; nothing moves.",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "picker",
+      "id": "wontfit",
+      "label": "A task that won't fit before a class",
+      "value": "move",
+      "options": [
+       {
+        "value": "ghost",
+        "label": "Ask me (grey + ghost row)"
+       },
+       {
+        "value": "move",
+        "label": "Move it after the class"
+       }
+      ],
+      "action": {
+       "op": "set_setting",
+       "args": {
+        "key": "won_t_fit"
+       }
+      }
+     },
+     {
+      "type": "timepicker",
+      "id": "wakedefault",
+      "label": "Default wake time",
+      "value": "09:15",
+      "action": {
+       "op": "set_wake_default",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Backups",
+      "icon": "clock.arrow.circlepath",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "sheet": "backups",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Trash",
+      "icon": "trash",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "value_text": "1",
+      "action": {
+       "sheet": "trash",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Show my plan on Calendar: On",
+      "icon": "calendar.badge.checkmark",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "toggle_cal_mirror",
+       "args": {}
+      }
+     },
+     {
+      "type": "button",
+      "label": "Open Claude Chat",
+      "icon": "bubble.left",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "hook": {
+        "type": "open_url",
+        "url": "https://claude.ai/"
+       }
+      }
+     },
+     {
+      "type": "text",
+      "text": "iPhone alarms: not reported yet (needs Planner 2.3)",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "menu",
+      "label": "Wake up",
+      "icon": "alarm",
+      "style": "secondary",
+      "value_text": "Alarm",
+      "items": [
+       {
+        "label": "Alarm",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "wake": "alarm"
+         }
+        },
+        "icon": "checkmark"
+       },
+       {
+        "label": "Notification",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "wake": "notification"
+         }
+        }
+       },
+       {
+        "label": "Off",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "wake": "off"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "menu",
+      "label": "Leave now",
+      "icon": "figure.walk",
+      "style": "secondary",
+      "value_text": "Notification",
+      "items": [
+       {
+        "label": "Alarm",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "leave": "alarm"
+         }
+        }
+       },
+       {
+        "label": "Notification",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "leave": "notification"
+         }
+        },
+        "icon": "checkmark"
+       },
+       {
+        "label": "Off",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "leave": "off"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "menu",
+      "label": "Class heads-up",
+      "icon": "bell",
+      "style": "secondary",
+      "value_text": "Notification",
+      "items": [
+       {
+        "label": "Alarm",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "start": "alarm"
+         }
+        }
+       },
+       {
+        "label": "Notification",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "start": "notification"
+         }
+        },
+        "icon": "checkmark"
+       },
+       {
+        "label": "Off",
+        "action": {
+         "op": "alarm_settings",
+         "args": {
+          "start": "off"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fab": [
+   {
+    "type": "button",
+    "label": "Add",
+    "icon": "plus",
+    "style": "primary",
+    "accessibility_label": "Add a task",
+    "action": {
+     "sheet": "add",
+     "args": {
+      "day": "2026-12-09"
+     }
+    }
+   },
+   {
+    "type": "button",
+    "label": "Ask Claude",
+    "icon": "sparkles",
+    "style": "secondary",
+    "action": {
+     "sheet": "ask",
+     "args": {}
+    }
+   }
+  ]
+ },
+ "hooks": [],
+ "scripts": {}
+}

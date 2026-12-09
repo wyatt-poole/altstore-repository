@@ -54,6 +54,7 @@ struct BlockView: View {
     @Environment(\.theme) private var theme
     @Environment(\.contentInk) private var contentInk
     @Environment(\.inListRow) private var inListRow
+    @Environment(\.newLook) private var newLook
     @EnvironmentObject private var store: ScreenStore
 
     var body: some View {
@@ -62,7 +63,8 @@ struct BlockView: View {
         case "card": CardBlock(block: block)
         case "banner": BannerBlock(block: block)
         case "section": PlainSection(block: block)
-        case "row": RowView(block: block)
+        case "row":
+            if newLook { TimelineRowView(block: block) } else { RowView(block: block) }
         case "button": ButtonBlock(block: block)
         case "menu": MenuBlock(block: block)
         case "toggle": ToggleBlock(block: block)

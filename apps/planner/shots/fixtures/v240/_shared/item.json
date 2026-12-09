@@ -1,0 +1,405 @@
+{
+ "name": "item",
+ "args": {
+  "id": "t_reading"
+ },
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Chapter 7: heat exchangers",
+  "blocks": [
+   {
+    "type": "textfield",
+    "id": "name",
+    "label": "Name",
+    "value": "Chapter 7: heat exchangers",
+    "placeholder": "Task name",
+    "commit_on_blur": true,
+    "action": {
+     "op": "rename",
+     "args": {
+      "id": "t_reading"
+     }
+    }
+   },
+   {
+    "type": "text",
+    "text": "◷ est. 2:05p to 2:50p · 45 min",
+    "style": "headline"
+   },
+   {
+    "type": "text",
+    "text": "Skim the worked examples first",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "hstack",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Complete",
+      "icon": "checkmark.circle",
+      "style": "green",
+      "full": true,
+      "accessibility_label": "Complete Chapter 7: heat exchangers",
+      "action": {
+       "op": "tick",
+       "args": {
+        "id": "t_reading",
+        "close": true
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Start",
+      "icon": "play.fill",
+      "style": "primary",
+      "full": true,
+      "accessibility_label": "Start Chapter 7: heat exchangers",
+      "action": {
+       "op": "start",
+       "args": {
+        "id": "t_reading",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "s-links-t_reading",
+    "title": "Links",
+    "children": [
+     {
+      "type": "textfield",
+      "id": "addlink-t_reading",
+      "label": "Add link",
+      "value": "",
+      "placeholder": "Paste a link (assignment, form, meeting)",
+      "submit_label": "Add link",
+      "action": {
+       "op": "set_url",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "s-time-t_reading",
+    "title": "Time",
+    "children": [
+     {
+      "type": "stepper",
+      "label": "Length (min)",
+      "value": 45,
+      "step": 5,
+      "min": 5,
+      "max": 600,
+      "action": {
+       "op": "minutes",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     },
+     {
+      "type": "timepicker",
+      "label": "Starts at",
+      "value": "14:05",
+      "action": {
+       "op": "set_time",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     },
+     {
+      "type": "toggle",
+      "id": "pin-t_reading",
+      "label": "Pinned to this time",
+      "on": false,
+      "action": {
+       "op": "pin",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "s-move-t_reading",
+    "title": "Move",
+    "children": [
+     {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+       {
+        "type": "button",
+        "label": "Later today",
+        "icon": "arrow.down.to.line",
+        "style": "secondary",
+        "full": true,
+        "action": {
+         "op": "to_end",
+         "args": {
+          "id": "t_reading",
+          "close": true
+         }
+        }
+       },
+       {
+        "type": "button",
+        "label": "Tomorrow · Thu Dec 10",
+        "icon": "arrow.right",
+        "style": "secondary",
+        "full": true,
+        "accessibility_label": "Move to Thu Dec 10",
+        "action": {
+         "op": "move",
+         "args": {
+          "id": "t_reading",
+          "day": "2026-12-10",
+          "close": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "picker",
+      "id": "moveto-t_reading",
+      "label": "Another day",
+      "value": "",
+      "options": [
+       {
+        "value": "",
+        "label": "Pick a date"
+       },
+       {
+        "value": "2026-12-11",
+        "label": "Fri Dec 11"
+       },
+       {
+        "value": "2026-12-12",
+        "label": "Sat Dec 12"
+       },
+       {
+        "value": "2026-12-13",
+        "label": "Sun Dec 13"
+       },
+       {
+        "value": "2026-12-14",
+        "label": "Mon Dec 14"
+       },
+       {
+        "value": "2026-12-15",
+        "label": "Tue Dec 15"
+       },
+       {
+        "value": "2026-12-16",
+        "label": "Wed Dec 16"
+       },
+       {
+        "value": "2026-12-17",
+        "label": "Thu Dec 17"
+       },
+       {
+        "value": "2026-12-18",
+        "label": "Fri Dec 18"
+       },
+       {
+        "value": "2026-12-19",
+        "label": "Sat Dec 19"
+       },
+       {
+        "value": "2026-12-20",
+        "label": "Sun Dec 20"
+       },
+       {
+        "value": "2026-12-21",
+        "label": "Mon Dec 21"
+       },
+       {
+        "value": "2026-12-22",
+        "label": "Tue Dec 22"
+       },
+       {
+        "value": "2026-12-23",
+        "label": "Wed Dec 23"
+       }
+      ],
+      "action": {
+       "op": "move",
+       "args": {
+        "id": "t_reading",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "s-notes-t_reading",
+    "title": "Notes",
+    "children": [
+     {
+      "type": "textfield",
+      "id": "memo-t_reading",
+      "value": "",
+      "placeholder": "Add notes",
+      "multiline": true,
+      "commit_on_blur": true,
+      "submit_label": "Save",
+      "action": {
+       "op": "set_memo",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "s-more-t_reading",
+    "title": "More",
+    "children": [
+     {
+      "type": "text",
+      "text": "Stack = do it at the same time as the step next to it.",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+       {
+        "type": "button",
+        "label": "Stack with below",
+        "icon": "arrow.down",
+        "style": "secondary",
+        "full": true,
+        "action": {
+         "op": "merge",
+         "args": {
+          "id": "t_reading",
+          "dir": "down"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "button",
+      "label": "Hide from shared page",
+      "icon": "eye.slash",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "op": "set_private",
+       "args": {
+        "id": "t_reading",
+        "value": true
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Delete (goes to Trash)",
+      "icon": "trash",
+      "style": "destructive",
+      "full": true,
+      "action": {
+       "op": "delete",
+       "args": {
+        "id": "t_reading",
+        "close": true
+       }
+      }
+     }
+    ],
+    "collapsible": true,
+    "collapsed": true
+   }
+  ],
+  "close": {
+   "label": "Done",
+   "accessibility_label": "Close"
+  }
+ },
+ "hooks": [],
+ "scripts": {}
+}

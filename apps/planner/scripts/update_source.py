@@ -4,13 +4,16 @@
 Usage: update_source.py <apps.json> <version> <build> <download_url> <size_bytes>
 
 Only the entry with bundleIdentifier com.wyattpoole.planner is touched. A rebuild of
-the same version replaces that version's row instead of adding a duplicate.
+the same version replaces that version's row instead of adding a duplicate. The newest 5
+versions are listed, plus the rollback versions in KEEP.
 """
 import datetime
 import json
 import sys
 
 BUNDLE_ID = "com.wyattpoole.planner"
+# Versions that are never trimmed from the list (rollback targets).
+KEEP = {"2.3.0"}
 ICON_URL = ("https://raw.githubusercontent.com/wyatt-poole/altstore-repository/main/"
             "apps/planner/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
 
@@ -55,7 +58,13 @@ def main():
         "minOSVersion": "17.0",
     }
     versions = [v for v in app.get("versions", []) if v.get("version") != version]
-    app["versions"] = [row] + versions[:4]
+    kept = [row] + versions[:4]
+    # Rollback builds stay listed even once newer ones push them past the last 5,
+    # so SideStore can always reinstall them (2.3.0 = the last build before the 2.4 look).
+    for v in versions[4:]:
+        if v.get("version") in KEEP:
+            kept.append(v)
+    app["versions"] = kept
 
     # Older AltStore clients read these top-level fields.
     app["version"] = version

@@ -1,0 +1,350 @@
+{
+ "name": "week",
+ "args": {},
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Week of Wed Dec 9",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Tap a task to move it to another day. Tap a day to open it.",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-09",
+    "title": "Today, Wed Dec 9 · 5 h 5 min free",
+    "children": [
+     {
+      "type": "text",
+      "text": "4:30p Statics lecture",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "row",
+      "id": "wk-2026-12-09-t_reading",
+      "title": "Chapter 7: heat exchangers",
+      "sub": "45 min",
+      "time": null,
+      "chevron": true,
+      "hint": "Move Chapter 7: heat exchangers to another day",
+      "action": {
+       "sheet": "move",
+       "args": {
+        "id": "t_reading"
+       }
+      }
+     },
+     {
+      "type": "row",
+      "id": "wk-2026-12-09-t_pset",
+      "title": "Problem set 4, questions 1 to 3",
+      "sub": "1 h",
+      "time": null,
+      "chevron": true,
+      "hint": "Move Problem set 4, questions 1 to 3 to another day",
+      "action": {
+       "sheet": "move",
+       "args": {
+        "id": "t_pset"
+       }
+      }
+     },
+     {
+      "type": "row",
+      "id": "wk-2026-12-09-t_lab",
+      "title": "Lab report: methods section",
+      "sub": "50 min",
+      "time": null,
+      "chevron": true,
+      "hint": "Move Lab report: methods section to another day",
+      "action": {
+       "sheet": "move",
+       "args": {
+        "id": "t_lab"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "+2 more",
+      "style": "secondary",
+      "full": true,
+      "accessibility_label": "Open Wed Dec 9 to see 2 more",
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "today",
+        "close": true
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Open Wed Dec 9",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "today",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-10",
+    "title": "Tomorrow, Thu Dec 10 · 13 h 25 min free",
+    "children": [
+     {
+      "type": "text",
+      "text": "10:00a Calculus II class · 6:00p Robotics club meeting",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "row",
+      "id": "wk-2026-12-10-t_group",
+      "title": "Group project timeline",
+      "sub": "40 min",
+      "time": null,
+      "chevron": true,
+      "hint": "Move Group project timeline to another day",
+      "action": {
+       "sheet": "move",
+       "args": {
+        "id": "t_group"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Open Thu Dec 10",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-10",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-11",
+    "title": "Fri Dec 11 · 15 h free",
+    "children": [
+     {
+      "type": "text",
+      "text": "12:00p Office hours",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "button",
+      "label": "Open Fri Dec 11",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-11",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-12",
+    "title": "Sat Dec 12 · nothing planned yet",
+    "children": [
+     {
+      "type": "button",
+      "label": "Open Sat Dec 12",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-12",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-13",
+    "title": "Sun Dec 13 · nothing planned yet",
+    "children": [
+     {
+      "type": "button",
+      "label": "Open Sun Dec 13",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-13",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-14",
+    "title": "Mon Dec 14 · nothing planned yet",
+    "children": [
+     {
+      "type": "button",
+      "label": "Open Mon Dec 14",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-14",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "id": "wk-2026-12-15",
+    "title": "Tue Dec 15 · nothing planned yet",
+    "children": [
+     {
+      "type": "button",
+      "label": "Open Tue Dec 15",
+      "icon": "calendar",
+      "style": "secondary",
+      "full": true,
+      "chevron": true,
+      "action": {
+       "op": "show_day",
+       "args": {
+        "day": "2026-12-15",
+        "close": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "hstack",
+    "id": "weeknav",
+    "spacing": 8,
+    "children": [
+     {
+      "type": "button",
+      "label": "Next week",
+      "icon": "chevron.right",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "week",
+       "args": {
+        "from": "2026-12-16"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "close": {
+   "label": "Done",
+   "accessibility_label": "Close"
+  }
+ },
+ "hooks": [],
+ "scripts": {}
+}

@@ -14,7 +14,7 @@ name: Planner UI tests
 on:
   # pushes to the harness branch run it too (also registers the workflow so it can be dispatched)
   push:
-    branches: [claude/planner-uitests, claude/planner-231]
+    branches: [claude/planner-uitests, claude/planner-231, claude/planner-240]
     paths:
       - 'apps/planner/App/**'
       - 'apps/planner/UITests/**'
@@ -34,6 +34,9 @@ on:
       device:
         description: Simulator to prefer (empty = newest iPhone Pro)
         default: ''
+      look:
+        description: App look to test (2.4+), new or classic
+        default: new
       results_branch:
         description: Also push the results (no xcresult) to this branch, replacing it. Empty = artifact only
         default: planner-uitest-results
@@ -139,6 +142,7 @@ jobs:
           TEST_RUNNER_SCENARIOS: ${{ inputs.scenario || 'all' }}
           TEST_RUNNER_SERVER_BASE: http://127.0.0.1:8899/planner/testtoken/
           TEST_RUNNER_SEED_PATH: ${{ runner.temp }}/server/seed.json
+          TEST_RUNNER_CLASSIC_LOOK: ${{ inputs.look == 'classic' && '1' || '0' }}
         run: |
           xcrun simctl io "$UDID" recordVideo --codec h264 --force "$OUT/screen.mp4" > "$OUT/video.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/video.pid"

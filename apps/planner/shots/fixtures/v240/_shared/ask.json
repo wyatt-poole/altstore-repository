@@ -1,0 +1,142 @@
+{
+ "name": "ask",
+ "args": {},
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Ask Claude",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Goes to your main Claude chat. The reply shows here.",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "section",
+    "id": "s-conversation-",
+    "title": "Conversation",
+    "children": [
+     {
+      "type": "text",
+      "text": "You: Can the gym move to tonight?",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "Claude: Yes. Pull day fits at 7:00p after the lab report, and bed stays at 1:00a.",
+      "style": "caption",
+      "color": "ink"
+     },
+     {
+      "type": "text",
+      "text": "You: Do it",
+      "style": "caption",
+      "color": "mute"
+     },
+     {
+      "type": "text",
+      "text": "Claude: Done. Gym is at 7:00p; flash cards moved to 8:15p.",
+      "style": "caption",
+      "color": "ink"
+     }
+    ]
+   },
+   {
+    "type": "textfield",
+    "id": "askbox",
+    "label": "Message",
+    "value": "",
+    "placeholder": "Type your message",
+    "multiline": true,
+    "submit_label": "Send",
+    "return_submits": true,
+    "action": {
+     "op": "ask",
+     "args": {}
+    }
+   },
+   {
+    "type": "button",
+    "label": "Open the Claude chat",
+    "icon": "bubble.left",
+    "style": "secondary",
+    "full": true,
+    "action": {
+     "hook": {
+      "type": "open_url",
+      "url": "https://claude.ai/"
+     }
+    }
+   }
+  ],
+  "close": {
+   "label": "Done",
+   "accessibility_label": "Close"
+  }
+ },
+ "hooks": [],
+ "scripts": {}
+}

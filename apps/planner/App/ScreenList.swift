@@ -399,6 +399,7 @@ struct BlockRow: View {
     let block: JSON
     @EnvironmentObject private var store: ScreenStore
     @Environment(\.theme) private var theme
+    @Environment(\.newLook) private var newLook
 
     var body: some View {
         let type = block["type"].string ?? ""
@@ -411,10 +412,13 @@ struct BlockRow: View {
         let trailing = RowActions.trailing(block, synthesize: defaults)
         let menu = store.flag("row_menus") ? RowActions.menu(block, synthesize: defaults, today: store.serverToday) : []
 
+        let timeline = newLook && type == "row"
         BlockView(block: block)
             .environment(\.inListRow, true)
-            .listRowBackground(background(type: type, floating: floating))
-            .listRowInsets(floating ? EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0) : nil)
+            .listRowBackground(timeline ? AnyView(Color.clear) : AnyView(background(type: type, floating: floating)))
+            .listRowInsets(timeline ? Optional(TimelineRowView.insets)
+                           : (floating ? EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0) : nil))
+            .listRowSeparator(timeline ? .hidden : .automatic)
             .swipeActions(edge: .leading, allowsFullSwipe: true) { swipeButtons(leading, edge: "leading") }
             .swipeActions(edge: .trailing, allowsFullSwipe: true) { swipeButtons(trailing, edge: "trailing") }
             .modifier(RowContextMenu(items: menu))

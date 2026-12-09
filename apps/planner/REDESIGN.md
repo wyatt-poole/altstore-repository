@@ -1,8 +1,18 @@
-# Planner redesign (proposal, 3.0)
+# Planner redesign (built in 2.4.0)
 
-Status: proposal for approval. Mockups only (App/Mockups, Debug builds, `-mockup <screen>`), not wired
-to the server. Screenshots: `.github/workflows/planner-redesign.yml` -> branch `claude/planner-shots`,
-folder `claude_planner-redesign`.
+Status: built in 2.4.0 (App/Redesign), wired to the same server JSON as the classic look; no server
+changes. His calls (12/9): warm orange accent, Ask stays a third tab, done items folded behind "N done".
+The mockups (App/Mockups, Debug builds, `-mockup <screen>`) stay for reference.
+
+Rollback, no reinstall: Ask > gear > "Classic look", the same switch in Diagnostics and in iOS
+Settings > Planner, or `config.flags.classic_ui = true` from the server (every phone). Reinstall:
+2.3.0 stays in the SideStore source's versions list (`scripts/update_source.py` KEEP).
+
+What maps where in 2.4: card "now" = Now hero; cards with button rows (review, moved) = review cards
+under it; other cards (time-sensitive) = soft cards; "daynav" = the day capsule; banner = status pills;
+day sections = the timeline (same swipes, menus and drag); Week tab = the server's "week" screen;
+Ask tab = the "ask" screen; sheets = the server's sheets on the new surfaces (task sheets get round
+action buttons). Screenshots of sample data: `shots/fixtures/v240`.
 
 ## The problem (his words, 12/9)
 

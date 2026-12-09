@@ -1,0 +1,151 @@
+{
+ "name": "add",
+ "args": {
+  "day": "2026-12-09"
+ },
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Add tasks",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Adds to Wed, Dec 9. With a time it's pinned there; without one it goes in the first free gap it fits, else at the end, before free time.",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "textfield",
+    "id": "addname",
+    "label": "What is it?",
+    "value": "",
+    "placeholder": "e.g. Dentist friday at 3pm",
+    "submit_label": "Add",
+    "action": {
+     "op": "add_submit",
+     "args": {
+      "day": "2026-12-09",
+      "m": 30
+     }
+    }
+   },
+   {
+    "type": "hstack",
+    "id": "addday",
+    "spacing": 8,
+    "as": "inline",
+    "children": [
+     {
+      "type": "button",
+      "label": "Today",
+      "style": "primary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "2026-12-09"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Tomorrow",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "2026-12-10"
+       }
+      }
+     },
+     {
+      "type": "button",
+      "label": "Fri",
+      "style": "secondary",
+      "full": true,
+      "action": {
+       "sheet": "add",
+       "args": {
+        "day": "2026-12-11"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "text": "30 min unless you say (\"20m\", \"1h\", \"7am to 3pm\"). A time (\"3pm\", \"noon\") pins it; a day (\"tomorrow\", \"friday\") puts it there; \"daily\" or \"weekdays\" repeats it until you stop it. Return adds it.",
+    "style": "caption",
+    "color": "mute"
+   }
+  ],
+  "close": {
+   "label": "Done",
+   "accessibility_label": "Close"
+  }
+ },
+ "hooks": [],
+ "scripts": {}
+}

@@ -39,6 +39,7 @@ import XCTest
 //   OUT_DIR       where screenshots, steps.jsonl and summary.json go (default: the test's tmp dir)
 //   SERVER_BASE   e.g. http://127.0.0.1:8899/planner/testtoken/
 //   SEED_PATH     state JSON that reset_server PUTs back
+//   CLASSIC_LOOK  1 = run on the classic look (2.4+), anything else = the new look
 final class ScenarioRunner: XCTestCase {
     var app: XCUIApplication!
     var outDir: URL!
@@ -169,6 +170,8 @@ final class ScenarioRunner: XCTestCase {
                 // An empty value in the argument domain hides the saved server: first launch.
                 app.launchArguments = ["-serverURL", ""]
             }
+            // 2.4: CLASSIC_LOOK=1 runs the scenario on the classic (2.3) screens, else the new look.
+            app.launchArguments += ["-classicLook", env["CLASSIC_LOOK"] == "1" ? "YES" : "NO"]
             app.launch()
             dismissSystemAlerts()
             if step["setup"] as? Bool == true {

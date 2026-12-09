@@ -28,6 +28,7 @@ Every request from 2.3 on carries `X-App-Version: <version> (<build>)`.
 | `flags.theme_surfaces` | `true` = use the server's `bg/card/ink/mute/line` colors. Default `false`: system grouped colors (like Settings), only accents (`brick`, `green`, ...) come from `colors` |
 | `flags.row_defaults` | default `true`: task rows get built-in context menu items and a "Later" swipe (see Row) |
 | `flags.row_menus` | default `true`: long-press context menus on rows |
+| `flags.classic_ui` | 2.4: `true` shows the classic (2.3) look on every phone, whatever its own "Classic look" switch says. Default `false` |
 | `tap_debounce_ms` | default 600: the same action tapped again within this is dropped |
 | `tap_lockout_ms` | default 400: all taps are dropped this long after the home or sheet content changes |
 | `lock_while_sending` | default `true`: taps are also dropped while an action is on its way to the server |

@@ -2,8 +2,8 @@
 
     python3 server.py <fixtures dir> [port]
 
-GET /<set>/<scenario>/api/screen?name=<name> returns fixtures/<set>/<scenario>/<name>.json
-(home.json when the name has no file). POST api/action answers {} so taps do nothing.
+GET /<set>/<scenario>/api/screen?name=<name> returns fixtures/<set>/<scenario>/<name>.json,
+else fixtures/<set>/_shared/<name>.json, else home.json (scenario first, then _shared). POST api/action answers {} so taps do nothing.
 Widgets, Live Activities and notifications are switched off so no permission prompt
 covers the screen. Fixtures are made-up days rendered by the real planner_screens.py.
 """
@@ -31,8 +31,14 @@ class H(BaseHTTPRequestHandler):
             folder = os.path.join(ROOT, *parts[:-2])
             name = (parse_qs(u.query).get("name") or ["home"])[0]
             path = os.path.join(folder, name + ".json")
+            shared = os.path.join(os.path.dirname(folder), "_shared")
+            if not os.path.exists(path):
+                # a set can keep its screens once in <set>/_shared/
+                path = os.path.join(shared, name + ".json")
             if not os.path.exists(path):
                 path = os.path.join(folder, "home.json")
+            if not os.path.exists(path):
+                path = os.path.join(shared, "home.json")
             doc = json.load(open(path))
             flags = doc.setdefault("config", {}).setdefault("flags", {})
             flags.update({"widgets": False, "live_activity": False, "notifications": False, "scripts": False})

@@ -18,15 +18,20 @@ for mode in light dark; do
   sleep 5
   xcrun simctl launch "$UDID" $BID >/dev/null; sleep 10; xcrun simctl terminate "$UDID" $BID
   for set in $(ls "$FIX"); do
-    for scn in $(ls "$FIX/$set"); do
+    for scn in $(ls "$FIX/$set" | grep -v '^_'); do
       out="$OUT/${set}_${scn}_${mode}.png"
+      # optional launch arguments for the scenario (2.4: -lookTab week, -lookSheet item ...)
+      ARGS=""
+      [ -f "$FIX/$set/$scn/args.txt" ] && ARGS=$(cat "$FIX/$set/$scn/args.txt")
       for attempt in 1 2; do
         xcrun simctl terminate "$UDID" $BID 2>/dev/null
         xcrun simctl spawn "$UDID" defaults write $BID askedForNotifications -bool YES
         xcrun simctl spawn "$UDID" defaults write $BID serverURL "http://127.0.0.1:8765/$set/$scn/"
         sleep 1
-        xcrun simctl launch "$UDID" $BID >/dev/null
+        # shellcheck disable=SC2086
+        xcrun simctl launch "$UDID" $BID $ARGS >/dev/null
         sleep 14
+        case "$ARGS" in *lookSheet*|*lookScrollTo*) sleep 8 ;; esac
         xcrun simctl io "$UDID" screenshot "$out" >/dev/null
         # a blank frame compresses tiny; a real screen is well over 150 KB
         size=$(stat -f%z "$out" 2>/dev/null || echo 0)

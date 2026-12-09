@@ -1,0 +1,105 @@
+{
+ "name": "free",
+ "args": {
+  "day": "2026-12-09"
+ },
+ "config": {
+  "version": "2026-12-09.w5",
+  "kill": false,
+  "kill_message": "Planner is paused for a fix. Back soon.",
+  "refresh_s": 15,
+  "flags": {
+   "scripts": true,
+   "widgets": true,
+   "live_activity": true,
+   "notifications": true,
+   "siri": true,
+   "alarms": true
+  },
+  "colors": {
+   "bg": {
+    "light": "#e7e4df",
+    "dark": "#171513"
+   },
+   "card": {
+    "light": "#ffffff",
+    "dark": "#221f1c"
+   },
+   "card2": {
+    "light": "#f4f1ec",
+    "dark": "#2a2622"
+   },
+   "ink": {
+    "light": "#141210",
+    "dark": "#f1ede8"
+   },
+   "mute": {
+    "light": "#5f5a54",
+    "dark": "#a9a29a"
+   },
+   "line": {
+    "light": "#d6d1ca",
+    "dark": "#38332e"
+   },
+   "brick": {
+    "light": "#c4402a",
+    "dark": "#ff6f5a"
+   },
+   "green": {
+    "light": "#2f7a46",
+    "dark": "#7fc58b"
+   },
+   "accent": {
+    "light": "#a8553f",
+    "dark": "#e4927a"
+   },
+   "blue": {
+    "light": "#1f5fbf",
+    "dark": "#2f74d0"
+   },
+   "orange": {
+    "light": "#b25a00",
+    "dark": "#c86a10"
+   }
+  },
+  "labels": {
+   "offline": "Offline, retrying"
+  }
+ },
+ "screen": {
+  "title": "Free time, Wednesday",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Your buffer before bed. It shrinks first when you run late; the banner says when it's low.",
+    "style": "caption",
+    "color": "mute"
+   },
+   {
+    "type": "text",
+    "text": "Right now: 285 min",
+    "style": "headline"
+   },
+   {
+    "type": "stepper",
+    "label": "Goal (min)",
+    "value": 60,
+    "step": 15,
+    "min": 0,
+    "max": 300,
+    "action": {
+     "op": "set_goal",
+     "args": {
+      "day": "2026-12-09"
+     }
+    }
+   }
+  ],
+  "close": {
+   "label": "Done",
+   "accessibility_label": "Close"
+  }
+ },
+ "hooks": [],
+ "scripts": {}
+}

@@ -15,12 +15,71 @@ struct HomeView: View {
     @EnvironmentObject var settings: AppSettings
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store: ScreenStore
+    /// 2.4: the classic look switch (Ask > gear, Diagnostics, iOS Settings > Planner).
+    @AppStorage(Look.classicKey) private var classicLook = false
 
     init(server: URL) {
         _store = StateObject(wrappedValue: ScreenStore(base: server))
     }
 
+    /// The classic 2.3 screens: the switch is on, or the server says so (config.flags.classic_ui).
+    private var classic: Bool { Look.classic(stored: classicLook, store: store) }
+
+    /// The theme for the look on screen.
+    private var lookTheme: Theme { classic ? store.theme : store.theme.redesigned() }
+
     var body: some View {
+        Group {
+            if classic {
+                classicHome
+            } else {
+                RedesignHome()
+            }
+        }
+        .tint(lookTheme.accent)
+        .environmentObject(store)
+        .environment(\.theme, lookTheme)
+        .sheet(item: $store.sheet) { _ in
+            Group {
+                if classic {
+                    SheetView()
+                } else {
+                    LookSheetView()
+                }
+            }
+            .environmentObject(store)
+            .environment(\.theme, lookTheme)
+            .environmentObject(settings)
+            .tint(lookTheme.accent)
+        }
+        .sheet(isPresented: $store.showDebug) {
+            DebugView()
+                .environmentObject(store)
+                .environmentObject(settings)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .background(ThreeFingerPress { openDebug() })
+        .onAppear {
+            Features.shared.attach(store)
+            store.startPolling()
+        }
+        .onDisappear { store.stopPolling() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                store.startPolling()   // refreshes now, then on the server's interval
+            } else if phase == .background {
+                store.stopPolling()
+            }
+        }
+        .onChange(of: classic) { _, _ in
+            // a sheet drawn in the other look would keep its old style: close it
+            store.sheet = nil
+        }
+    }
+
+    /// The 2.3 home screen, unchanged.
+    private var classicHome: some View {
         NavigationStack {
             content
                 .navigationTitle(largeTitle ? (screen["title"].string ?? "Planner") : "")
@@ -49,36 +108,6 @@ struct HomeView: View {
                 .safeAreaInset(edge: .bottom) { floatingBar }
                 .overlay(alignment: .bottom) { ToastHost() }
                 .confirmDialog(store: store, inSheet: false)
-        }
-        .tint(store.theme.accent)
-        .environmentObject(store)
-        .environment(\.theme, store.theme)
-        .sheet(item: $store.sheet) { _ in
-            SheetView()
-                .environmentObject(store)
-                .environment(\.theme, store.theme)
-                .environmentObject(settings)
-                .tint(store.theme.accent)
-        }
-        .sheet(isPresented: $store.showDebug) {
-            DebugView()
-                .environmentObject(store)
-                .environmentObject(settings)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
-        }
-        .background(ThreeFingerPress { openDebug() })
-        .onAppear {
-            Features.shared.attach(store)
-            store.startPolling()
-        }
-        .onDisappear { store.stopPolling() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active {
-                store.startPolling()   // refreshes now, then on the server's interval
-            } else if phase == .background {
-                store.stopPolling()
-            }
         }
     }
 

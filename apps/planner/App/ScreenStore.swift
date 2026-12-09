@@ -262,10 +262,14 @@ final class ScreenStore: ObservableObject {
         }
     }
 
+    /// Told about every op just before it is sent (the new look switches to Today on show_day).
+    var willSend: (@MainActor (String) -> Void)?
+
     /// POST api/action {"op","args"} and applies whatever comes back.
     @discardableResult
     func send(op: String, args: JSON) async -> Bool {
         lastAction = "\(op) \(args.text)"
+        willSend?(op)
         let ticket = takeTicket()
         inFlight += 1
         defer {
