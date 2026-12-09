@@ -7,7 +7,7 @@
     {"do": "tap", "label": "Ask tab", "type": "button"},
     {"do": "wait", "seconds": 1.5},
     {"do": "tap", "label": "Settings", "type": "button", "in": "navbar"},
-    {"do": "wait_for", "label": "Classic look", "type": "switch", "timeout": 8},
+    {"do": "wait_for", "label": "Classic look", "type": "switch", "timeout": 8, "scroll": true},
     {"do": "wait", "seconds": 1},
     {"do": "screenshot", "name": "settings-sheet"},
     {"do": "tap", "label": "Classic look", "type": "switch"},
