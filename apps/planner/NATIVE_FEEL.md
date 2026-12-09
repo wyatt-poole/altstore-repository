@@ -138,3 +138,7 @@ Server side (planner_screens.py, sent with the same 2.2 contract, so 2.2 apps ge
 
 ### Segmented rows (2.3)
 - An hstack of 3+ buttons with no icons draws as the system segmented control (`Picker(.segmented)`) on a clear row, like Calendar's Day / Week / Month (P16). The primary button is the selected segment; picking another runs its action. With icons it keeps the 2.2 icon-over-label row.
+
+### Sheets and diagnostics (2.3)
+- With no `close.label`, a sheet's close button is the standard checkmark symbol (iOS 26+), so a task's "Mark as Done" row never sits next to a second "Done" (Toolbars HIG: prefer standard symbols; P15). A server `close.label` still shows text.
+- Diagnostics: tap the version line at the bottom of home. The 2 s title long-press only existed with a subtitle or the inline title, and the three-finger press rarely fired over the List.
