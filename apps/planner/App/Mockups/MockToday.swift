@@ -171,7 +171,7 @@ struct TodayScreen: View {
                     TodayHeader()
                     NowCard()
                     VStack(alignment: .leading, spacing: 2) {
-                        SectionLabel(text: "Later today", trailing: "4 done")
+                        SectionLabel(text: "Later today", trailing: "4 done", chevron: true)
                             .padding(.bottom, 4)
                         ForEach(Array(MockData.later.enumerated()), id: \.element.id) { i, task in
                             TimelineRow(task: task, last: i == MockData.later.count - 1)

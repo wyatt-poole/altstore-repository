@@ -44,15 +44,15 @@ struct WeekScreen: View {
                     }
                     strip
                     dayCard("Thursday", "Dec 10", [
-                        WeekItem(time: "11:00", title: "Heat transfer HW3", pill: "Moved here", tone: .accent),
+                        WeekItem(time: "11:00 AM", title: "Heat transfer HW3", pill: "Moved here", tone: .accent),
                         WeekItem(time: "All day", title: "HW9 heat transfer", pill: "Due", tone: .amber),
                     ])
                     dayCard("Friday", "Dec 11", [
-                        WeekItem(time: "12:00", title: "Whitney office hours", locked: true),
-                        WeekItem(time: "11:59", title: "HW10 + Project Part 2", pill: "Due", tone: .red),
+                        WeekItem(time: "Noon", title: "Whitney office hours", locked: true),
+                        WeekItem(time: "11:59 PM", title: "HW10 + Project Part 2", pill: "Due", tone: .red),
                     ])
                     dayCard("Sunday", "Dec 13", [
-                        WeekItem(time: "4:00", title: "Proctor shift, Coventry", locked: true),
+                        WeekItem(time: "4:00 PM", title: "Proctor shift, Coventry", locked: true),
                     ])
                     SectionLabel(text: "Next week", trailing: "Finals")
                     dayCard("Mon to Fri", "Dec 14 to 18", [
@@ -108,7 +108,7 @@ struct WeekScreen: View {
                     Text(item.time)
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(DS.ink2)
-                        .frame(width: 50, alignment: .leading)
+                        .frame(width: 66, alignment: .leading)
                     Text(item.title).font(.subheadline.weight(.medium)).foregroundStyle(DS.ink).lineLimit(1)
                     Spacer(minLength: 6)
                     if let pill = item.pill { Pill(text: pill, tone: item.tone) }
@@ -156,15 +156,15 @@ struct MockupRoot: View {
         switch screen {
         case .detail:
             TaskDetailSheet()
-                .presentationDetents([.height(470), .large])
+                .presentationDetents([.height(410), .large])
                 .modifier(SheetLook())
         case .ask:
             AskSheet()
-                .presentationDetents([.height(420), .large])
+                .presentationDetents([.height(400), .large])
                 .modifier(SheetLook())
         default:
             ReviewSheet()
-                .presentationDetents([.height(560), .large])
+                .presentationDetents([.height(500), .large])
                 .modifier(SheetLook())
         }
     }

@@ -45,9 +45,9 @@ struct TaskDetailSheet: View {
                 timeCell("End", "2:30 PM")
                 Spacer()
                 HStack(spacing: 0) {
-                    Image(systemName: "minus").frame(width: 34, height: 34)
-                    Text("25m").font(.subheadline.weight(.semibold).monospacedDigit())
-                    Image(systemName: "plus").frame(width: 34, height: 34)
+                    Image(systemName: "minus").frame(width: 32, height: 34)
+                    Text("25 min").font(.subheadline.weight(.semibold).monospacedDigit()).fixedSize()
+                    Image(systemName: "plus").frame(width: 32, height: 34)
                 }
                 .font(.footnote.weight(.bold))
                 .foregroundStyle(DS.ink)
@@ -107,9 +107,9 @@ struct AskSheet: View {
 
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
-                    chip("I'm running late", "clock")
+                    chip("Running late", "clock")
                     chip("What's next?", "arrow.forward")
-                    chip("Plan tomorrow", "calendar")
+                    chip("Tomorrow", "calendar")
                 }
             }
             .scrollIndicators(.hidden)
@@ -199,11 +199,11 @@ struct Suggestion: Identifiable {
 struct ReviewSheet: View {
     let items: [Suggestion] = [
         Suggestion(icon: "scissors", title: "Trim free time", from: "4 h 50", to: "4 h 35",
-                   why: "Covers the 15 min you're behind"),
+                   why: "Covers the 15 min"),
         Suggestion(icon: "arrow.down", title: "Heat transfer HW3", from: "4:20", to: "Thu 11:00 AM",
-                   why: "No due date, ME4555 comes first"),
+                   why: "No due date; ME4555 first"),
         Suggestion(icon: "questionmark", title: "Pull day or study?", from: nil, to: "5:30 PM",
-                   why: "Pick one, the evening follows", needsInput: true),
+                   why: "Pick one, the rest follows", needsInput: true),
     ]
 
     var body: some View {
@@ -250,7 +250,7 @@ struct ReviewSheet: View {
                     Text(s.to).foregroundStyle(DS.ink)
                 }
                 .font(.footnote.weight(.medium).monospacedDigit())
-                Text(s.why).font(.footnote).foregroundStyle(DS.ink2).lineLimit(1)
+                Text(s.why).font(.footnote).foregroundStyle(DS.ink2).lineLimit(2)
             }
             Spacer(minLength: 4)
             if s.needsInput {

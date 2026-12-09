@@ -150,13 +150,18 @@ struct CapsuleButton: View {
 struct SectionLabel: View {
     var text: String
     var trailing: String? = nil
+    var chevron = false
 
     var body: some View {
         HStack {
             Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(DS.ink2)
             Spacer()
             if let trailing {
-                Text(trailing).font(.subheadline).foregroundStyle(DS.ink3)
+                HStack(spacing: 3) {
+                    Text(trailing).font(.subheadline)
+                    if chevron { Image(systemName: "chevron.right").font(.caption.weight(.semibold)) }
+                }
+                .foregroundStyle(DS.ink3)
             }
         }
         .padding(.horizontal, 4)
@@ -207,7 +212,7 @@ struct FloatingTabBar: View {
     private func item(_ tab: MockTab, _ icon: String, _ title: String) -> some View {
         let on = tab == selected
         return VStack(spacing: 2) {
-            Image(systemName: on ? icon + (icon == "sparkles" ? "" : ".fill") : icon)
+            Image(systemName: on && icon == "sun.max" ? "sun.max.fill" : icon)
                 .font(.system(size: 18, weight: on ? .semibold : .regular))
             Text(title).font(.system(size: 10, weight: .medium))
         }
@@ -228,12 +233,16 @@ struct BottomChrome: View {
             FloatingTabBar(selected: selected)
         }
         .padding(.horizontal, 20)
-        .padding(.top, 28)
+        .padding(.top, 36)
         .padding(.bottom, 4)
         .background(
-            LinearGradient(colors: [DS.bg.opacity(0), DS.bg.opacity(0.92), DS.bg],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            // Short fade, then solid page color, so rows never show between the two bars.
+            VStack(spacing: 0) {
+                LinearGradient(colors: [DS.bg.opacity(0), DS.bg], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 36)
+                DS.bg
+            }
+            .ignoresSafeArea()
         )
     }
 }
