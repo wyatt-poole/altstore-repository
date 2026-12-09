@@ -47,6 +47,7 @@ final class ScenarioRunner: XCTestCase {
     var shot = 0
     var current = ""
     var failures: [String] = []
+    var screenRect = CGRect.zero     // the app window, looked up once
 
     let env = ProcessInfo.processInfo.environment
     var serverBase: String { env["SERVER_BASE"] ?? "http://127.0.0.1:8899/planner/testtoken/" }
@@ -389,8 +390,8 @@ final class ScenarioRunner: XCTestCase {
         guard el.exists else { return false }
         let f = el.frame
         guard !f.isEmpty, f.width > 1, f.height > 1 else { return false }
-        let screen = app.windows.firstMatch.frame
-        return screen.contains(CGPoint(x: f.midX, y: f.midY))
+        if screenRect == .zero { screenRect = app.windows.firstMatch.frame }
+        return screenRect.contains(CGPoint(x: f.midX, y: f.midY))
     }
 
     func describe(_ el: XCUIElement) -> String {
