@@ -25,8 +25,13 @@ struct RedesignHome: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             // each tab leaves room for the floating bars itself (LookChrome.height)
             .environment(\.lookChromeHeight, keyboardUp ? 0 : (tab == .ask ? LookChrome.ask : LookChrome.full))
-            if !keyboardUp {
-                LookBottomChrome(tab: $tab)
+            // The toast (Undo) sits right on top of the bars, whatever their height, so the
+            // add bar never covers it.
+            VStack(spacing: 0) {
+                ToastHost()
+                if !keyboardUp {
+                    LookBottomChrome(tab: $tab)
+                }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
@@ -36,9 +41,6 @@ struct RedesignHome: View {
             keyboardUp = false
         }
         .background(theme.bg.ignoresSafeArea())
-        .overlay(alignment: .bottom) {
-            ToastHost().padding(.bottom, keyboardUp ? 8 : (tab == .ask ? 170 : 136))
-        }
         .confirmDialog(store: store, inSheet: false)
         .onAppear {
             // Opening a day from the week (show_day) brings Today back to the front.
