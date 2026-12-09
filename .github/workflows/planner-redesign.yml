@@ -66,11 +66,11 @@ jobs:
           OUT="$RUNNER_TEMP/shots"; mkdir -p "$OUT"
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Planner.app
           xcrun simctl status_bar "$UDID" override --time "2:05" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-          xcrun simctl launch "$UDID" $BID -mockup today >/dev/null; sleep 20; xcrun simctl terminate "$UDID" $BID
+          xcrun simctl launch "$UDID" $BID -mockup today >/dev/null; sleep 20; xcrun simctl terminate "$UDID" $BID || true
           for mode in light dark; do
             xcrun simctl ui "$UDID" appearance $mode
             for scr in today detail ask review week; do
-              xcrun simctl terminate "$UDID" $BID 2>/dev/null
+              xcrun simctl terminate "$UDID" $BID 2>/dev/null || true
               xcrun simctl launch "$UDID" $BID -mockup $scr >/dev/null
               sleep 10
               xcrun simctl io "$UDID" screenshot "$OUT/${scr}_${mode}.png" >/dev/null && echo "shot ${scr}_${mode}"
