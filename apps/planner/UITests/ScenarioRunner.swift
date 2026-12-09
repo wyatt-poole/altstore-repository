@@ -358,6 +358,12 @@ final class ScenarioRunner: XCTestCase {
             let n = found.count
             if n > 0 && (index >= 0 ? n > index : n >= -index) {
                 let el = found[index >= 0 ? index : n + index]
+                // list rows must sit clear of the top and bottom bars, or the tap lands on a bar
+                if step["row"] != nil && onScreen(el) && mayScroll && scrolls < 8 {
+                    let y = el.frame.midY, h = screenRect.height
+                    if y > h * 0.82 { scrollArea().swipeUp(velocity: .slow); scrolls += 1; continue }
+                    if y < h * 0.16 { scrollArea().swipeDown(velocity: .slow); scrolls += 1; continue }
+                }
                 if onScreen(el) { return el }
                 // found but off screen: scroll toward it
                 if mayScroll && scrolls < 8 {
