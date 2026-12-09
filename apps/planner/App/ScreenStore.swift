@@ -416,7 +416,8 @@ final class ScreenStore: ObservableObject {
                    icon: String? = nil, seconds: Double? = nil) {
         guard !text.isEmpty else { return }
         let new = ToastState(text: text, actionLabel: actionLabel, action: action, icon: icon)
-        let wait = max(1.5, seconds ?? (actionLabel == nil ? 3 : 5))
+        // toasts with Undo stay long enough to actually reach the button
+        let wait = max(1.5, seconds ?? (actionLabel == nil ? 3 : 10))
         withAnimation { toast = new }
         UIAccessibility.post(notification: .announcement, argument: text)
         Task { [weak self] in
