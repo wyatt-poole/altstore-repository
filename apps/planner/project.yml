@@ -49,7 +49,30 @@ targets:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
 
+  # UI tests: runs the scenario JSON files in UITests/scenarios against the app in the
+  # Simulator (CI: .github/workflows/planner-uitest.yml). Not part of the IPA build.
+  PlannerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wyattpoole.planner.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Planner
+    dependencies:
+      - target: Planner
+
 schemes:
+  PlannerUITests:
+    build:
+      targets:
+        Planner: all
+        PlannerUITests: [test]
+    test:
+      targets:
+        - PlannerUITests
   Planner:
     build:
       targets:
