@@ -1,0 +1,174 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Planner.xcodeproj -scheme PlannerUITests -destination id=C15FAC2A-CB46-4F16-B882-3970BD44CFAD -derivedDataPath build -resultBundlePath /Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+2026-12-09 23:45:02.597334+0000 PlannerUITests-Runner[21159:61064] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-09 23:45:02.612789+0000 PlannerUITests-Runner[21159:61064] [Default] Running tests...
+2026-12-09 23:45:02.695338+0000 PlannerUITests-Runner[21159:61673] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-09 23:45:02.738128+0000 PlannerUITests-Runner[21159:61672] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-09 23:45:36.946.
+Test Suite 'PlannerUITests.xctest' started at 2026-12-09 23:45:36.950.
+Test Suite 'ScenarioRunner' started at 2026-12-09 23:45:36.951.
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' started.
+    t =     0.00s Start Test at 2026-12-09 23:45:36.954
+    t =     0.67s Set Up
+2026-12-09 23:45:39.425363+0000 PlannerUITests-Runner[21159:61679] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:45:39.425980+0000 PlannerUITests-Runner[21159:61679] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     2.51s Checking existence of `Alert (First Match)`
+    t =     3.76s Terminate com.wyattpoole.planner:0
+    t =     3.77s Open com.wyattpoole.planner
+    t =     3.77s     Launch com.wyattpoole.planner
+    t =    27.31s         Setting up automation session
+    t =    36.13s         Wait for com.wyattpoole.planner to idle
+    t =    38.78s Checking existence of `Alert (First Match)`
+    t =    39.33s Open com.wyattpoole.planner with URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =    39.33s     Launch com.wyattpoole.planner
+    t =    42.08s         Setting up automation session
+    t =    49.73s         Wait for com.wyattpoole.planner to idle
+    t =    52.46s Checking existence of `"Open your setup link" StaticText`
+    t =    52.98s Checking existence of `"Open your setup link" StaticText`
+    t =    53.35s Checking existence of `"Open your setup link" StaticText`
+    t =    53.70s Checking existence of `"Open your setup link" StaticText`
+    t =    54.05s Checking existence of `"Open your setup link" StaticText`
+    t =    54.40s Checking existence of `"Open your setup link" StaticText`
+    t =    54.74s Checking existence of `"Open your setup link" StaticText`
+    t =    55.08s Checking existence of `"Open your setup link" StaticText`
+    t =    55.41s Checking existence of `"Open your setup link" StaticText`
+    t =    55.75s Checking existence of `"Open your setup link" StaticText`
+    t =    56.11s Checking existence of `"Open your setup link" StaticText`
+    t =    56.45s Checking existence of `"Open your setup link" StaticText`
+    t =    56.80s Checking existence of `"Open your setup link" StaticText`
+    t =    57.14s Checking existence of `"Open your setup link" StaticText`
+    t =    57.48s Checking existence of `"Open your setup link" StaticText`
+    t =    57.83s Checking existence of `"Open your setup link" StaticText`
+    t =    58.17s Checking existence of `"Open your setup link" StaticText`
+    t =    58.51s Checking existence of `"Open your setup link" StaticText`
+    t =    58.55s Opening default application for URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =    58.74s     Wait for com.wyattpoole.planner to idle
+    t =    85.45s Waiting 4.0s for "Open" Button to exist
+    t =    86.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =    86.53s         Checking existence of `"Open" Button`
+    t =    90.42s         Capturing element debug description
+    t =    90.63s     Checking existence of `"Open" Button`
+    t =    91.98s Collecting debug information to assist test failure triage
+    t =    91.98s     Requesting snapshot of accessibility hierarchy for app with pid 4097
+    t =    93.37s Wait for com.wyattpoole.planner to become Running Foreground
+    t =    93.38s Checking existence of `"Open your setup link" StaticText`
+    t =    95.82s Checking existence of `Alert (First Match)`
+    t =    96.07s Checking existence of `"Allow" Button`
+    t =    96.81s Tap "Allow" Button
+    t =    96.81s     Wait for com.apple.springboard to idle
+    t =    96.91s     Find the "Allow" Button
+    t =    97.43s     Check for interrupting elements affecting "Allow" Button
+    t =    98.34s     Synthesize event
+    t =    98.84s     Wait for com.apple.springboard to idle
+    t =    99.39s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Read chapter 7"'
+    t =   108.06s Checking existence of `Any (Element at index 0)`
+    t =   111.01s Checking existence of `Any (Element at index 1)`
+    t =   112.75s Checking existence of `Any (Element at index 0)`
+    t =   113.11s Find the Any (Element at index 0)
+    t =   113.96s Find the Window (First Match)
+    t =   114.01s Checking existence of `Any (Element at index 1)`
+    t =   114.84s Find the Any (Element at index 1)
+    t =   115.26s Checking existence of `Alert (First Match)`
+    t =   115.76s Get all elements bound by index for: Elements matching predicate 'label == "Today tab"'
+    t =   116.17s Checking existence of `Button (Element at index 0)`
+    t =   116.60s Checking existence of `Button (Element at index 0)`
+    t =   116.93s Find the Button (Element at index 0)
+    t =   117.26s Checking existence of `Alert (First Match)`
+    t =   117.76s Get all elements bound by index for: Elements matching predicate 'label == "Ask tab"'
+    t =   118.19s Checking existence of `Button (Element at index 0)`
+    t =   118.45s Checking existence of `Button (Element at index 0)`
+    t =   118.74s Find the Button (Element at index 0)
+    t =   119.55s Checking existence of `"Ask tab" Button`
+    t =   119.95s Find the "Ask tab" Button
+    t =   120.48s Find the "Ask tab" Button
+    t =   121.34s Find the "Ask tab" Button
+    t =   121.74s Find the "Ask tab" Button
+    t =   123.28s Tap "Ask tab" Button[0.50, 0.50]
+    t =   123.28s     Wait for com.wyattpoole.planner to idle
+    t =   123.32s     Find the "Ask tab" Button
+    t =   123.80s     Check for interrupting elements affecting "Ask tab" Button
+    t =   125.82s     Synthesize event
+    t =   125.82s         Find the "Ask tab" Button
+    t =   127.44s         Find the "Ask tab" Button
+    t =   128.71s         Find the "Ask tab" Button
+    t =   131.09s     Wait for com.wyattpoole.planner to idle
+    t =   137.05s Checking existence of `Alert (First Match)`
+    t =   139.47s Checking existence of `Alert (First Match)`
+    t =   139.73s Get all elements bound by index for: Elements matching predicate 'label == "Settings"'
+    t =   140.21s Checking existence of `Button (Element at index 0)`
+    t =   140.89s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =   141.31s Checking existence of `NavigationBar (Element at index 0)`
+    t =   141.51s Find the NavigationBar (Element at index 0)
+    t =   141.62s Get all elements bound by index for: Descendants matching type Toolbar
+    t =   141.91s Find the Button (Element at index 0)
+    t =   142.07s Checking existence of `"gearshape" Button`
+    t =   142.31s Find the "gearshape" Button
+    t =   142.62s Checking existence of `"gearshape" Button`
+    t =   142.87s Find the "gearshape" Button
+    t =   144.01s Find the "gearshape" Button
+    t =   147.29s Find the "gearshape" Button
+    t =   147.53s Find the "gearshape" Button
+    t =   147.65s Tap "gearshape" Button[0.50, 0.50]
+    t =   147.65s     Wait for com.wyattpoole.planner to idle
+    t =   147.66s     Find the "gearshape" Button
+    t =   147.77s     Check for interrupting elements affecting "gearshape" Button
+    t =   147.87s     Synthesize event
+    t =   147.88s         Find the "gearshape" Button
+    t =   148.04s         Find the "gearshape" Button
+    t =   148.19s         Find the "gearshape" Button
+    t =   148.63s     Wait for com.wyattpoole.planner to idle
+    t =   164.72s Checking existence of `Alert (First Match)`
+    t =   166.25s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   167.74s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   168.60s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   169.31s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   169.95s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   170.75s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   172.23s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   173.18s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   174.26s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   174.96s Checking existence of `CollectionView (Element at index 0)`
+    t =   175.79s Checking existence of `CollectionView (Element at index 0)`
+    t =   176.93s Find the CollectionView (Element at index 0)
+    t =   178.22s Swipe up CollectionView at {{0.0, 410.0}, {402.0, 464.0}}
+    t =   178.22s     Wait for com.wyattpoole.planner to idle
+    t =   178.24s     Find the CollectionView at {{0.0, 410.0}, {402.0, 464.0}}
+    t =   178.78s     Check for interrupting elements affecting CollectionView
+    t =   180.28s     Synthesize event
+    t =   182.00s     Wait for com.wyattpoole.planner to idle
+    t =   195.64s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   197.09s Checking existence of `Switch (Element at index 0)`
+    t =   197.68s Checking existence of `Switch (Element at index 0)`
+    t =   198.11s Find the Switch (Element at index 0)
+    t =   199.00s Checking existence of `"Classic look" Switch`
+    t =   199.44s Find the "Classic look" Switch
+    t =   200.38s Find the "Classic look" Switch
+    t =   202.32s Find the "Classic look" Switch
+    t =   203.23s Checking existence of `Alert (First Match)`
+    t =   205.21s Checking existence of `Alert (First Match)`
+/Users/runner/work/altstore-repository/altstore-repository/app/apps/planner/UITests/ScenarioRunner.swift:487: error: -[PlannerUITests.ScenarioRunner testScenarios] : Failed to get screenshot: Timed out while requesting screenshot.
+    t =   364.77s Tear Down
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' failed (376.264 seconds).
+Test Suite 'ScenarioRunner' failed at 2026-12-09 23:51:53.217.
+	 Executed 1 test, with 1 failure (0 unexpected) in 376.264 (376.266) seconds
+Test Suite 'PlannerUITests.xctest' failed at 2026-12-09 23:51:53.220.
+	 Executed 1 test, with 1 failure (0 unexpected) in 376.264 (376.270) seconds
+Test Suite 'All tests' failed at 2026-12-09 23:51:53.221.
+	 Executed 1 test, with 1 failure (0 unexpected) in 376.264 (376.275) seconds
+2026-12-09 18:54:38.332 xcodebuild[19396:56680] [MT] IDETestOperationsObserverDebug: 620.240 elapsed -- Testing started completed.
+2026-12-09 18:54:38.332 xcodebuild[19396:56680] [MT] IDETestOperationsObserverDebug: 0.056 sec, +0.056 sec -- start
+2026-12-09 18:54:38.332 xcodebuild[19396:56680] [MT] IDETestOperationsObserverDebug: 620.240 sec, +620.184 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+Failing tests:
+	ScenarioRunner.testScenarios()
+
+** TEST EXECUTE FAILED **
+
+Testing started

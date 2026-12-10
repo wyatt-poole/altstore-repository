@@ -1,0 +1,338 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Planner.xcodeproj -scheme PlannerUITests -destination id=C15FAC2A-CB46-4F16-B882-3970BD44CFAD -derivedDataPath build -resultBundlePath /Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+2026-12-09 23:55:20.371343+0000 PlannerUITests-Runner[33471:94459] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-09 23:55:20.387904+0000 PlannerUITests-Runner[33471:94459] [Default] Running tests...
+2026-12-09 23:55:20.484557+0000 PlannerUITests-Runner[33471:94766] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2026-12-09 23:55:42.658026+0000 PlannerUITests-Runner[33471:94459] [General] CA Telemetry timedout after 20 seconds due to app launch has not reached all responsive milestones
+2026-12-09 23:55:42.658374+0000 PlannerUITests-Runner[33471:94752] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-12-09 23:55:44.453.
+Test Suite 'PlannerUITests.xctest' started at 2026-12-09 23:55:44.456.
+Test Suite 'ScenarioRunner' started at 2026-12-09 23:55:44.463.
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' started.
+    t =     0.00s Start Test at 2026-12-09 23:55:44.468
+    t =     0.05s Set Up
+2026-12-09 23:55:45.181920+0000 PlannerUITests-Runner[33471:97282] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-09 23:55:45.182579+0000 PlannerUITests-Runner[33471:97282] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =     0.73s Checking existence of `Alert (First Match)`
+    t =     2.44s Terminate com.wyattpoole.planner:0
+    t =     2.44s Open com.wyattpoole.planner
+    t =     2.45s     Launch com.wyattpoole.planner
+    t =    14.31s         Setting up automation session
+    t =    20.27s         Wait for com.wyattpoole.planner to idle
+    t =    29.01s Checking existence of `Alert (First Match)`
+    t =    29.96s Open com.wyattpoole.planner with URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =    29.96s     Launch com.wyattpoole.planner
+    t =    34.40s         Setting up automation session
+    t =    44.77s         Wait for com.wyattpoole.planner to idle
+    t =    52.79s Checking existence of `"Open your setup link" StaticText`
+    t =    54.97s Checking existence of `Alert (First Match)`
+    t =    56.38s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Read chapter 7"'
+    t =    57.36s Checking existence of `Any (Element at index 0)`
+    t =    58.86s Checking existence of `Any (Element at index 1)`
+    t =    60.02s Checking existence of `Any (Element at index 0)`
+    t =    60.32s Find the Any (Element at index 0)
+    t =    60.63s Find the Window (First Match)
+    t =    60.87s Checking existence of `Any (Element at index 1)`
+    t =    61.11s Find the Any (Element at index 1)
+    t =    61.45s Checking existence of `Alert (First Match)`
+    t =    62.23s Get all elements bound by index for: Elements matching predicate 'label == "Today tab"'
+    t =    62.43s Checking existence of `Button (Element at index 0)`
+    t =    62.60s Checking existence of `Button (Element at index 0)`
+    t =    62.86s Find the Button (Element at index 0)
+    t =    63.11s Checking existence of `Alert (First Match)`
+    t =    63.73s Get all elements bound by index for: Elements matching predicate 'label == "Ask tab"'
+    t =    63.94s Checking existence of `Button (Element at index 0)`
+    t =    64.18s Checking existence of `Button (Element at index 0)`
+    t =    64.53s Find the Button (Element at index 0)
+    t =    64.82s Checking existence of `"Ask tab" Button`
+    t =    65.10s Find the "Ask tab" Button
+    t =    65.40s Find the "Ask tab" Button
+    t =    65.68s Find the "Ask tab" Button
+    t =    66.10s Find the "Ask tab" Button
+    t =    66.35s Tap "Ask tab" Button[0.50, 0.50]
+    t =    66.35s     Wait for com.wyattpoole.planner to idle
+    t =    66.37s     Find the "Ask tab" Button
+    t =    66.65s     Check for interrupting elements affecting "Ask tab" Button
+    t =    66.87s     Synthesize event
+    t =    66.87s         Find the "Ask tab" Button
+    t =    67.17s         Find the "Ask tab" Button
+    t =    67.52s         Find the "Ask tab" Button
+    t =    68.35s     Wait for com.wyattpoole.planner to idle
+    t =    70.66s Checking existence of `Alert (First Match)`
+    t =    73.26s Checking existence of `Alert (First Match)`
+    t =    74.16s Get all elements bound by index for: Elements matching predicate 'label == "Settings"'
+    t =    74.55s Checking existence of `Button (Element at index 0)`
+    t =    74.71s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    74.79s Checking existence of `NavigationBar (Element at index 0)`
+    t =    74.88s Find the NavigationBar (Element at index 0)
+    t =    75.16s Get all elements bound by index for: Descendants matching type Toolbar
+    t =    75.26s Find the Button (Element at index 0)
+    t =    75.39s Checking existence of `"gearshape" Button`
+    t =    75.84s Find the "gearshape" Button
+    t =    76.07s Checking existence of `"gearshape" Button`
+    t =    76.19s Find the "gearshape" Button
+    t =    76.41s Find the "gearshape" Button
+    t =    76.60s Find the "gearshape" Button
+    t =    76.71s Find the "gearshape" Button
+    t =    76.84s Tap "gearshape" Button[0.50, 0.50]
+    t =    76.84s     Wait for com.wyattpoole.planner to idle
+    t =    76.85s     Find the "gearshape" Button
+    t =    76.98s     Check for interrupting elements affecting "gearshape" Button
+    t =    77.10s     Synthesize event
+    t =    77.10s         Find the "gearshape" Button
+    t =    77.35s         Find the "gearshape" Button
+    t =    77.52s         Find the "gearshape" Button
+    t =    77.97s     Wait for com.wyattpoole.planner to idle
+    t =    79.99s Checking existence of `Alert (First Match)`
+    t =    81.18s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =    82.15s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =    83.96s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =    86.98s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =    87.94s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =    90.01s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    91.88s Checking existence of `CollectionView (Element at index 0)`
+    t =    93.21s Checking existence of `CollectionView (Element at index 0)`
+    t =    94.07s Find the CollectionView (Element at index 0)
+    t =    95.31s Swipe up CollectionView at {{0.0, 410.0}, {402.0, 464.0}}
+    t =    95.31s     Wait for com.wyattpoole.planner to idle
+    t =    95.33s     Find the CollectionView at {{0.0, 410.0}, {402.0, 464.0}}
+    t =    96.20s     Check for interrupting elements affecting CollectionView
+    t =    96.97s     Synthesize event
+    t =    98.86s     Wait for com.wyattpoole.planner to idle
+    t =    99.39s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   100.60s Checking existence of `Switch (Element at index 0)`
+    t =   101.41s Checking existence of `Switch (Element at index 0)`
+    t =   101.99s Find the Switch (Element at index 0)
+    t =   103.12s Checking existence of `"Classic look" Switch`
+    t =   103.47s Find the "Classic look" Switch
+    t =   104.06s Find the "Classic look" Switch
+    t =   104.96s Find the "Classic look" Switch
+    t =   105.66s Checking existence of `Alert (First Match)`
+    t =   107.77s Checking existence of `Alert (First Match)`
+    t =   109.59s Added attachment named 'j_classic_switch/01-settings-sheet.png'
+    t =   109.60s Checking existence of `Alert (First Match)`
+    t =   110.55s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   111.24s Checking existence of `Switch (Element at index 0)`
+    t =   111.89s Checking existence of `Switch (Element at index 0)`
+    t =   112.30s Find the Switch (Element at index 0)
+    t =   113.02s Checking existence of `"Classic look" Switch`
+    t =   113.83s Find the "Classic look" Switch
+    t =   114.46s Find the "Classic look" Switch
+    t =   115.63s Find the "Classic look" Switch
+    t =   116.43s Find the "Classic look" Switch
+    t =   116.90s Checking existence of `Switch (First Match)`
+    t =   117.92s Tap Switch (First Match)
+    t =   117.92s     Wait for com.wyattpoole.planner to idle
+    t =   118.17s     Find the Switch (First Match)
+    t =   119.65s     Check for interrupting elements affecting "0" Switch
+    t =   121.28s     Synthesize event
+    t =   121.80s     Wait for com.wyattpoole.planner to idle
+    t =   124.55s Checking existence of `Alert (First Match)`
+    t =   126.92s Checking existence of `Alert (First Match)`
+    t =   129.64s Checking existence of `Alert (First Match)`
+    t =   130.19s Get all elements bound by index for: Elements matching predicate 'label == "Today tab"'
+    t =   130.50s Checking existence of `Alert (First Match)`
+    t =   131.13s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Later today"'
+    t =   131.76s Checking existence of `Alert (First Match)`
+    t =   132.42s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   133.28s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   133.81s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   134.33s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   134.85s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   135.34s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   135.95s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   136.72s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   137.22s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   137.73s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   138.29s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   138.82s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   139.41s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   140.00s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   140.50s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   141.00s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   141.49s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   142.02s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   142.59s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   143.11s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   143.65s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   144.16s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   144.72s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   145.23s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   145.79s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   146.33s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   146.87s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   147.37s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   148.01s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   148.42s Checking existence of `CollectionView (Element at index 0)`
+    t =   149.54s Checking existence of `CollectionView (Element at index 0)`
+    t =   150.20s Find the CollectionView (Element at index 0)
+    t =   150.79s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   150.79s     Wait for com.wyattpoole.planner to idle
+    t =   150.81s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   151.05s     Check for interrupting elements affecting CollectionView
+    t =   151.37s     Synthesize event
+    t =   152.22s     Wait for com.wyattpoole.planner to idle
+    t =   154.16s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   154.69s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   154.96s Checking existence of `CollectionView (Element at index 0)`
+    t =   155.36s Checking existence of `CollectionView (Element at index 0)`
+    t =   155.80s Find the CollectionView (Element at index 0)
+    t =   156.14s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   156.14s     Wait for com.wyattpoole.planner to idle
+    t =   156.16s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   156.46s     Check for interrupting elements affecting CollectionView
+    t =   156.72s     Synthesize event
+    t =   157.42s     Wait for com.wyattpoole.planner to idle
+    t =   159.51s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Biology flash cards"'
+    t =   160.29s Checking existence of `Button (Element at index 0)`
+    t =   161.45s Checking existence of `Button (Element at index 0)`
+    t =   161.74s Find the Button (Element at index 0)
+    t =   162.06s Checking existence of `"11:15, Biology flash cards, 20 min · 20 cards, then stop" Button`
+    t =   162.46s Find the "11:15, Biology flash cards, 20 min · 20 cards, then stop" Button
+    t =   163.65s Find the "11:15, Biology flash cards, 20 min · 20 cards, then stop" Button
+    t =   164.47s Checking existence of `"11:15, Biology flash cards, 20 min · 20 cards, then stop" Button`
+    t =   165.09s Find the "11:15, Biology flash cards, 20 min · 20 cards, then stop" Button
+    t =   165.53s Find the "11:15, Biology flash cards, 20 min · 20 cards, then stop" Button
+    t =   165.83s Find the "11:15, Biology flash cards, 20 min · 20 cards, then stop" Button
+    t =   166.21s Checking existence of `Alert (First Match)`
+    t =   167.66s Added attachment named 'j_classic_switch/02-classic-home.png'
+    t =   167.66s Checking existence of `Alert (First Match)`
+    t =   168.83s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   169.05s Checking existence of `CollectionView (Element at index 0)`
+    t =   169.32s Checking existence of `CollectionView (Element at index 0)`
+    t =   169.59s Find the CollectionView (Element at index 0)
+    t =   169.93s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   169.94s     Wait for com.wyattpoole.planner to idle
+    t =   169.95s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   170.25s     Check for interrupting elements affecting CollectionView
+    t =   170.60s     Synthesize event
+    t =   171.31s     Wait for com.wyattpoole.planner to idle
+    t =   171.82s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   172.33s Checking existence of `CollectionView (Element at index 0)`
+    t =   172.90s Checking existence of `CollectionView (Element at index 0)`
+    t =   173.36s Find the CollectionView (Element at index 0)
+    t =   173.64s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   173.64s     Wait for com.wyattpoole.planner to idle
+    t =   173.66s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   173.91s     Check for interrupting elements affecting CollectionView
+    t =   174.25s     Synthesize event
+    t =   174.87s     Wait for com.wyattpoole.planner to idle
+    t =   175.40s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   175.90s Checking existence of `CollectionView (Element at index 0)`
+    t =   176.48s Checking existence of `CollectionView (Element at index 0)`
+    t =   176.92s Find the CollectionView (Element at index 0)
+    t =   177.38s Swipe up CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   177.38s     Wait for com.wyattpoole.planner to idle
+    t =   177.39s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   177.65s     Check for interrupting elements affecting CollectionView
+    t =   177.91s     Synthesize event
+    t =   178.51s     Wait for com.wyattpoole.planner to idle
+    t =   179.83s Checking existence of `Alert (First Match)`
+    t =   181.56s Checking existence of `Alert (First Match)`
+    t =   182.32s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "App version"'
+    t =   187.26s Checking existence of `Button (Element at index 0)`
+    t =   187.55s Checking existence of `Button (Element at index 0)`
+    t =   187.90s Find the Button (Element at index 0)
+    t =   188.20s Checking existence of `"App version 2.4.0, build 1" Button`
+    t =   188.46s Find the "App version 2.4.0, build 1" Button
+    t =   188.77s Find the "App version 2.4.0, build 1" Button
+    t =   189.14s Find the "App version 2.4.0, build 1" Button
+    t =   189.45s Find the "App version 2.4.0, build 1" Button
+    t =   189.72s Tap "App version 2.4.0, build 1" Button[0.50, 0.50]
+    t =   189.72s     Wait for com.wyattpoole.planner to idle
+    t =   189.74s     Find the "App version 2.4.0, build 1" Button
+    t =   190.04s     Check for interrupting elements affecting "App version 2.4.0, build 1" Button
+    t =   190.31s     Synthesize event
+    t =   190.31s         Find the "App version 2.4.0, build 1" Button
+    t =   190.59s         Find the "App version 2.4.0, build 1" Button
+    t =   190.89s         Find the "App version 2.4.0, build 1" Button
+    t =   191.51s     Wait for com.wyattpoole.planner to idle
+    t =   194.06s Checking existence of `Alert (First Match)`
+    t =   197.75s Checking existence of `Alert (First Match)`
+    t =   198.81s Added attachment named 'j_classic_switch/03-after-version-tap.png'
+    t =   198.82s Checking existence of `Alert (First Match)`
+    t =   199.45s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   200.22s Checking existence of `Switch (Element at index 0)`
+    t =   201.05s Checking existence of `Switch (Element at index 0)`
+    t =   201.71s Find the Switch (Element at index 0)
+    t =   202.41s Checking existence of `Alert (First Match)`
+    t =   203.97s Checking existence of `Alert (First Match)`
+    t =   205.10s Added attachment named 'j_classic_switch/04-diagnostics.png'
+    t =   205.11s Checking existence of `Alert (First Match)`
+    t =   205.81s Get all elements bound by index for: Elements matching predicate 'label == "Classic look"'
+    t =   206.37s Checking existence of `Switch (Element at index 0)`
+    t =   206.94s Checking existence of `Switch (Element at index 0)`
+    t =   207.38s Find the Switch (Element at index 0)
+    t =   207.97s Checking existence of `"Classic look" Switch`
+    t =   208.46s Find the "Classic look" Switch
+    t =   209.07s Find the "Classic look" Switch
+    t =   209.51s Find the "Classic look" Switch
+    t =   210.09s Find the "Classic look" Switch
+    t =   210.55s Checking existence of `Switch (First Match)`
+    t =   212.70s Tap Switch (First Match)
+    t =   212.70s     Wait for com.wyattpoole.planner to idle
+    t =   213.68s     Find the Switch (First Match)
+    t =   216.36s     Check for interrupting elements affecting "1" Switch
+    t =   216.95s     Synthesize event
+    t =   217.31s     Wait for com.wyattpoole.planner to idle
+    t =   219.84s Checking existence of `Alert (First Match)`
+    t =   221.83s Checking existence of `Alert (First Match)`
+    t =   222.45s Get all elements bound by index for: Elements matching predicate 'label == "Done"'
+    t =   222.89s Checking existence of `Button (Element at index 0)`
+    t =   223.43s Checking existence of `Button (Element at index 1)`
+    t =   224.03s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =   224.47s Checking existence of `NavigationBar (Element at index 0)`
+    t =   224.97s Checking existence of `NavigationBar (Element at index 1)`
+    t =   225.30s Find the NavigationBar (Element at index 0)
+    t =   225.88s Find the NavigationBar (Element at index 1)
+    t =   226.83s Get all elements bound by index for: Descendants matching type Toolbar
+    t =   227.62s Find the Button (Element at index 0)
+    t =   228.52s Find the Button (Element at index 1)
+    t =   229.68s Checking existence of `"Done" Button`
+    t =   230.38s Find the "Done" Button
+    t =   230.80s Checking existence of `"Done" Button`
+    t =   231.14s Find the "Done" Button
+    t =   231.77s Find the "Done" Button
+    t =   232.35s Find the "Done" Button
+    t =   232.85s Find the "Done" Button
+    t =   233.33s Tap "Done" Button[0.50, 0.50]
+    t =   233.33s     Wait for com.wyattpoole.planner to idle
+    t =   233.35s     Find the "Done" Button
+    t =   233.90s     Check for interrupting elements affecting "Done" Button
+    t =   234.35s     Synthesize event
+    t =   234.35s         Find the "Done" Button
+    t =   234.88s         Find the "Done" Button
+    t =   235.36s         Find the "Done" Button
+    t =   236.27s     Wait for com.wyattpoole.planner to idle
+    t =   236.71s Checking existence of `Alert (First Match)`
+    t =   240.02s Checking existence of `Alert (First Match)`
+    t =   240.58s Get all elements bound by index for: Elements matching predicate 'label == "Today tab"'
+    t =   240.80s Checking existence of `Button (Element at index 0)`
+    t =   241.04s Checking existence of `Button (Element at index 0)`
+    t =   241.39s Find the Button (Element at index 0)
+    t =   241.67s Checking existence of `Alert (First Match)`
+    t =   242.95s Added attachment named 'j_classic_switch/05-new-look-again.png'
+    t =   243.49s Added attachment named 'j_classic_switch/06-end.png'
+    t =   243.51s Tear Down
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' passed (248.783 seconds).
+Test Suite 'ScenarioRunner' passed at 2026-12-09 23:59:53.250.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.783 (248.787) seconds
+Test Suite 'PlannerUITests.xctest' passed at 2026-12-09 23:59:53.252.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.783 (248.796) seconds
+Test Suite 'All tests' passed at 2026-12-09 23:59:53.256.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.783 (248.802) seconds
+2026-12-09 18:59:55.505 xcodebuild[32784:92674] [MT] IDETestOperationsObserverDebug: 285.903 elapsed -- Testing started completed.
+2026-12-09 18:59:55.506 xcodebuild[32784:92674] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-09 18:59:55.506 xcodebuild[32784:92674] [MT] IDETestOperationsObserverDebug: 285.903 sec, +285.903 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

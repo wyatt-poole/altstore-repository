@@ -1,0 +1,30 @@
+{"detail":"launched, setup link (app.open)","do":"launch","ms":54245,"n":1,"result":"ok","step":{"do":"launch","look":"default","setup":true}}
+{"detail":"found 2","do":"wait_for","ms":6476,"n":2,"result":"ok","step":{"contains":"Read chapter 7","do":"wait_for","timeout":25}}
+{"detail":"found 1","do":"expect","ms":1661,"n":3,"result":"ok","step":{"do":"expect","label":"Today tab","note":"starts on the new look","timeout":5,"type":"button"}}
+{"detail":"tapped 9:Ask tab x1","do":"tap","ms":7543,"n":4,"result":"ok","step":{"do":"tap","label":"Ask tab","type":"button"}}
+{"detail":"waited","do":"wait","ms":2591,"n":5,"result":"ok","step":{"do":"wait","seconds":1.5}}
+{"detail":"tapped 9:Settings x1","do":"tap","ms":6737,"n":6,"result":"ok","step":{"do":"tap","in":"navbar","label":"Settings","type":"button"}}
+{"detail":"found 40:Classic look","do":"wait_for","ms":25667,"n":7,"result":"ok","step":{"do":"wait_for","label":"Classic look","scroll":true,"timeout":8,"type":"switch"}}
+{"detail":"waited","do":"wait","ms":2114,"n":8,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1826,"n":9,"result":"ok","step":{"do":"screenshot","name":"settings-sheet"}}
+{"detail":"tapped 40:Classic look x1","do":"tap","ms":14946,"n":10,"result":"ok","step":{"do":"tap","label":"Classic look","type":"switch"}}
+{"detail":"waited","do":"wait","ms":2376,"n":11,"result":"ok","step":{"do":"wait","seconds":1.5}}
+{"detail":"waited","do":"wait","ms":2712,"n":12,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"gone","do":"expect","ms":869,"n":13,"result":"ok","step":{"do":"expect","gone":true,"label":"Today tab","note":"classic has no tab bar","timeout":8,"type":"button"}}
+{"detail":"gone","do":"expect","ms":1257,"n":14,"result":"ok","step":{"contains":"Later today","do":"expect","gone":true,"note":"classic keeps the plain Plan header","timeout":3}}
+{"detail":"found 9:11:15, Biology flash cards, 20 min · 20 cards, then stop","do":"wait_for","ms":34443,"n":15,"result":"ok","step":{"do":"wait_for","row":"Biology flash cards","scroll":true,"timeout":15}}
+{"detail":"saved","do":"screenshot","ms":1456,"n":16,"result":"ok","step":{"do":"screenshot","name":"classic-home"}}
+{"detail":"scrolled down x3","do":"scroll","ms":12161,"n":17,"result":"ok","step":{"dir":"down","do":"scroll","times":3}}
+{"detail":"waited","do":"wait","ms":1731,"n":18,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"tapped 9:App version 2.4.0, build 1 x1","do":"tap","ms":12506,"n":19,"result":"ok","step":{"contains":"App version","do":"tap","type":"button"}}
+{"detail":"waited","do":"wait","ms":3689,"n":20,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"saved","do":"screenshot","ms":1065,"n":21,"result":"ok","step":{"do":"screenshot","name":"after-version-tap"}}
+{"detail":"found 1","do":"wait_for","ms":3588,"n":22,"result":"ok","step":{"do":"wait_for","label":"Classic look","timeout":8,"type":"switch"}}
+{"detail":"waited","do":"wait","ms":1563,"n":23,"result":"ok","step":{"do":"wait","seconds":1}}
+{"detail":"saved","do":"screenshot","ms":1136,"n":24,"result":"ok","step":{"do":"screenshot","name":"diagnostics"}}
+{"detail":"tapped 40:Classic look x1","do":"tap","ms":14727,"n":25,"result":"ok","step":{"do":"tap","label":"Classic look","type":"switch"}}
+{"detail":"waited","do":"wait","ms":1982,"n":26,"result":"ok","step":{"do":"wait","seconds":1.5}}
+{"detail":"tapped 9:Done x1","do":"tap","ms":14890,"n":27,"result":"ok","step":{"do":"tap","in":"navbar","label":"Done","optional":true,"type":"button"}}
+{"detail":"waited","do":"wait","ms":3304,"n":28,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"found 1","do":"expect","ms":1654,"n":29,"result":"ok","step":{"do":"expect","label":"Today tab","note":"back on the new look","timeout":10,"type":"button"}}
+{"detail":"saved","do":"screenshot","ms":1285,"n":30,"result":"ok","step":{"do":"screenshot","name":"new-look-again"}}

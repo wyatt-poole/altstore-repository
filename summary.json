@@ -1,0 +1,15 @@
+{
+  "failures" : [
+
+  ],
+  "scenarios" : [
+    {
+      "failures" : [
+
+      ],
+      "ok" : true,
+      "scenario" : "j_classic_switch",
+      "seconds" : 243
+    }
+  ]
+}
