@@ -1,0 +1,24 @@
+{"detail":"launched, setup link (system open)","do":"launch","ms":111030,"n":1,"result":"ok","step":{"do":"launch","setup":true}}
+{"detail":"tapped Allow","do":"system_alert","n":0,"result":"ok"}
+{"detail":"found 2","do":"wait_for","ms":12857,"n":2,"result":"ok","step":{"contains":"Read chapter 7","do":"wait_for","timeout":25}}
+{"detail":"server api\/propose -> 200","do":"server","ms":1071,"n":3,"result":"ok","step":{"body":{"action":{"id":"t_lab","m":40,"op":"minutes"},"text":"Make the lab report 40 min"},"do":"server","path":"api\/propose"}}
+{"detail":"server api\/propose -> 200","do":"server","ms":788,"n":4,"result":"ok","step":{"body":{"action":{"id":"t_flash","m":5,"op":"minutes"},"text":"Cut flash cards to 5 min"},"do":"server","path":"api\/propose"}}
+{"detail":"waited","do":"wait","ms":20721,"n":5,"result":"ok","step":{"do":"wait","seconds":20}}
+{"detail":"scrolled up x2","do":"scroll","ms":57347,"n":6,"result":"ok","step":{"dir":"up","do":"scroll","times":2}}
+{"detail":"found 48:Make the lab report 40 min","do":"wait_for","ms":3661,"n":7,"result":"ok","step":{"contains":"Make the lab report 40 min","do":"wait_for","scroll":true,"timeout":15}}
+{"detail":"tapped 9:2 to review x1","do":"tap","ms":7155,"n":8,"result":"ok","step":{"contains":"to review","do":"tap","note":"the header chip scrolls the review card clear of the add bar","optional":true,"type":"button"}}
+{"detail":"waited","do":"wait","ms":2866,"n":9,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"saved","do":"screenshot","ms":1806,"n":10,"result":"ok","step":{"do":"screenshot","name":"review-cards"}}
+{"detail":"tapped 9:Approve x1","do":"tap","ms":11017,"n":11,"result":"ok","step":{"do":"tap","index":0,"label":"Approve","type":"button"}}
+{"detail":"waited","do":"wait","ms":3926,"n":12,"result":"ok","step":{"do":"wait","seconds":2.5}}
+{"detail":"t_lab ok (in 2026-12-09)","do":"expect_item","ms":983,"n":13,"result":"ok","step":{"do":"expect_item","equals":40,"field":"m","id":"t_lab","note":"approve applied the change","soft":true}}
+{"detail":"gone","do":"expect","ms":1586,"n":14,"result":"ok","step":{"contains":"Make the lab report 40 min","do":"expect","gone":true,"timeout":5}}
+{"detail":"saved","do":"screenshot","ms":1707,"n":15,"result":"ok","step":{"do":"screenshot","name":"after-approve"}}
+{"detail":"not found: contains=to review type=button","do":"tap","ms":3402,"n":16,"result":"skipped","step":{"contains":"to review","do":"tap","optional":true,"scroll":false,"timeout":2,"type":"button"}}
+{"detail":"waited","do":"wait","ms":2746,"n":17,"result":"ok","step":{"do":"wait","seconds":2}}
+{"detail":"tapped 9:Deny x1","do":"tap","ms":8741,"n":18,"result":"ok","step":{"do":"tap","index":0,"label":"Deny","type":"button"}}
+{"detail":"waited","do":"wait","ms":3254,"n":19,"result":"ok","step":{"do":"wait","seconds":2.5}}
+{"detail":"t_flash ok (in 2026-12-09)","do":"expect_item","ms":944,"n":20,"result":"ok","step":{"do":"expect_item","equals":20,"field":"m","id":"t_flash","note":"deny changed nothing","soft":true}}
+{"detail":"proposals: 0","do":"expect_count","ms":696,"n":21,"result":"ok","step":{"do":"expect_count","equals":0,"key":"proposals","soft":true}}
+{"detail":"gone","do":"expect","ms":1005,"n":22,"result":"ok","step":{"contains":"Cut flash cards","do":"expect","gone":true,"timeout":5}}
+{"detail":"saved","do":"screenshot","ms":1005,"n":23,"result":"ok","step":{"do":"screenshot","name":"after-deny"}}

@@ -1,0 +1,219 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Planner.xcodeproj -scheme PlannerUITests -destination id=1AC055BD-1576-4C32-A277-B4302807F516 -derivedDataPath build -resultBundlePath /Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+2026-12-10 00:18:25.825128+0000 PlannerUITests-Runner[34208:90497] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-10 00:18:25.839154+0000 PlannerUITests-Runner[34208:90497] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-10 00:19:16.096.
+Test Suite 'PlannerUITests.xctest' started at 2026-12-10 00:19:16.098.
+Test Suite 'ScenarioRunner' started at 2026-12-10 00:19:16.099.
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' started.
+    t =     0.00s Start Test at 2026-12-10 00:19:16.102
+    t =    17.93s Set Up
+2026-12-10 00:19:34.708316+0000 PlannerUITests-Runner[34208:98790] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:19:34.712467+0000 PlannerUITests-Runner[34208:98790] [connection] nw_socket_set_connection_idle [C1:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =    18.65s Checking existence of `Alert (First Match)`
+    t =    34.92s Terminate com.wyattpoole.planner:0
+    t =    34.93s Open com.wyattpoole.planner
+    t =    34.93s     Launch com.wyattpoole.planner
+    t =    57.35s         Setting up automation session
+    t =    65.43s         Wait for com.wyattpoole.planner to idle
+    t =    68.64s Checking existence of `Alert (First Match)`
+    t =    69.48s Open com.wyattpoole.planner with URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =    69.49s     Launch com.wyattpoole.planner
+    t =    73.09s         Setting up automation session
+    t =    81.64s         Wait for com.wyattpoole.planner to idle
+    t =    92.15s Checking existence of `"Open your setup link" StaticText`
+    t =   101.65s Opening default application for URL wyattplanner://setup?u=http%3A%2F%2F127%2E0%2E0%2E1%3A8899%2Fplanner%2Ftesttoken%2F
+    t =   101.88s     Wait for com.wyattpoole.planner to idle
+    t =   118.30s Waiting 4.0s for "Open" Button to exist
+    t =   119.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   119.34s         Checking existence of `"Open" Button`
+    t =   120.62s         Capturing element debug description
+    t =   121.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   121.37s         Checking existence of `"Open" Button`
+    t =   122.14s         Capturing element debug description
+    t =   122.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Open" Button`
+    t =   122.32s         Checking existence of `"Open" Button`
+    t =   122.63s         Capturing element debug description
+    t =   122.64s     Checking existence of `"Open" Button`
+    t =   123.76s Collecting debug information to assist test failure triage
+    t =   123.77s     Requesting snapshot of accessibility hierarchy for app with pid 13923
+    t =   124.64s Wait for com.wyattpoole.planner to become Running Foreground
+    t =   124.64s Checking existence of `"Open your setup link" StaticText`
+    t =   129.65s Checking existence of `Alert (First Match)`
+    t =   130.07s Checking existence of `"Allow" Button`
+    t =   130.83s Tap "Allow" Button
+    t =   130.83s     Wait for com.apple.springboard to idle
+    t =   131.11s     Find the "Allow" Button
+    t =   131.63s     Check for interrupting elements affecting "Allow" Button
+    t =   132.00s     Synthesize event
+    t =   132.81s     Wait for com.apple.springboard to idle
+    t =   133.14s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Read chapter 7"'
+    t =   134.21s Checking existence of `Any (Element at index 0)`
+    t =   135.98s Checking existence of `Any (Element at index 1)`
+    t =   137.99s Checking existence of `Any (Element at index 2)`
+    t =   138.48s Checking existence of `Any (Element at index 3)`
+    t =   138.92s Checking existence of `Any (Element at index 0)`
+    t =   139.29s Find the Any (Element at index 0)
+    t =   139.75s Find the Window (First Match)
+    t =   139.91s Checking existence of `Any (Element at index 1)`
+    t =   140.44s Find the Any (Element at index 1)
+    t =   140.69s Checking existence of `Any (Element at index 2)`
+    t =   141.21s Find the Any (Element at index 2)
+    t =   141.72s Checking existence of `Any (Element at index 3)`
+    t =   142.06s Find the Any (Element at index 3)
+    t =   142.51s Checking existence of `Alert (First Match)`
+2026-12-10 00:21:39.674700+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   143.58s Checking existence of `Alert (First Match)`
+2026-12-10 00:21:39.689654+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:21:40.412864+0000 PlannerUITests-Runner[34208:98797] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:21:40.418694+0000 PlannerUITests-Runner[34208:98797] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:21:40.466200+0000 PlannerUITests-Runner[34208:92261] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:21:40.466799+0000 PlannerUITests-Runner[34208:92261] [connection] nw_socket_set_connection_idle [C2:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   144.37s Checking existence of `Alert (First Match)`
+    t =   165.09s Checking existence of `Alert (First Match)`
+    t =   165.91s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   166.31s Checking existence of `CollectionView (Element at index 0)`
+    t =   167.17s Checking existence of `CollectionView (Element at index 0)`
+    t =   167.72s Find the CollectionView (Element at index 0)
+    t =   168.08s Swipe down CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   168.08s     Wait for com.wyattpoole.planner to idle
+    t =   168.09s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   168.31s     Check for interrupting elements affecting CollectionView
+    t =   168.56s     Synthesize event
+    t =   169.14s     Wait for com.wyattpoole.planner to idle
+    t =   196.52s Get all elements bound by index for: Descendants matching type CollectionView
+    t =   197.12s Checking existence of `CollectionView (Element at index 0)`
+    t =   197.80s Checking existence of `CollectionView (Element at index 0)`
+    t =   198.27s Find the CollectionView (Element at index 0)
+    t =   199.84s Swipe down CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   199.84s     Wait for com.wyattpoole.planner to idle
+    t =   199.85s     Find the CollectionView at {{0.0, 0.0}, {402.0, 874.0}}
+    t =   200.22s     Check for interrupting elements affecting CollectionView
+    t =   200.50s     Synthesize event
+    t =   201.19s     Wait for com.wyattpoole.planner to idle
+    t =   222.45s Checking existence of `Alert (First Match)`
+    t =   223.10s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Make the lab report 40 min"'
+    t =   223.60s Checking existence of `Any (Element at index 0)`
+    t =   224.15s Checking existence of `Any (Element at index 0)`
+    t =   224.46s Find the Any (Element at index 0)
+    t =   224.77s Checking existence of `"Make the lab report 40 min" StaticText`
+    t =   225.05s Find the "Make the lab report 40 min" StaticText
+    t =   225.50s Find the "Make the lab report 40 min" StaticText
+    t =   225.84s Find the "Make the lab report 40 min" StaticText
+    t =   226.10s Checking existence of `Alert (First Match)`
+    t =   226.63s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   226.86s Checking existence of `Button (Element at index 0)`
+    t =   227.16s Checking existence of `Button (Element at index 0)`
+    t =   227.47s Find the Button (Element at index 0)
+    t =   227.87s Checking existence of `"2 to review" Button`
+    t =   228.30s Find the "2 to review" Button
+    t =   228.58s Find the "2 to review" Button
+    t =   228.84s Find the "2 to review" Button
+    t =   229.24s Find the "2 to review" Button
+    t =   230.02s Tap "2 to review" Button[0.50, 0.50]
+    t =   230.02s     Wait for com.wyattpoole.planner to idle
+    t =   230.03s     Find the "2 to review" Button
+    t =   230.34s     Check for interrupting elements affecting "2 to review" Button
+    t =   230.72s     Synthesize event
+    t =   230.72s         Find the "2 to review" Button
+    t =   231.15s         Find the "2 to review" Button
+    t =   231.72s         Find the "2 to review" Button
+    t =   232.60s     Wait for com.wyattpoole.planner to idle
+    t =   233.26s Checking existence of `Alert (First Match)`
+    t =   236.13s Checking existence of `Alert (First Match)`
+    t =   237.93s Added attachment named 'h_review_cards/01-review-cards.png'
+    t =   237.93s Checking existence of `Alert (First Match)`
+    t =   239.44s Get all elements bound by index for: Elements matching predicate 'label == "Approve"'
+    t =   240.09s Checking existence of `Button (Element at index 0)`
+    t =   240.43s Checking existence of `Button (Element at index 1)`
+    t =   240.86s Checking existence of `Button (Element at index 0)`
+    t =   241.21s Find the Button (Element at index 0)
+    t =   241.74s Checking existence of `Button (Element at index 1)`
+    t =   242.07s Find the Button (Element at index 1)
+    t =   242.45s Checking existence of `"Approve" Button`
+    t =   242.88s Find the "Approve" Button
+    t =   243.42s Find the "Approve" Button
+    t =   243.83s Find the "Approve" Button
+    t =   244.26s Find the "Approve" Button
+    t =   244.65s Tap "Approve" Button[0.50, 0.50]
+    t =   244.65s     Wait for com.wyattpoole.planner to idle
+    t =   244.66s     Find the "Approve" Button
+    t =   245.13s     Check for interrupting elements affecting "Approve" Button
+    t =   245.42s     Synthesize event
+    t =   245.42s         Find the "Approve" Button
+    t =   245.82s         Find the "Approve" Button
+    t =   246.21s         Find the "Approve" Button
+    t =   246.98s     Wait for com.wyattpoole.planner to idle
+    t =   248.95s Checking existence of `Alert (First Match)`
+    t =   252.88s Checking existence of `Alert (First Match)`
+2026-12-10 00:23:29.951912+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:29.955691+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   253.88s Checking existence of `Alert (First Match)`
+    t =   255.14s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Make the lab report 40 min"'
+    t =   255.45s Checking existence of `Alert (First Match)`
+    t =   257.15s Added attachment named 'h_review_cards/02-after-approve.png'
+    t =   257.16s Checking existence of `Alert (First Match)`
+    t =   257.88s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   258.43s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   258.96s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   259.51s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   260.11s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "to review"'
+    t =   260.56s Checking existence of `Alert (First Match)`
+    t =   263.30s Checking existence of `Alert (First Match)`
+    t =   264.07s Get all elements bound by index for: Elements matching predicate 'label == "Deny"'
+    t =   264.37s Checking existence of `Button (Element at index 0)`
+    t =   264.71s Checking existence of `Button (Element at index 0)`
+    t =   264.99s Find the Button (Element at index 0)
+    t =   265.42s Checking existence of `"Deny" Button`
+    t =   265.82s Find the "Deny" Button
+    t =   266.32s Find the "Deny" Button
+    t =   266.69s Find the "Deny" Button
+    t =   267.14s Find the "Deny" Button
+    t =   267.59s Tap "Deny" Button[0.50, 0.50]
+    t =   267.59s     Wait for com.wyattpoole.planner to idle
+    t =   267.61s     Find the "Deny" Button
+    t =   268.04s     Check for interrupting elements affecting "Deny" Button
+    t =   268.38s     Synthesize event
+    t =   268.38s         Find the "Deny" Button
+    t =   268.76s         Find the "Deny" Button
+    t =   269.62s         Find the "Deny" Button
+    t =   271.69s     Wait for com.wyattpoole.planner to idle
+    t =   272.05s Checking existence of `Alert (First Match)`
+    t =   275.31s Checking existence of `Alert (First Match)`
+2026-12-10 00:23:52.335062+0000 PlannerUITests-Runner[34208:113336] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:52.336305+0000 PlannerUITests-Runner[34208:113336] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:52.340522+0000 PlannerUITests-Runner[34208:113336] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   276.25s Checking existence of `Alert (First Match)`
+2026-12-10 00:23:52.347193+0000 PlannerUITests-Runner[34208:113336] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:53.022296+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:53.026023+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-10 00:23:53.040155+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   276.94s Checking existence of `Alert (First Match)`
+2026-12-10 00:23:53.050834+0000 PlannerUITests-Runner[34208:102686] [connection] nw_socket_set_connection_idle [C3:2] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+    t =   277.65s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Cut flash cards"'
+    t =   277.95s Checking existence of `Alert (First Match)`
+    t =   278.95s Added attachment named 'h_review_cards/03-after-deny.png'
+    t =   279.34s Added attachment named 'h_review_cards/04-end.png'
+    t =   279.36s Tear Down
+Test Case '-[PlannerUITests.ScenarioRunner testScenarios]' passed (279.965 seconds).
+Test Suite 'ScenarioRunner' passed at 2026-12-10 00:23:56.067.
+	 Executed 1 test, with 0 failures (0 unexpected) in 279.965 (279.968) seconds
+Test Suite 'PlannerUITests.xctest' passed at 2026-12-10 00:23:56.069.
+	 Executed 1 test, with 0 failures (0 unexpected) in 279.965 (279.970) seconds
+Test Suite 'All tests' passed at 2026-12-10 00:23:56.070.
+	 Executed 1 test, with 0 failures (0 unexpected) in 279.965 (279.974) seconds
+2026-12-09 19:23:57.715 xcodebuild[31376:83054] [MT] IDETestOperationsObserverDebug: 421.218 elapsed -- Testing started completed.
+2026-12-09 19:23:57.716 xcodebuild[31376:83054] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-09 19:23:57.716 xcodebuild[31376:83054] [MT] IDETestOperationsObserverDebug: 421.218 sec, +421.217 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/altstore-repository/altstore-repository/uitest-out/Results.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
