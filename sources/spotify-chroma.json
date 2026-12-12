@@ -11,7 +11,7 @@
     {
       "bundleIdentifier": "com.spotify.client",
       "developerName": "Chroma",
-      "subtitle": "Chroma 1.3.0-beta.1 · Spotify 9.2.4",
+      "subtitle": "Chroma 1.3.0-beta.2 · Spotify 9.2.4",
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ce/b5/1c/ceb51c33-0a63-56fb-db99-5d345728ae9e/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "1DB954",
       "category": "entertainment",
@@ -19,12 +19,12 @@
       "versions": [
         {
           "version": "9.2.4",
-          "buildVersion": "9.2.4.30",
-          "date": "2026-12-08T17:41:13Z",
-          "localizedDescription": "Spotify 9.2.4 + Chroma 1.3.0-beta.1.",
-          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.3.0-beta.1-spotify-9.2.4-build30/Spotify-Chroma.ipa",
-          "size": 163219686,
-          "sha256": "17644593a5effadb0dcf8f66f0ce709ffba75d3a7431ef39a082facae054a50b",
+          "buildVersion": "9.2.4.36",
+          "date": "2026-12-12T21:33:22Z",
+          "localizedDescription": "Spotify 9.2.4 + Chroma 1.3.0-beta.2.",
+          "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.3.0-beta.2-spotify-9.2.4-build36/Spotify-Chroma.ipa",
+          "size": 163597092,
+          "sha256": "3dd4cbd65e1f0544ba48ac25e6d1df0726240a81332fe839d1fc26fbb112bd19",
           "minOSVersion": "16.1"
         }
       ],
@@ -32,14 +32,14 @@
         "entitlements": [],
         "privacy": {}
       },
-      "name": "Spotify + Chroma (Chroma 1.3.0-beta.1)",
+      "name": "Spotify + Chroma (Chroma 1.3.0-beta.2)",
       "localizedDescription": "Spotify patched with Chroma (chroma.pw): shaders behind the player, word-by-word lyrics, lock-screen lyrics and more. Rebuilt automatically when Chroma updates.",
       "version": "9.2.4",
-      "versionDate": "2026-12-08T17:41:13Z",
-      "versionDescription": "Spotify 9.2.4 + Chroma 1.3.0-beta.1.",
-      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.3.0-beta.1-spotify-9.2.4-build30/Spotify-Chroma.ipa",
-      "size": 163219686,
-      "sha256": "17644593a5effadb0dcf8f66f0ce709ffba75d3a7431ef39a082facae054a50b"
+      "versionDate": "2026-12-12T21:33:22Z",
+      "versionDescription": "Spotify 9.2.4 + Chroma 1.3.0-beta.2.",
+      "downloadURL": "https://github.com/wyatt-poole/altstore-repository/releases/download/chroma-1.3.0-beta.2-spotify-9.2.4-build36/Spotify-Chroma.ipa",
+      "size": 163597092,
+      "sha256": "3dd4cbd65e1f0544ba48ac25e6d1df0726240a81332fe839d1fc26fbb112bd19"
     }
   ],
   "news": []
