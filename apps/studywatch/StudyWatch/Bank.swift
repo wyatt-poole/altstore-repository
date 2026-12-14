@@ -224,7 +224,7 @@ final class Bank {
     /// Words ordered in pages of 6. Each word is chosen to cover the most questions not yet
     /// covered by words already shown (so every question gets one of its words early),
     /// overlapping little with the other words on its page.
-    func rankWords(_ ids: [Int]) -> [WordChoice] {
+    func rankWords(_ ids: [Int], alphabetical: Bool = false) -> [WordChoice] {
         let n = ids.count
         guard n > 1, let maxId = ids.max() else { return [] }
         var post: [String: Bits] = [:]
@@ -272,6 +272,8 @@ final class Bank {
             }
             if page.isEmpty { break }
         }
+        // "All" has too many words to scan by rank: list them A-Z across pages instead.
+        if alphabetical { result.sort { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending } }
         return result
     }
 

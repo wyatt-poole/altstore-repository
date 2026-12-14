@@ -92,7 +92,7 @@ struct ContentView: View {
         s.ids = ids
         if ids.count == 1 { s.screen = .detail(ids[0]); return s }   // skip the one-item list
         if ids.count <= 6 { s.screen = .list; return s }
-        s.words = bank.rankWords(ids)
+        s.words = bank.rankWords(ids, alphabetical: ids.count == bank.questions.count)
         s.screen = s.words.isEmpty ? .list : .words
         return s
     }
