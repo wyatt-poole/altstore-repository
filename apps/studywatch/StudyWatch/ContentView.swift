@@ -22,39 +22,70 @@ struct Tile: ButtonStyle {
     }
 }
 
+/// Reports the scroll position so crown scrolling counts as activity.
+private struct ScrollKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
 struct ContentView: View {
     @Environment(\.isLuminanceReduced) private var wristDown
     private let bank = Bank.shared
     @State private var cur = NavState()
     @State private var history: [NavState] = []
     @State private var forceDim = false
+    @State private var idle = false
+    @State private var wakeTick = 0
+
+    // Night brightness: dim while in use, near-minimum after 2 s without a tap or scroll.
+    private let activeOpacity = 0.65
+    private let idleOpacity = 0.2
 
     private let grid = [GridItem(.flexible(), spacing: 4), GridItem(.flexible(), spacing: 4)]
 
     var body: some View {
-        if wristDown || forceDim {
-            Color.black.ignoresSafeArea()      // always-on display: show nothing
-        } else {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 4) {
-                    switch cur.screen {
-                    case .home: home
-                    case .words: wordsView
-                    case .list: listView
-                    case .detail(let id): detail(id)
+        Group {
+            if wristDown || forceDim {
+                Color.black.ignoresSafeArea()      // always-on display: show nothing
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 4) {
+                        switch cur.screen {
+                        case .home: home
+                        case .words: wordsView
+                        case .list: listView
+                        case .detail(let id): detail(id)
+                        }
                     }
+                    .background(GeometryReader { g in
+                        Color.clear.preference(key: ScrollKey.self, value: g.frame(in: .global).minY)
+                    })
                 }
+                .id(history.count)   // fresh scroll position on every step
+                .onPreferenceChange(ScrollKey.self) { _ in wake() }
+                .simultaneousGesture(TapGesture().onEnded { wake() })
+                .opacity(idle ? idleOpacity : activeOpacity)
+                .animation(.easeInOut(duration: 0.4), value: idle)
+                .onAppear(perform: demo)
             }
-            .id(history.count)   // fresh scroll position on every step
-            .onAppear(perform: demo)
         }
+        .task(id: wakeTick) {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            if !Task.isCancelled { idle = true }
+        }
+        .onChange(of: wristDown) { wake() }
+    }
+
+    private func wake() {
+        idle = false
+        wakeTick &+= 1
     }
 
     // MARK: Navigation
 
-    private func push(_ next: NavState) { history.append(cur); cur = next }
-    private func back() { if let p = history.popLast() { cur = p } }
-    private func startOver() { history = []; cur = NavState() }
+    private func push(_ next: NavState) { history.append(cur); cur = next; wake() }
+    private func back() { if let p = history.popLast() { cur = p }; wake() }
+    private func startOver() { history = []; cur = NavState(); wake() }
 
     private func narrow(_ ids: [Int]) -> NavState {
         var s = NavState()
