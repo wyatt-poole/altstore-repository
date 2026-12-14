@@ -1,4 +1,4 @@
-name: Study watch IPA
+﻿name: Study watch IPA
 
 # Builds apps/studywatch (iPhone container + embedded watch app, unsigned), checks the
 # question bank parses, uploads Study.ipa to the studywatch-<version> release and updates
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     defaults:
       run:
         working-directory: apps/studywatch
