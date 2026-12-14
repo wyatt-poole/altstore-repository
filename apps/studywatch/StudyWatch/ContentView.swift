@@ -125,7 +125,8 @@ struct ContentView: View {
 
     private var wordsView: some View {
         let start = cur.page * 6
-        let slice = Array(cur.words[start..<min(start + 6, cur.words.count)])
+        let slice = cur.words[start..<min(start + 6, cur.words.count)]
+            .sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }   // A-Z
         return Group {
             bar(more: cur.words.count > 6, list: cur.ids.count <= 15)
             LazyVGrid(columns: grid, spacing: 4) {

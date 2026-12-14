@@ -34,13 +34,13 @@ struct WordChoice: Hashable {
 final class Bank {
     static let shared = Bank()
 
-    static let topics: [Topic] = [
-        Topic(name: "Scheduling", ranges: [1...59, 279...280]),
-        Topic(name: "Resources", ranges: [60...91]),
-        Topic(name: "Monitoring/EV", ranges: [92...126]),
-        Topic(name: "Control", ranges: [127...166]),
+    static let topics: [Topic] = [   // A-Z, All last
         Topic(name: "Audit/Success", ranges: [167...227]),
         Topic(name: "Closure", ranges: [228...278, 281...281]),
+        Topic(name: "Control", ranges: [127...166]),
+        Topic(name: "Monitoring/EV", ranges: [92...126]),
+        Topic(name: "Resources", ranges: [60...91]),
+        Topic(name: "Scheduling", ranges: [1...59, 279...280]),
         Topic(name: "All", ranges: []),
     ]
 
