@@ -1,0 +1,112 @@
+name: Study watch IPA
+
+# Builds apps/studywatch (iPhone container + embedded watch app, unsigned), checks the
+# question bank parses, uploads Study.ipa to the studywatch-<version> release and updates
+# the Study entry in apps.json. Simulator screenshots are kept as a workflow artifact.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/studywatch/**'
+      - '.github/workflows/studywatch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studywatch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: apps/studywatch
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parser check (281 questions, all answered)
+        run: |
+          swiftc -o check StudyWatch/Bank.swift ci/main.swift
+          ./check StudyWatch/bank.txt
+
+      - name: Read version
+        id: ver
+        run: |
+          VERSION=$(grep 'MARKETING_VERSION' project.yml | head -1 | sed -E 's/.*"(.*)".*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=studywatch-$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project StudyWatch.xcodeproj -scheme StudyHost -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO build 2>&1 \
+            | grep -E 'error|BUILD' | tail -n 40
+
+      - name: Package IPA
+        run: |
+          APP=dd/Build/Products/Release-iphoneos/Study.app
+          test -f "$APP/Watch/StudyWatch.app/bank.txt"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry Study.ipa Payload && ls -lh Study.ipa
+
+      - name: Screenshots (Apple Watch Ultra simulator)
+        continue-on-error: true
+        run: |
+          xcodebuild -project StudyWatch.xcodeproj -scheme StudyWatch -destination 'generic/platform=watchOS Simulator' -derivedDataPath sim build CODE_SIGNING_ALLOWED=NO | tail -2
+          DEV=$(xcrun simctl list devices available | grep -m1 "Ultra" | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV"
+          xcrun simctl install "$DEV" sim/Build/Products/Debug-watchsimulator/StudyWatch.app
+          mkdir -p shots; n=1
+          for s in home topic word list detail aod; do
+            xcrun simctl launch --terminate-running-process "$DEV" io.github.studywatch.lookup.watchkitapp -demo $s
+            sleep 4; xcrun simctl io "$DEV" screenshot "shots/$n-$s.png"; n=$((n+1))
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studywatch-${{ github.run_number }}
+          path: |
+            apps/studywatch/Study.ipa
+            apps/studywatch/shots
+
+      - name: Upload to release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=${{ steps.ver.outputs.tag }}
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Study ${{ steps.ver.outputs.version }}" \
+              --notes "Unsigned iPhone container with the Study Apple Watch app. Install with SideStore." \
+              --target "$GITHUB_SHA"
+          fi
+          gh release upload "$TAG" Study.ipa --clobber
+
+      - name: Update apps.json
+        if: github.ref == 'refs/heads/main'
+        run: |
+          TAG=${{ steps.ver.outputs.tag }}
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/Study.ipa"
+          SIZE=$(stat -f%z Study.ipa)
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            python3 apps/studywatch/scripts/update_source.py apps.json \
+              "${{ steps.ver.outputs.version }}" "${{ github.run_number }}" "$URL" "$SIZE"
+            git add apps.json
+            git diff --cached --quiet && { echo "apps.json unchanged"; break; }
+            git commit -m "Study ${{ steps.ver.outputs.version }} build ${{ github.run_number }}"
+            git push origin HEAD:main && break
+            git reset --hard HEAD~1
+            sleep $((attempt * 5))
+          done

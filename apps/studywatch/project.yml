@@ -1,0 +1,59 @@
+name: StudyWatch
+settings:
+  base:
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "1"
+options:
+  deploymentTarget:
+    watchOS: "9.0"
+    iOS: "16.0"
+targets:
+  StudyWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: StudyWatch
+    info:
+      path: StudyWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Study
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: io.github.studywatch.lookup
+        WKRunsIndependentlyOfCompanionApp: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.studywatch.lookup.watchkitapp
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "4"
+        CODE_SIGN_STYLE: Automatic
+    scheme: {}
+  StudyHost:
+    type: application
+    platform: iOS
+    sources:
+      - path: Host
+    info:
+      path: Host/Info.plist
+      properties:
+        CFBundleDisplayName: Study
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.studywatch.lookup
+        PRODUCT_NAME: Study
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: StudyWatch
+        embed: true
+        codeSign: false
+        copy:
+          destination: wrapper
+          subpath: Watch
+    scheme: {}

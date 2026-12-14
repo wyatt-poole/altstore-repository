@@ -1,0 +1,1688 @@
+1. This is the conversion of the project work breakdown structure into an operating timetable.
+a) Chart
+b) Application
+c) Crash
+*d) Schedule
+
+2. The basic approach of all scheduling techniques is to form a network of activity and event relationships that graphically portrays the sequential relations between what in a project?
+a) Activities
+b) Nodes
+*c) Events
+d) Tasks
+
+3. Slack is also known as what?
+a) Critical path
+b) Scope
+*c) Float
+d) Precedence
+
+4. In application, program evaluation and review technique has primarily been used for which type of projects?
+a) Construction
+b) Manufacturing
+c) Industrial
+*d) Research and development
+
+5. Critical path method has primarily been used for which type of projects?
+*a) Construction
+b) Manufacturing
+c) Industrial
+d) Research and development
+
+6. What is a specific task or set of tasks that are required by the project, use up resources, and take time to complete?
+a) Milestone
+*b) Activity
+c) Node
+d) Path
+
+7. The critical activities in real-world projects typically constitute less than what percent of the total activities in the project?
+a) 5
+*b) 10
+c) 30
+d) 50
+
+8. What type of time estimates are used in the critical path method?
+*a) Deterministic
+b) Probabilistic
+c) Most likely
+d) Average
+
+9. The use of PERT has declined sharply in recent years because a large majority of project management software does what?
+a) Have become obsolete
+b) Use probabilistic techniques
+*c) Generate CPM networks
+d) Are characterized by high prices
+
+10. The authors, when discussing networks, describe this as the result of completing one or more activities. It is an identifiable end state, which does not use any resources, occurring at a particular time.
+a) Crash
+b) Network
+*c) Event
+d) Node
+
+11. The arrangement of all activities (and, in some cases, events) in a project arrayed in their logical sequence and represented by arcs and nodes is called a what?
+*a) Network
+b) Critical path
+c) Path
+d) Crashed path
+
+12. The series of connected activities (or intermediate events) between any two events in a network is called what?
+*a) Path
+b) Node
+c) Chart
+d) Arc
+
+13. In a network, if the delay of an activity will delay completion of the project, the activity is called a what?
+a) Valuable
+b) Efficient
+*c) Critical
+d) Noteworthy
+
+14. All of the following are possible conditions for an activity except which one?
+a) It may have a successor(s) but no predecessor(s)
+b) It may have a predecessor(s) but no successor(s)
+c) It may have both predecessor(s) and successor(s)
+*d) It may not have a predecessor(s) or a successor(s)
+
+15. In the AOA network, circles depict what?
+a) Networks
+*b) Events
+c) Logical dependencies
+d) Dummy activities
+
+16. In the AOA network, arrows depict what?
+a) Networks
+b) Events
+*c) Activities
+d) Dummy activities
+
+17. Most commercially available project management software applications use which of the following?
+a) GERT chart
+b) Bar chart
+c) AOA network
+*d) AON network
+
+18. A type of activity that has no duration and uses no resources is called what?
+a) Crossover
+*b) Dummy
+c) Critical
+d) Start
+
+19. In AOA networks, an activity of zero duration is called a what?
+*a) Dummy activity
+b) Critical activity
+c) Important activity
+d) Critical activity
+
+20. What was developed by Henry Gantt in 1917?
+*a) Gantt Chart
+b) PERT Diagram
+c) Delphi Method
+d) Gantt Diagram
+
+
+21. These have a weakness of being difficult to follow when multiple paths exist, but these are more helpful in the hands-on task of managing the project.
+a) Networks, Gantt charts
+b) Activity sets, networks
+*c) Gantt charts, networks
+d) Gantt charts, activity sets
+
+22. This chart shows planned and actual progress for a number of tasks displayed against a horizontal timescale.
+a) PERT
+b) Timeline
+c) Critical
+*d) Gantt
+
+23. Which of the following is not an advantage of a Gantt chart?
+a) It can be easily understood.
+*b) Gantt charts are more effective for very large projects than ordinary projects.
+c) It provides a good picture of the state of the project.
+d) It is relatively easy to maintain.
+
+24. Which law suggests that work expands to fill the allotted time?
+*a) Parkinson’s
+b) Murphy’s
+c) Brooks’
+d) Ronny’s
+
+25. When using the beta distribution, the denominator of the formula for standard deviation should by what?
+*a) Approximately one-sixth of its range.
+b) Adjusted by converting the range into the correct statistical variance
+c) Adjusted by converting the range into the correct z-score value
+d) Adjusted by converting the range into 50 percent of the mean
+
+26. The calculation of the standard deviation for the beta distribution is based on what assumption?
+a) The range is divided by a count of the values used to compute the mean
+*b) The range is approximately equal to six times the standard deviation
+c) The standard deviation is 50 percent of the mean
+d) The standard deviation is the square of the statistical variance
+
+27. The shortest time in which the entire network can be completed is referred to as the what?
+*a) Critical time of the network
+b) Real duration of the network
+c) Elapsed time of the network
+d) Slack time of the network
+
+28. The difference between the late start and early start for an activity is called its what?
+a) Critical path
+b) Task
+c) Progress
+*d) Float
+
+29. The authors define this as the time an activity can be delayed without affecting the start time of any successor activity
+*a) Free slack
+b) Total slack
+c) Project slack
+d) Overhead slack
+
+30. A precedence relationship where the completion of a successor activity depends on the completion of a predecessor activity is called a what?
+a) Start to finish dependency
+b) Finish to start dependency
+*c) Finish to finish dependency
+d) Start to start dependency
+
+31. A precedent relationship where the completion of a predecessor activity depends on the initiation of a successor activity is called a what?
+*a) Start to finish dependency
+b) Finish to start dependency
+c) Finish to finish dependency
+d) Start to start dependency
+
+32. The variance of a population is a measure of the population’s what?
+*a) Dispersion
+b) Proportion
+c) Kurtosis
+d) Skewness
+
+33. Project completion probabilities computed using just the critical path are always what?
+*a) Optimistic
+b) Correct
+c) Pessimistic
+d) Based on a 99 percent probability
+
+34. Given the formula , what does TE stand for?
+*a) Expected time
+b) Optimistic time estimate
+c) Pessimistic time estimate
+d) Most likely time estimate
+
+35. Given the formula , what does a stand for?
+a) Expected time
+*b) Optimistic time estimate
+c) Pessimistic time estimate
+d) Most likely time estimate
+
+36. Given the formula , what does b stand for?
+a) Expected time
+b) Optimistic time estimate
+*c) Pessimistic time estimate
+d) Most likely time estimate
+
+
+
+37. Given the formula , what does m stand for?
+a) Expected time
+b) Optimistic time estimate
+c) Pessimistic time estimate
+*d) Most likely time estimate
+
+38. The formula  is based on which distribution?
+a) Normal
+b) Standard normal
+c) Parkinson’s
+*d) Beta
+
+39. “Activity 2 must not start before Activity 1 has been completed” is which type of restriction?
+*a) Finish to Start
+b) Start to Start
+c) Finish to Finish
+d) Start to Finish
+
+40. “Activity 5 cannot begin until Activity 4 has been underway for at least 2 days” is which type of restriction?
+a) Finish to Start
+*b) Start to Start
+c) Finish to Finish
+d) Start to Finish
+
+41. “Activity 7 must be complete at least 1 day before Activity 8 is completed” is which type of restriction?
+a) Finish to Start
+b) Start to Start
+*c) Finish to Finish
+d) Start to Finish
+
+42. “Activity 11 cannot be completed before 7 days since the start of Activity 10” is which type of restriction?
+a) Finish to Start
+b) Start to Start
+c) Finish to Finish
+*d) Start to Finish
+
+43. Given the formula , what does the D stand for?
+*a) The desired project completion time
+b) The critical time of the project
+c) The variance of the critical path
+d) The number of standard deviations of a standard normal distribution
+
+44. Given the formula , what does the μ stand for?
+a) The desired project completion time
+*b) The critical time of the project
+c) The variance of the critical path
+d) The number of standard deviations of a standard normal distribution
+
+
+45. Given the formula , what does the  stand for?
+a) The desired project completion time
+b) The critical time of the project
+*c) The variance of the critical path
+d) The number of standard deviations of a standard normal distribution
+
+46. This is one possible way to check the nature and impacts of interactions between probabilistic paths in a network.
+*a) Simulation
+b) Extrapolation
+c) Guessing
+d) Probabilistic time estimates
+
+47. Any time two or more paths of a network come together, the probability of both paths being on time is the product of the probabilities for the individual paths. This scenario is referred to as what?
+*a) Merge bias
+b) Node bias
+c) Critical bias
+d) Critical merge
+
+48. The calculation of variance () is based on the assumption that the standard deviation of a beta distribution is approximately one-sixth of its range and that the values of a and b are computed at the 99 percent level. When estimating these values at 95 percent, the 6 in the formula is replaced with what value?
+a) 5.15
+b) 4.33
+*c) 3.29
+d) 2.56
+
+49. The calculation of variance () is based on the assumption that the standard deviation of a beta distribution is approximately one-sixth of its range and that the values of a and b are computed at the 99 percent level. When estimating these values at 90 percent, the 6 in the formula is replaced with what value?
+a) 5.15
+b) 4.33
+c) 3.29
+*d) 2.56
+
+50. On method of managing the uncertainty is to perform what on the data involved in our managerial decisions?
+a) Simulation
+b) Probability analysis
+c) Critical path analysis
+*d) Risk analysis
+
+51. With simulation, the model is repeated many times and the model’s output for each repetition is used to construct a statistical distribution of all the outcomes. This shows which of the following regarding the decision?
+*a) Risk profile
+b) Critical path
+c) Maximum completion time
+d) Average completion time
+
+52. Which of the following is not a software tool commonly used to manage projects, especially in relation to time and cost budgets?
+a) Microsoft Project
+b) Microsoft Excel
+c) Crystal Ball
+*d) Microsoft Word
+
+53. If deterministic time estimates are used, and if project deadlines are firm, there is a high likelihood that it will what?
+a) Not be necessary to crash any activities in projects
+*b) Be necessary to crash the last few activities of most projects
+c) Be completed on time and within budget
+d) Be completed as per schedule
+
+54. The formula for computing the cost/time slope for each activity that can be crashed is which of the following?
+a) (Crash cost + normal cost) / (crash time + normal time)
+*b) (Crash cost - normal cost) / (crash time - normal time)
+c) (Normal cost + crash cost) / (normal time + crash time)
+d) (Normal cost - crash cost) / (normal time - crash time)
+
+55. When we change technology, we may also be changing the level of what in carrying out the activity?
+a) Risk
+b) Money
+c) Time
+*d) All of the above
+
+56. Economically speaking, crashing a project creates a technology change in what function for an activity?
+a) Deliverable demand function
+*b) Production function
+c) Audit function
+d) Deliverable supply function
+
+57. When crashing a project, our first task is to develop what?
+*a) A table or graph of the cost of a project as a function of the project’s possible completion dates
+b) A schedule that shows the risks associated with each activity in the project
+c) A list that shows the activities and the events of a project without referring to the costs
+d) A table showing the noncritical activities and the cost associated with each of those activities
+
+58. The two principles to follow when crashing a project focuses on the what?
+*a) Critical path and selects the least expensive alternative
+b) Critical path and selects the most expensive alternative
+c) Shortest path and selects the least expensive alternative
+d) Critical path and selects the most expensive alternative
+59. The points between the extreme points of the relationship between time use and resource use represent what?
+a) Time constrained projects
+b) Resource constrained projects
+*c) Alternative trade-offs between time and resources
+d) A non-feasible solution space of trade-off alternatives related to time and resource use
+
+60. The Resource Allocation Problem This describes the amounts of individual resources an existing schedule requires during specific time periods.
+*a) Resource loading
+b) Resource leveling
+c) Scope loading
+d) Resource succeeding
+
+61. Resource Loading This aims to minimize the period-by-period variations in resource loading by shifting tasks within their slack allowances. The purpose is to create a smoother distribution of resource usage.
+a) Resource loading
+*b) Resource leveling
+c) Scope loading
+d) Resource succeeding
+
+62. A good rule-of-thumb is not to schedule a scarce resource for more than what percentage of capacity?
+a) 70-75 percent
+b) 75-80 percent
+c) 80-85 percent
+*d) 85-90 percent
+63. The principal reason why a project manager is surprised by resource constraints on a project is the failure to include what in risk identification activities?
+*a) Resource availability
+b) Resource cost
+c) Resource mobility
+d) Resource skill
+
+64. The two fundamental approaches to constrained allocation problems are which of the following?
+a) Heuristic approaches and rules of thumb
+b) Linear programming approaches and optimization models
+*c) Heuristic approaches and optimization models
+d) Goal programming and trial and error
+
+65. Which approach to constrained resource scheduling problems is the only feasible method of attacking large, nonlinear, complex problems that tend to occur in the real world of project management?
+a) Goal programming
+*b) Heuristic
+c) Optimization modeling
+d) Linear programming
+
+66. Most heuristic solution methods start with what and analyze resource usage period by period, resource by resource?
+a) GERT schedule
+b) Gantt chart
+*c) PERT/CPM schedule
+d) Master schedule
+
+67. If a contradiction or conflict between constraints is detected, what should always take precedence?
+*a) Technological necessities
+b) Time constraints
+c) Resource constraints
+d) Managerial preferences
+
+68. This heuristic provides a general solution for critical path and time and is usually the default rule for a schedule.
+*a) As soon as possible
+b) As late as possible
+c) Minimum slack first
+d) Shortest task first
+
+69. The usual purpose of this scheduling heuristic is to delay cash outflows as long as possible.
+a) Minimum slack first
+b) Shortest task first
+c) Most successors
+*d) As late as possible
+
+70. The methods to find an optimal solution to the constrained resource scheduling problem fall into two categories. What are they?
+a) Mathematical programming and linear programming
+*b) Mathematical programming and enumeration
+c) Statistical analysis and simulation
+d) Quantified heuristics and gaming
+71. Using this heuristic method, the project team should be able to complete the maximum number of tasks during a given period of time.
+a) As soon as possible
+b) As late as possible
+*c) Shortest task first
+d) Minimum slack first
+
+72. Studies have shown that this scheduling heuristic method usually results in the minimum amount of project schedule slippage, best utilization of facilities, and minimum total system occupancy time.
+a) As soon as possible
+b) As late as possible
+c) Shortest task first
+*d) Minimum slack first
+
+73. Which of the following describes a situation where priorities are assigned to activities according to some rule not associated with task length, slack, or resource requirements?
+a) Student’s syndrome
+*b) Arbitrary
+c) Most successors
+d) Most resources
+
+74. Using this priority rule, activities are ordered by use of a specific resource, with the largest user heading the list.
+a) As Soon As Possible
+b) As Late As Possible
+c) Shortest Task First
+*d) Most Resources First
+75. Using this priority rule, tasks are ordered in terms of duration, with the shortest first.
+a) As Soon As Possible
+b) As Late As Possible
+*c) Shortest Task First
+d) Most Resources First
+
+76. Using this priority rule, all activities are scheduled as late as possible without delaying the project.
+a) As Soon As Possible
+*b) As Late As Possible
+c) Shortest Task First
+d) Most Resources First
+
+77. This is the default rule for scheduling. This provides the general solution for critical path and time.
+*a) As Soon As Possible
+b) As Late As Possible
+c) Shortest Task First
+d) Most Resources First
+
+78. This heuristic orders activities by the amount of slack, least slack going first.
+*a) Minimum Slack First
+b) Most Critical Followers
+c) Most Successors
+d) Arbitrary
+
+
+79. Tasks are arranged by number of activities following them.
+a) Minimum Slack First
+b) Most Critical Followers
+*c) Most Successors
+d) Arbitrary
+
+80. Priorities are assigned to activities according to some rule not associated with task length, slack, or resource requirements.
+a) Minimum Slack First
+b) Most Critical Followers
+c) Most Successors
+*d) Arbitrary
+
+81. Tasks are arranged by number of critical activities following them.
+a) Minimum Slack First
+*b) Most Critical Followers
+c) Most Successors
+d) Arbitrary
+
+82. The usual purpose of this heuristic is to defer cash outflows as long as possible.
+a) As Soon As Possible
+*b) As Late As Possible
+c) Shortest Task First
+d) Most Resources First
+
+
+83. The assumption behind this rule is that more important tasks usually place a higher demand on scarce resources.
+a) As Soon As Possible
+b) As Late As Possible
+c) Shortest Task First
+*d) Most Resources First
+
+84. This provides the general solution for critical path and time.
+*a) As Soon As Possible
+b) As Late As Possible
+c) Shortest Task First
+d) Most Resources First
+
+85. In general, this rule will maximize the number of tasks that can be completed by a system during some time period.
+a) As Soon As Possible
+b) As Late As Possible
+*c) Shortest Task First
+d) Most Resources First
+
+86. One of the problems that Goldratt observed was that if an activity has slack time, the task might become delayed until the slack is removed. This is referred to as what?
+a) Goldratt’s Law
+b) Murphy’s Law
+c) The delay game
+*d) The student syndrome
+
+87. Thoughtless optimism, the “student syndrome,” and multitasking to reduce idle time can each contribute to what?
+a) Slack
+b) Pessimistic bias
+*c) Optimistic bias
+d) Feeder buffer
+
+88. Using Goldratt’s meaning of the word “dependent,” the activities of a project can be ordered into paths based on their resource dependencies as well as on their technological precedence requirements. The longest of these paths of sequentially time-dependent activities is known as the what?
+a) Priority chain
+*b) Critical chain
+c) Dependency path
+d) Heuristic path
+
+89. The tasks that logically precede a particular task in time are referred to as what?
+a) Successors
+b) Followers
+*c) Predecessors
+d) Priorities
+
+90. Three important parameters used to assess the effectiveness of a scheduling system include schedule slippage, in-process inventory, and what?
+*a) Resource utilization
+b) Time utilization
+c) Management delay
+d) Schedule utilization
+
+91. With respect to project scheduling, what is the amount of work waiting to be processed because there is a shortage of some resource>
+*a) In-process inventory
+b) Schedule slippage
+c) Resource utilization
+d) Management delay
+
+92. This is collecting, recording, and reporting information concerning any and all aspects of project performance that the project manager or others in the organization wish to know.
+a) Initiating
+b) Planning
+c) Controlling
+*d) Monitoring
+
+93. An appropriate and common secondary user for monitoring includes what?
+*a) Auditing, learning from mistakes, and reporting progress and status
+b) Exercising effective control over the project
+c) Evaluating current status of the project
+d) Fixing the blame when things go wrong
+
+94. Alderton suggests telltale signs of project trouble. The following description is for which one? Knowing how much leeway there is in your schedule and budget for each task, and where delays or cost overruns can be made up, keeps a project out of trouble.
+a) Muddy waters
+*b) Unconstrained constraints
+c) Suspicious status reports
+d) Discord and drama
+95. Alderton suggests telltale signs of project trouble. The following description is for which one? Vague or overly optimistic language such as “very soon” or “marginal increase” in costs also indicates trouble ahead.
+a) Muddy waters
+b) Unconstrained constraints
+*c) Suspicious status reports
+d) Discord and drama
+
+96. Alderton suggests telltale signs of project trouble. The following description is for which one? Unhappy team members can cause major trouble in the project.
+a) Muddy waters
+b) Unconstrained constraints
+c) Suspicious status reports
+*d) Discord and drama
+
+97. Alderton suggests telltale signs of project trouble. The following description is for which one? The scope is not well defined or well understood.” Vague or incomplete project requirements are a major red flag.
+*a) Muddy waters
+b) Unconstrained constraints
+c) Suspicious status reports
+d) Discord and drama
+
+98. The project control process should be viewed as this, with revised plans and schedules (if warranted) following corrective actions. The project control process should run continuously until the project is completed.
+*a) Closed loop system
+b) Open loop system
+c) Open environment
+d) Earned value plan
+99. According to the authors, the key items to be planned, monitored, and controlled are what?
+a) Schedule, budget, and financial stability
+b) Schedule, quality, performance, and customer satisfaction
+c) Schedule, budget, and feasibility
+*d) Schedule, budget, and performance
+
+100. The first step in setting up a monitoring system is to what?
+a) Collect existing data to see what data is relevant and available
+b) Collect every available piece of information so it can be analyzed
+c) Use whatever information is available
+*d) Identify the key factors to be controlled
+
+101. For each factor to be measured during monitoring; performance criteria, standards, and what should be established?
+*a) Data collection procedures
+b) Mechanized systems
+c) Automated systems
+d) Audit checks
+
+102. The most common mistake made when monitoring data is to gather information that is clearly related to project performance but what?
+a) Is so volatile that trends cannot be detected
+*b) Has little or no probability of changing significantly between collection periods
+c) Is too unusual to use
+d) Cannot be captured in the mechanized PMIS
+
+103. A status report that is vague or contains overly optimistic language like “very soon” or “marginal increase” in costs is referred to as what?
+*a) Suspicious
+b) Paralyzed
+c) Incomplete
+d) Risky
+
+104. Vague or incomplete project requirements are an example of which telltale sign that a project is in trouble?
+*a) Muddy waters
+b) Mysterious stakeholders
+c) Unconstrained constraints
+d) Scope creep
+
+105. There are several conventions used to aid in estimating percent completion. Which does the following describe? This commonly used rule is also based on percentages, but uses time (or cost) as the critical input.
+a) 50-50 rule
+b) 0-100 percent rule
+c) Critical input use
+*d) Proportionality
+
+106. There are several conventions used to aid in estimating percent completion. Which does the following describe? This rule assigns task progress according to the amount of an important input that has been used.
+a) 50-50 rule
+b) 0-100 percent rule
+*c) Critical input use
+d) Proportionality
+
+107. There are several conventions used to aid in estimating percent completion. Which does the following describe? This rule allows no credit for work until the task is complete.
+a) 50-50 rule
+*b) 0-100 percent rule
+c) Critical input use
+d) Proportionality
+
+108. There are several conventions used to aid in estimating percent completion. Which does the following describe? Fifty percent completion is assumed when the task is begun, and the remaining 50 percent when the work is complete.
+*a) 50-50 rule
+b) 0-100 percent rule
+c) Critical input use
+d) Proportionality
+109. Reports for these stakeholders have a need for detailed information about individual tasks and the factors affecting such tasks.
+a) Top executives
+*b) Lower-level personnel
+c) All the stakeholders
+d) Client
+
+110. What is the most likely project report to be issued periodically?
+a) Milestone report
+b) Resource report
+c) Variances report for senior financial management
+*d) Progress reports for senior management
+
+111. What is the relationship between management level and report details?
+a) Senior management receives more reports than lower levels
+b) Senior management receives the reports as lower levels
+*c) Senior management receives fewer reports than lower levels
+d) There is no relationship
+
+112. For project management, there are three distinct types of reports. Which of the following would be used in response to a special problem?
+a) Daily
+b) Routine
+c) Exception
+*d) Special analysis
+
+113. For project management, there are three distinct types of reports. Which of the following is not one of those three types?
+*a) Daily
+b) Routine
+c) Exception
+d) Special analysis
+
+114. This can often give the project manager early warning signals of potential problems in a project and help understand the relationships of individual tasks to one another and to the overall project.
+*a) Detailed and timely reports
+b) Executive summaries
+c) Scope change reports
+d) The WBS
+
+115. Which of the following is not a common difficulty in the design of project reports?
+a) Providing too much detail
+*b) Having too many interface modules
+c) Poor correspondence to the parent firm’s reporting system
+d) Poor correspondence between the planning and monitoring systems
+
+116. The earned value rule that divides the actual task time-to-date by the scheduled time for the task to calculate percent complete is called what rule?
+a) 50-50
+b) 0-100 percent
+c) Critical input use
+*d) Proportionality
+
+117. In earned value analysis, the 50-50 rule assumes what?
+a) 50 percent is earned when the task is half done and 50 percent is earned at completion
+*b) 50 percent is earned when the task begins and 50 percent is earned at completion
+c) 50 percent is earned when the task begins and 50 percent is earned at the halfway stage
+d) 50 percent is earned when the project is planned and 50 percent is earned when the project is over
+
+118. There are several conventions used to aid in estimating percentage completion. Which of the following is the most conservative?
+a) 50-50 rule
+*b) 0-100 percent rule
+c) Critical input use
+d) Proportionality
+
+119. There are several conventions used to aid in estimating percentage completion. Which of the following is the most popular?
+*a) 50-50 rule
+b) 0-100 percent rule
+c) Critical input use
+d) Proportionality
+
+120. In earned value Analysis, the 0 - 100 percent rule allows what?
+a) 100 percent credit before starting work and 0 percent credit after the completion
+b) 0 percent credit when work begins and 100 percent credit when the project is complete
+*c) 0 percent credit when work begins and 100 percent credit at completion of the activity
+d) 0 percent credit at completion of the activity and 100 percent credit at formal acceptance during scope verification
+
+121. In earned value analysis, if the cost variance is (-$10,000), then what?
+a) The cost variance is favorable
+*b) The cost variance is unfavorable
+c) The scheduled variance is favorable
+d) The scheduled cost avoidance is unfavorable
+
+122. In earned value analysis, EAC refers to the what?
+*a) Estimated cost at completion
+b) Estimated actual cost
+c) Eliminated annual cost
+d) Estimated annual cost
+
+
+123. In earned value analysis, BAC refers to the what?
+a) Budgeted annual cost
+*b) Budget at completion
+c) Budget at close-out
+d) Big annual cost
+
+124. If CPI = 1.05, then this is favorable.
+a) Time variance
+b) Schedule variance
+*c) Cost variance
+d) Performance variance
+
+125. In earned value analysis, which variance is computed as the earned value minus the actual cost of work performed?
+a) Schedule variance
+*b) Cost variance
+c) Time variance
+d) CPI
+
+126. If CSI is less than 1, it is indicative of a what?
+*a) Problem
+b) Good project
+c) Efficient project
+d) Budget error
+
+
+127. A majority of uncertainty has its source in systems that lie outside the project, in its what?
+*a) Environment
+b) Stakeholder area
+c) Sourcing model
+d) Control zone
+
+128. There are no purely mechanistic problems on projects. All problems have this element, too.
+a) Computer
+b) Client
+c) Workers
+*d) Human
+
+129. By and large, people respond to the goal-directedness of control systems in one of three general ways. Which of the following is not one of these ways?
+a) By active and positive participation and goal seeking
+b) By passive participation in order to avoid loss
+c) By active but negative participation and resistance
+*d) By actively working to change the goals of the project
+
+130. Control is focused on three elements of a project. What are they?
+a) Scope, quality, and customer satisfaction
+b) Performance, delivery, and cost
+*c) Scope, cost, and time
+d) Cost, time, and customer satisfaction
+
+131. On a project, which area does the following impact? Quality or reliability problems occur.
+*a) Scope
+b) Cost
+c) Time
+d) None of the above
+
+132. On a project, which area does the following impact? Technological breakthroughs affect the project.
+*a) Scope
+b) Cost
+c) Time
+d) None of the above
+
+133. On a project, which area does the following impact? The scope of the work increases.
+a) Scope
+*b) Cost
+c) Time
+d) None of the above
+
+134. On a project, which area does the following impact? Corrective control was not exercised in time.
+a) Scope
+*b) Cost
+c) Time
+d) None of the above
+
+135. On a project, which area does the following impact? Task sequencing was incorrect.
+a) Scope
+b) Cost
+*c) Time
+d) None of the above
+
+136. On a project, which area does the following impact? Necessary preceding tasks were incomplete.
+a) Scope
+b) Cost
+*c) Time
+d) None of the above
+
+137. Physical asset control is concerned with these types of asset maintenance.
+a) Detective or estimative
+b) Addition or removal
+c) Detection or estimation
+*d) Preventive or corrective
+
+138. When performing control, project managers need to be attentive to what?
+a) Maintaining laissez faire leadership
+b) Avoiding directive behaviors
+*c) Regulation and conservation equally
+d) Regulation more than conservation
+
+
+139. The two fundamental objectives of control are the regulation of results and what?
+a) Procurement of organizational assets
+b) Distribution of organizational assets
+*c) Stewardship of organizational assets
+d) Refurbishing of organizational assets
+
+140. Identify the item that is not one of the three types of control processes described by the authors.
+a) Cybernetic control
+*b) Robotic control
+c) Go/no-go control
+d) Postcontrol
+
+141. Most control systems used in project management today fall into this category of control system.
+a) Cybernetic control
+b) Robotic control
+*c) Go/no-go control
+d) Postcontrol
+
+142. Which of the following is the key feature of cybernetic control systems?
+a) Manual operations
+b) Directional controls
+*c) Automatic operation
+d) Specific preconditions
+
+
+143. An automatic control system containing a negative feedback loop is referred to as
+*a) Cybernetic
+b) Go/no-go
+c) Postcontrol
+d) Critical ratio
+
+144. The cybernetic control system that acts to reduce deviations from standard is called a what?
+a) Nonautomatic modification
+b) Critical ratio
+c) Positive feedback loop
+*d) Negative feedback loop
+
+145. This controls take the form of testing to see if some specific precondition has been met.
+a) Postcontrol
+*b) Go/no-go
+c) Cybernetic
+d) Monitoring
+
+146. These controls are usually viewed as helpful rather than as a source of unwelcome pressure if the controlees perceive themselves as able to perform inside the prescribed limits.
+*a) Steering
+b) Negative feedback
+c) Postcontrols
+d) Cybernetic
+
+147. Perhaps the most difficult task in creating a cybernetic control system is what?
+a) Finding a common standard for all the elements we wish to control
+b) Limiting the elements we wish to control to a reasonable number
+*c) Setting the standards for each element of output we wish to control
+d) Selling top management on the list of elements to be controlled
+
+148. Go/no-go controls operate how?
+a) Continuously
+b) Only when exceptions are detected
+*c) Only when and if the controller uses them
+d) Only at phase gate reviews
+
+149. Because project milestones may not occur at periodic intervals, go/no-go controls should be linked to what, not simply to the calendar.
+*a) Actual plans and to the occurrence of real events
+b) Corporate budgeting process
+c) Portfolio management review process
+d) Capital budgeting process
+
+150. The most important rule for any subordinate is the Prime Law of Life on any project is what?
+*a) Never let the boss be surprised!
+b) Newton’s Law
+c) Parkinson’s Law
+d) Prime Directive
+
+151. This process controls the project at various points in the life cycle to make sure that the project remains on course. This is opposed to waiting until the project is completed and then finding out it doesn’t meet the objectives of the organization
+a) Portfolio
+b) Phased-step
+*c) Phase-gate
+d) Overarching
+
+152. The project manager should ensure that the status reports given to senior management contain information that is current enough to be what?
+a) Understandable
+b) Explainable
+c) Meaningful
+*d) Actionable
+
+153. PMBOK recognizes the importance of what is called OPA. What does OPA stand for?
+*a) Organizational Process Assets
+b) Operational Project Accounts
+c) Optimal Program Arrangements
+d) Original Procedural Architecture
+
+154. These controls are seen as much the same as a report card.
+*a) Postcontrols
+b) WBSs
+c) Critical ratios
+d) Cybernetics
+
+155. These controls are directed towards improving chances for future projects to meet their goals.
+*a) Postcontrols
+b) Go/no-go decisions
+c) Cybernetics
+d) Negative feedback loops
+
+156. Post-project controls or reviews are examples of what?
+*a) Postcontrols
+b) Go/no-go decisions
+c) Cybernetics
+d) Inefficiencies
+
+157. The culmination of the postcontrol report is a set of recommendations covering what?
+a) Everything that went wrong with the project
+b) Who was at fault for the errors in the project
+c) How the project performed relative to the initial project plan
+*d) The ways that future projects can be improved
+
+158. Scope creep can be caused by who?
+a) Customer
+b) Team members
+c) Audit team
+*d) Customer and team members
+
+
+159. The critical ratio control chart uses a ratio made up of two parts -- the ratio of actual progress to scheduled progress, and the what?
+a) Ratio of earned value to planned cost
+*b) Ratio of budgeted cost to actual cost
+c) Ratio of actual cost to budgeted cost
+d) Ratio of planned cost to earned value
+
+160. This is calculated as (actual progress/scheduled progress) × (budgeted cost/actual cost)
+*a) Critical ratio
+b) Highlighted ratio
+c) Cybernetic ratio
+d) Efficiency ratio
+
+161. This is a management approach that may be used to make comparisons to “best in class” practices across organizations
+a) Processing
+*b) Benchmarking
+c) Leveling
+d) Standardizing
+
+162. Project changes result from three basic causes. Which of the following is not one of those causes?
+a) Uncertainty about the technology on which the work of the project or its output is based
+b) An increase in the knowledge base or sophistication of the client/user leading to scope creep
+*c) Changes to the environment in which the project is being completed
+d) A modification of the rules applying to the process of carrying out the project or to its output
+
+163. Thamhain (2013) found that this was not only the most frequent risk class but also had the most impact on project performance.
+a) Increasing stakeholder involvement
+b) Changing leadership
+c) Decreasing costs
+*d) Changing project requirements
+
+164. Change control systems, in some industries, are part of a firm’s what?
+*a) Configuration management system
+b) Internal IDC system
+c) Cybernetic system
+d) Early warning system
+
+165. In order to control creative projects the project manager must adopt one or some combination of three general approaches to the problem. Which of the following is not one of these approaches?
+a) Control of input resources
+*b) Creativity check
+c) Process review
+d) Personnel reassignments
+
+166. This tries to capture the essence of project successes and failures so that future projects can benefit from past experiences.
+a) Auditing
+*b) Postcontrol
+c) Baselining
+d) Ruling
+
+167. The project audit covers what?
+a) Only financial matters
+b) Everything except operating matters
+c) Only ethical and financial matters
+*d) Any specified scope of importance to management
+
+168. This appraises the progress and performance of a project compared to its planned progress and performance or to the progress and performance of other similar projects.
+a) Project control
+*b) Project evaluation
+c) Project monitoring
+d) Risk management
+
+169. Postcontrol cannot change the past, but it tries to capture the essence of project successes and failures so that future projects can benefit from past experiences. The PMBOK refers to this as
+a) audits
+*b) lessons learned
+c) feedback loops
+d) evaluation cycles
+
+170. This is one of the four independent dimensions of project success, and is focused on meeting both the budget and schedule established in the project plan.
+*a) Project efficiency
+b) Customer impact/satisfaction
+c) Business/direct success
+d) Future potential
+171. Which of the following is not one of the top three project success factors, from a project manager’s perspective?
+a) Customer impact/satisfaction
+b) Business/direct success
+*c) Future potential
+d) Efficiency
+
+172. This dimension of project success includes the obvious factors of meeting the project's technical and operational specifications. It also includes factors relating to loyalty and repurchase.
+a) Project efficiency
+*b) Customer impact/satisfaction
+c) Business/direct success
+d) Future potential
+
+173. This dimension of project success is measured primarily in terms of the level of commercial success and market share. For internal projects, however, the factors might include such measures as yields, cycle times, processing steps, quality, and so on.
+*a) Business/direct success
+b) Customer impact/satisfaction
+c) Project efficiency
+d) Future potential
+
+174. This dimension of project success includes factors relating to opening a new market, developing a new line of products or services. Alternatively, if an internal project, success factors include developing new technologies, skills, or competencies.
+a) Project efficiency
+b) Customer impact/satisfaction
+c) Business/direct success
+*d) Future potential
+175. Identification of the direct goals of a project requires what?
+a) A reading of the project structure
+*b) A reading of the project proposal
+c) A reading of the budget
+d) A reading of the WBS
+
+176. These goals are unplanned but important contributions to the project and its parent.
+a) Direct
+b) Secondary
+c) Off-book
+*d) Ancillary
+
+
+177. There are tough problems associated with finding the ancillary goals of a project.
+a) If a goal is not openly acknowledged, project team members need not fear that their performance can be weighed and found wanting.
+b) Members of a project team are never quite comfortable in the presence of an auditor/evaluator.
+*c) It is often very difficult for the project manager and senior management to agree on the ancillary goals.
+d) The diverse set of direct and ancillary, project, and individual goals do not bear clear, organizationally determined priorities.
+
+178. A meeting place for the project team, a display area for the charts that show the project’s progress, a central repository for project files and reports, and an office for the project management and other project administrators.
+a) Project office
+b) Project conference room
+*c) War room
+d) Project club house
+
+179. This section of the project audit report contains the auditor’s conclusions regarding progress together with recommendations for any changes.
+*a) Future project status
+b) Critical management issues
+c) Introduction
+d) Risk management
+180. This section of the project audit report contains a description of the project to provide a framework of understanding for the reader.
+a) Future project status
+b) Critical management issues
+*c) Introduction
+d) Risk management
+181. This section of the project audit report should contain a review of major issues associated with the project and their projected impact on project time/cost/scope.
+a) Future project status
+b) Critical management issues
+c) Introduction
+*d) Risk management
+
+182. This section of the project audit report should contain all issues that the auditor feels require close monitoring by senior management.
+a) Future project status
+*b) Critical management issues
+c) Introduction
+d) Risk management
+
+183. The formal audit report may be presented in various formats but should, at a minimum, contain comments on a number of points. Indicate which part of the report discusses the following: What assumptions or limitations affect the data in the audit?
+a) Current status of the project
+b) Risk assessment
+c) Information pertinent to other projects
+*d) Limitations of the audit
+
+184. The formal audit report may be presented in various formats but should, at a minimum, contain comments on a number of points. Indicate which part of the report discusses the following: Does the work actually completed match the planned level of completion?
+*a) Current status of the project
+b) Risk assessment
+c) Information pertinent to other projects
+d) Limitations of the audit
+
+185. The formal audit report may be presented in various formats but should, at a minimum, contain comments on a number of points. Indicate which part of the report discusses the following: What is the potential for project failure or monetary loss?
+a) Current status of the project
+*b) Risk assessment
+c) Information pertinent to other projects
+d) Limitations of the audit
+
+186. The formal audit report may be presented in various formats but should, at a minimum, contain comments on a number of points. Indicate which part of the report discusses the following: What lessons learned from the project being audited can be applied to other projects being undertaken by the organization?
+a) Current status of the project
+b) Risk assessment
+*c) Information pertinent to other projects
+d) Limitations of the audit
+187. This is a thorough examination of the management of a project, its methodology and procedures, its records, its properties, its budgets and expenditures, and its degree of completion. It may deal with the project as a whole, or only with a part of the project.
+a) ethical audit
+b) project methodology
+*c) project audit
+d) project well-check
+
+188. We have seen a rise in agile management for projects with what?
+a) High costs
+*b) Uncertain scope
+c) Low employee morale
+d) Low quality
+
+189. Two of the most common limits on the depth of an investigation and level of detail presented in an audit report are what?
+a) The personality of the auditor and cooperation received
+b) Scope and objectives
+c) Computer support and existing documentation
+*d) Money and time
+
+190. The accumulation, storage, and maintenance of auditable data are important cost elements. Such storage may be critically important in meeting the legal test of what?
+a) Completeness
+b) Accuracy
+*c) Due diligence
+d) Capacity
+
+191. Project morale may suffer if the project audit report is not written with what?
+a) Honest tone
+b) Complete story
+c) Stakeholder’s perspective
+*d) Constructive tone
+
+192. Audits done early in the project lifecycle are often focused on what?
+*a) Technical issues
+b) Management issues
+c) Financial issues
+d) Personnel issues
+
+
+193. A typical detailed audit is conducted when what is required?
+*a) A follow-up to the general audit
+b) Effectiveness
+c) An ethical audit
+d) Full disclosure
+
+194. For audits made late in the project's life, these are major matters of interest.
+a) Technical issues
+*b) Management issues
+c) Financial issues
+d) Personnel issues
+
+
+195. The value of project audits/evaluations conducted during the post-project stage will depend on the what?
+a) Links to future projects
+b) Costs of future projects
+*c) Applicability of findings to future projects
+d) Conformity of future projects
+
+196. If the audit report is to serve as a communication device, there should be a what for such documents?
+a) Repository
+*b) Predetermined distribution list
+c) Stakeholder register
+d) Communication manager
+
+197. This section of an audit report contains the auditor’s conclusions regarding progress together with recommendations for any changes in technical approach, schedule, or budget that should be made in the remaining tasks.
+a) Introduction
+b) Current status
+*c) Future project status
+d) Critical management issues
+
+198. This section of an audit report should contain the following measures of performance: cost, schedule, scope, and quality.
+a) Introduction
+*b) Current status
+c) Future project status
+d) Critical management issues
+
+199. This section of an audit report contains a description of the project to provide a framework of understanding for the reader.
+*a) Introduction
+b) Current status
+c) Future project status
+d) Critical management issues
+
+200. This section of an audit report contains a description of the project to provide a framework of understanding for the reader. Project objectives are clearly delineated.
+a) Current status
+b) Future project status
+*c) Introduction
+d) Risk management
+201. This section of the audit should be reported as of the time of the audit. It should contain the following measures of performance: cost, schedule, progress, and quality.
+a) Future project status
+b) Introduction
+c) Risk management
+*d) Current status
+
+202. This is a measure of the degree to which the output of a system conforms to pre-specified characteristics.
+a) Scope
+*b) Quality
+c) Cost
+d) Schedule
+
+203. This section of the audit report contains the auditor's conclusions regarding progress together with recommendations for any changes in technical approach, schedule, or budget that should be made in the remaining tasks.
+a) Introduction
+b) Current project status
+*c) Future project status
+d) Risk management
+
+204. This section of an audit report includes all issues the auditor feels require close monitoring by senior management.
+a) Introduction
+b) Current status
+c) Future project status
+*d) Critical management issues
+
+205. This section of the audit report should contain a review of major risks associated with the project and their projected impact on project time/cost/performance.
+*a) Risk management
+b) Current project status
+c) Future project status
+d) Introduction
+
+206. This section of the audit report should contain all issues that the auditor feels require close monitoring by senior management, along with a brief explanation of the relationships between these issues and the objectives of the project.
+a) Introduction
+*b) Critical management issues
+c) Current project status
+d) Future project status
+
+207. During the audit, the auditor/evaluator must maintain what and treat all materials gathered as confidential until the audit is formally released?
+*a) Political and technical independence
+b) Political independence
+c) Technical independence
+d) Technical dependence
+
+208. Which part of a financial audit deals with format dictated by legal regulations and professional standards?
+a) Measurement
+*b) Record-keeping system
+c) Recommendations
+d) Qualifications to the audit report
+
+209. Which part of a financial audit deals mostly in financial terms?
+*a) Measurement
+b) Record-keeping system
+c) Recommendations
+d) Qualifications to the audit report
+
+210. In which part of a financial audit is it customary to qualify statements if conditions dictate, but strong managerial pressure not to do so?
+a) Measurement
+b) Record-keeping system
+c) Recommendations
+*d) Qualifications to the audit report
+
+211. Which part of a financial audit usually has few or none, often restricted to management of accounting system?
+a) Measurement
+b) Record-keeping system
+*c) Recommendations
+d) Qualifications to the audit report
+
+212. Which component of project audits has the characteristic of no standard system, uses any system desired by individual organization or dictated by contract?
+a) Measurement
+*b) Record-keeping system
+c) Recommendations
+d) Qualifications to the audit report
+
+213. Which component of project audits has the characteristic of financial terms plus schedule, progress, resource usage, status of ancillary goals?
+*a) Measurement
+b) Record-keeping system
+c) Recommendations
+d) Qualifications to the audit report
+
+214. Which component of project audits has the characteristic of focusing on shortcomings of audit process?
+a) Measurement
+b) Record-keeping system
+c) Recommendations
+*d) Qualifications to the audit report
+
+215. Which component of project audits has the characteristic of often required, and may cover any aspect of the project or its management?
+a) Measurement
+b) Record-keeping system
+*c) Recommendations
+d) Qualifications to the audit report
+
+216. Which stage of a project has the following associated value of a project audit? Less useful, plan frozen, flexibility of team limited.
+a) Initiation
+*b) Baseline schedule
+c) Implementation
+d) Preliminary plan/schedule budget
+
+217. Which stage of a project has the following associated value of a project audit? More or less useful, depending on importance of project methodology to successful implementation.
+a) Initiation
+b) Baseline schedule
+*c) Implementation
+d) Preliminary plan/schedule budget
+
+218. Which stage of a project has the following associated value of a project audit? Very useful, particularly for setting measurement standards to ensure conformance with standards.
+a) Initiation
+b) Baseline schedule
+c) Implementation
+*d) Preliminary plan/schedule budget
+
+219. Which stage of a project has the following associated value of a project audit? Significant value if audit takes place early—prior to 25 percent completion of initial planning stage.
+*a) Initiation
+b) Baseline schedule
+c) Implementation
+d) Preliminary plan/schedule budget
+
+220. This step involves starting the audit process, defining the purpose and scope of the audit, and gathering sufficient information to determine the proper audit methodology.
+*a) Project audit initiation
+b) Project baseline definition
+c) Establishing an audit database
+d) Preliminary analysis of the project
+
+221. This step is to create a storage file for use by the audit team.
+a) Project audit initiation
+b) Project baseline definition
+*c) Establishing an audit database
+d) Preliminary analysis of the project
+
+222. This phase of the cycle normally consists of identifying the performance areas to be evaluated, determining standards for each area through benchmarking, and so on.
+a) Project audit initiation
+*b) Project baseline definition
+c) Establishing an audit database
+d) Preliminary analysis of the project
+
+223. In this stage of the project, judgments are made.
+a) Project audit initiation
+b) Project baseline definition
+c) Establishing an audit database
+*d) Preliminary analysis of the project
+
+224. This part of the audit life cycle includes the preparation of the audit report, organized by whatever format has been selected for use.
+*a) Audit report preparation
+b) Project audit termination
+c) Establishing an audit database
+d) Preliminary analysis of the project
+
+
+225. This stage concludes the project audit.
+a) Audit report preparation
+*b) Project audit termination
+c) Establishing an audit database
+d) Preliminary analysis of the project
+
+226. Which of the following is not a project audit life cycle event?
+a) Project audit initiation
+b) Project baseline definition
+c) Establishing an audit database
+*d) Post-completion analysis of the project
+
+
+227. In order for an audit/evaluation team to be conducted with skill and precision, all of the following conditions must be met, except what?
+a) Proper selection of the team
+*b) Setting a schedule convenient for the auditors
+c) Accessibility of all records and files
+d) Preservation of free contact with the project members
+
+228. The closure stage of the project rarely has much impact on what?
+a) Residual attitudes of the client towards the project
+*b) Technical success or failure of the project
+c) Residual attitudes of senior management towards the project
+d) The preparedness of the project team for the project
+
+229. The process of closure is all of the following except which one?
+a) Always complicated
+b) Almost always inevitable
+c) Never easy
+*d) Straight-forward
+
+230. The four types of project closures are what?
+a) Extinction, addition, integration, and aggravation
+*b) Extinction, addition, integration, and starvation
+c) Extinction, inclination, integration, and starvation
+d) Extinction, addition, implementation, and starvation
+
+231. The special case of closure by extinction wherein the project experiences a sudden demise even though it was lacking obvious signals that death was imminent is known as what?
+a) Closure by integration
+b) Closure by addition
+*c) Termination by murder
+d) Closure by starvation
+
+232. When a decision is made to terminate a project by extinction, the most noticeable event is what?
+*a) All activity on the substance of the project ceases
+b) All organizational activity related to the project ceases
+c) All further expenditures related to the project are immediately blocked
+d) All activity on the project ceases
+
+233. The special case of closure by extinction wherein the project experiences a sudden demise even though it was lacking obvious signals that death was imminent is known as what?
+a) Closure by integration
+b) Closure by addition
+*c) Termination by murder
+d) Closure by starvation
+
+234. Bringing the project into the organization as a separate, ongoing entity is called what?
+a) Closure by starvation
+b) Closure by integration
+c) Closure by extinction
+*d) Closure by addition
+
+235. In closure by integration, project assets are what?
+a) Liquidated
+b) Reassigned to another project
+c) Transferred from the dying project to the newly born division
+*d) Distributed among the existing elements of the parent organization
+
+236. If a project is a major success and it is terminated, by institutionalizing it as a formal part of the parent organization, this is an example of closure by what?
+a) Closure by integration
+*b) Closure by addition
+c) Termination by murder
+d) Closure by starvation
+
+237. When an in-house project is a major success and it is terminated by institutionalizing it as a formal part of the parent organization; this is closure by what?
+*a) Addition
+b) Starvation
+c) Integration
+d) Extinction
+
+238. In general, the problems of integration are related to the level of experience that the parent organization has had with the technology being integrated and to the successful integration of other projects, regardless of technology, how?
+a) Directly proportional
+b) Not proportional
+*c) Inversely proportional
+d) Unrelated
+239. Closure by this happens when decrements to the budget are large enough to prevent further progress on the project and to force the reassignment of many project team members.
+*a) Starvation
+b) Addition
+c) Murder
+d) Integration
+
+240. This is the reduction of the amount of funds available for an activity.
+*a) Budget decrement
+b) Black budget
+c) Budget freeze
+d) Budget set
+
+241. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which does the following describe? Where will the project team go?
+*a) Personnel
+b) Manufacturing
+c) Accounting/finance
+d) Engineering
+
+242. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which does the following describe? Have the project accounts been closed and audited? Do the new department budgets include the additional work needed by the project?
+a) Personnel
+b) Manufacturing
+*c) Accounting/finance
+d) Engineering
+
+243. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which does the following describe? Are all drawings complete and on file? Are operating manuals and change procedures understood?
+a) Personnel
+b) Manufacturing
+c) Accounting/finance
+*d) Engineering
+
+
+
+
+244. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which does the following describe? Is training complete? Are input materials and the required facilities available? Does the production system layout have to be replanned?
+a) Personnel
+*b) Manufacturing
+c) Accounting/finance
+d) Engineering
+
+245. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which one matches the following description? Are all the functional areas aware of the change? Has each made sure that the transition from project to standard operation has been accomplished within standard organizational guidelines?
+a) Information systems/software
+b) Marketing
+*c) Purchasing, distribution, legal, and so on
+d) Risk identification and management
+
+
+246. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which one matches the following description? Have all possible threats to the project been faced, subjected to analysis, and dealt with accordingly?
+a) Information systems/software
+b) Marketing
+c) Purchasing, distribution, legal, and so on
+*d) Risk identification and management
+
+247. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which one matches the following description? Has the new system been thoroughly tested? Have the potential users been properly trained to use the new system?
+*a) Information systems/software
+b) Marketing
+c) Purchasing, distribution, legal, and so on
+d) Risk identification and management
+
+248. Following is a list of a few of the more important aspects of the transition from project to integrated operation that must be considered when the project functions are distributed. Which one matches the following description? Is the sales department aware of the change?
+a) Information systems/software
+*b) Marketing
+c) Purchasing, distribution, legal, and so on
+d) Risk identification and management
+
+249. According to research by Pinto, the two most important critical success factors are what?
+*a) Project mission and top-management support
+b) Trouble-shooting and communication
+c) Communication and personnel
+d) Project mission and communication
+
+250. Most studies have shown that the factors associated with project success or failure are what?
+a) Similar across different industries and the various types of projects
+*b) Different across different industries and the various types of projects
+c) Similar across different industries but different for the various types of projects
+d) Different across different industries but similar for the various types of projects
+251. These closures are a result of conflicts that arise when poor communication or diverse working styles cause employees from different countries to compete for ascendancy or to engage in win/lose negotiations.
+a) Senescence closures
+b) Political closures
+*c) Cross-cultural closures
+d) Chain closures
+
+252. Closures that are typically the result of conflict between senior managers, one of whom may be terminated along with the project, are known as what?
+*a) Political closures
+b) Closure by addition
+c) Closure by integration
+d) Conflict closures
+253. There are several non-technical reasons why projects are terminated. The authors cite three cases where these closures seem to be associated with conflict, even when the conflict was anticipated at the beginning of the project. Which of the following is not one of these reasons?
+*a) Technological closures
+b) Political closures
+c) Senescence closures
+d) Cross-cultural closures
+
+254. Projects that pass away simply because senior managers, the project champion, the PM, and even key project workers lose interest in the project are known as what?
+a) Political closures
+*b) Senescence closures
+c) Conflict closures
+d) Closures by addition
+
+255. It is important to select a project manager who has strong what?
+a) Trouble-shooting skills
+b) Technical skills
+c) Monitoring skills
+*d) Managerial skills
+
+256. The primary criterion for this is whether or not the organization is willing to invest the estimated time and cost required to complete the project, given the project’s current status and current expected outcome.
+a) Continuance
+b) Closure
+*c) Continuance or closure
+d) Extinction
+
+257. During the implementation of project closure, if personnel performance evaluations are required, they should be prepared by who?
+a) Closure manager
+b) Senior manager
+*c) Project manager or immediate supervisor of the team member
+d) Project management office
+
+258. During the implementation of project closure, the closure manager should ensure that what happens?
+a) Delivery and implementation of project results were accomplished regardless of closure method
+b) Formal acceptance of the project is obtained from the project team
+*c) Formal acceptance of the project is acknowledged by the client
+d) The project's documentation is shredded
+
+259. Which of the following is not a common task for a closure manager?
+a) Ensuring completion of the work
+b) Redistributing personnel materials, and equipment
+*c) Communicating with all stakeholders why the project was terminated
+d) Overseeing the closing of the project's books
+
+260. When considering the closure of a project most project managers delay personnel reassignments/release issues as long as possible for all of the following reasons, except what?
+a) Strong reluctance to face interpersonal conflict.
+b) Worry that personnel will lose interest once it becomes known that closure is being considered.
+*c) Unwillingness to approach functional managers about releasing their personnel
+d) Concern that the team members will try to avoid death by stretching out the project as long as possible.
+261. Listed below are four critical success factors for projects. Which one matches the following description? Recruitment, selection, and training of the necessary personnel for the project team.
+a) Project mission
+b) Project schedule/plan
+c) Client consultation
+*d) Personnel
+
+262. Listed below are four critical success factors for projects. Which one matches the following description? Communication, consultation, and active listening to all impacted parties.
+a) Project mission
+b) Project schedule/plan
+*c) Client consultation
+d) Personnel
+
+263. Listed below are four critical success factors for projects. Which one matches the following description? A detailed specification of the individual action steps for project implementation.
+a) Project mission
+*b) Project schedule/plan
+c) Client consultation
+d) Personnel
+
+264. Listed below are four critical success factors for projects. Which one matches the following description? Initial clearly defined goals and general directions.
+*a) Project mission
+b) Project schedule/plan
+c) Client consultation
+d) Personnel
+265. Listed below are four critical success factors for projects. Which one matches the following description? Timely provision of comprehensive control information at each stage in the implementation process.
+a) Technical tasks
+*b) Monitoring and feedback
+c) Communication
+d) Trouble-shooting
+
+266. Listed below are four critical success factors for projects. Which one matches the following description? Availability of the required technology and expertise to accomplish the specific technical action steps.
+*a) Technical tasks
+b) Monitoring and feedback
+c) Communication
+d) Trouble-shooting
+
+267. Listed below are four critical success factors for projects. Which one matches the following description? Ability to handle unexpected crises and deviations from plan.
+a) Technical tasks
+b) Monitoring and feedback
+c) Communication
+*d) Trouble-shooting
+
+268. Listed below are four critical success factors for projects. Which one matches the following description? The provision of an appropriate network and necessary data to all key actors in the project implementation.
+a) Technical tasks
+b) Monitoring and feedback
+*c) Communication
+d) Trouble-shooting
+
+269. The project performance section of the final report does what?
+a) Analyzes the impact of organizational structure on the project
+b) Offers solutions to technical problems that may have occurred
+c) Reviews the administrative practices used during the project
+*d) Compares what the project achieved with what it aimed for
+
+270. The administrative performance section of the final report does what?
+a) Analyzes the impact of administrative structure on the project
+b) Offers solutions to technical problems that may have occurred
+*c) Reviews the administrative practices used during the project
+d) Compares what the project achieved with what it aimed for
+
+271. The techniques of project management section of the final report does what?
+a) Analyzes the impact of organizational structure on the project
+b) Offers solutions to technical problems that may have occurred
+c) Reviews the administrative practices used during the project
+*d) Scrutinizes the methods of planning, control, and risk management
+
+272. What section of the final project report is a comparison of what the project achieved with what the project tried to achieve?
+*a) Project performance
+b) Administrative performance
+c) Organizational structure
+d) Personnel suggestions
+
+273. What section of the final project report contains a review of administrative practices?
+a) Project performance
+*b) Administrative performance
+c) Organizational structure
+d) Personnel suggestions
+
+274. What section of the final project report contains comments regarding how the organizational structure aided or impeded the progress of the project?
+a) Project performance
+b) Administrative performance
+*c) Organizational structure
+d) Personnel suggestions
+
+
+275. The fundamental purpose of the final project report is to do what?
+a) Devote more resources to the project
+b) Finish the work so that payment can be collected
+*c) Improve future projects
+d) Document the errors in the project
+
+276. The end of all activity on a project without extending it in some form is referred to as what?
+*a) Extinction
+b) Addition
+c) Integration
+d) Starvation
+
+277. Bringing the project activities into the organization and distributing them among existing functions is referred to as what?
+a) Closure by extinction
+*b) Closure by integration
+c) Closure by addition
+d) Termination by murder
+
+278. Cutting a project's budget sufficiently to stop progress without actually killing the project is referred to as what?
+a) Closure by addition
+b) Closure by extinction
+*c) Closure by starvation
+d) Closure by subtraction
+
+279. In CPM, what is specified?
+a) Exact levels of uncertainty associated with activities
+b) An expected time, a crash time, and the standard deviation time
+c) Three costs
+*d) Two activity times and two costs
+
+280. Given the formula , what does Z stand for?
+a) The desired project completion time
+b) The critical time of the project
+c) The variance of the critical path
+*d) The number of standard deviations of a standard normal distribution
+
+281. This is an administrator responsible for wrapping up the administrative details of a project.
+a) Stakeholder
+b) Project manager
+c) Program administrator
+*d) Closure manager
