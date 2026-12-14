@@ -54,6 +54,7 @@ jobs:
         run: |
           APP=dd/Build/Products/Release-iphoneos/Study.app
           test -f "$APP/Watch/StudyWatch.app/bank.txt"
+          test -d "$APP/Watch/StudyWatch.app/PlugIns/StudyComplication.appex"
           rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
           zip -qry Study.ipa Payload && ls -lh Study.ipa
 
