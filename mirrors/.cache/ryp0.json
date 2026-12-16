@@ -95,6 +95,12 @@
 "ok": true,
 "version": "0.2.3"
 },
+"https://github.com/Absenti/iBuilder/releases/download/v0.2.4/iBuilder-0.2.4.ipa": {
+"build": "202612161833",
+"bundle": "dev.ibuilder.app",
+"ok": true,
+"version": "0.2.4"
+},
 "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa": {
 "build": "2",
 "bundle": "app.aidoku.Aidoku",
@@ -148,6 +154,12 @@
 "bundle": "dev.fnvshim.game",
 "ok": true,
 "version": "0.1"
+},
+"https://github.com/Arefaris/skyrim-ios/releases/download/v0.2/SKYgame.ipa": {
+"build": "1",
+"bundle": "dev.fnvshim.game",
+"ok": true,
+"version": "0.2"
 },
 "https://github.com/Ayan4k/Ram-Checker/releases/download/Stable/RamChecker.ipa": {
 "build": "9",
@@ -597,6 +609,12 @@
 "ok": true,
 "version": "3.0.2"
 },
+"https://github.com/LinkPass888/CarCanvas/releases/download/v3.0.3/CarCanvas-v3.0.3-unsigned.ipa": {
+"build": "11",
+"bundle": "com.carcanvas.wq",
+"ok": true,
+"version": "3.0.3"
+},
 "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.10/Kazumi_ios_v3.1.10_no_sign.ipa": {
 "build": "30110",
 "bundle": "com.linkpass.kazumi",
@@ -644,6 +662,12 @@
 "bundle": "com.linkpass.kazumi",
 "ok": true,
 "version": "3.1.9"
+},
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.0/Kazumi_ios_v3.2.0_no_sign.ipa": {
+"build": "30200",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.2.0"
 },
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
@@ -824,6 +848,12 @@
 "bundle": "com.nuvio.media",
 "ok": true,
 "version": "1.1.0-beta.8"
+},
+"https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.9/nuvio-1.1.0-beta.9-full-release.ipa": {
+"build": "167",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.9"
 },
 "https://github.com/OMetaVR/DiOShonored/releases/download/v0.1.0-beta.3/DiOShonored-shell.ipa": {
 "build": "1",
@@ -1355,6 +1385,12 @@
 "ok": true,
 "version": "3.3.0"
 },
+"https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa": {
+"build": "1",
+"bundle": "com.stik.stikdebug",
+"ok": true,
+"version": "3.4.0"
+},
 "https://github.com/StikDebug/StikPair/releases/download/v1.2.0/StikPair.ipa": {
 "build": "1",
 "bundle": "com.stik.StikPair",
@@ -1492,6 +1528,12 @@
 "bundle": "org.ipawatch.app",
 "ok": true,
 "version": "1.3.5"
+},
+"https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.3.6/IPA-Watch-1.3.6-unsigned.ipa": {
+"build": "1",
+"bundle": "org.ipawatch.app",
+"ok": true,
+"version": "1.3.6"
 },
 "https://github.com/ahalotaibi/KeyReach-Releases/releases/download/v1.0.2/KeyReach-1.0.2-unsigned.ipa": {
 "build": "42",
@@ -2247,6 +2289,12 @@
 "ok": true,
 "version": "0.9.72"
 },
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.73-preview-sdk27/WQFiles.ipa": {
+"build": "139",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.73"
+},
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
 "bundle": "com.kuschqin.madeira.steamui",
@@ -2611,6 +2659,12 @@
 "ok": true,
 "version": "1.2.5"
 },
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.6-build255/ALink-Apps-Plus-1.2.6-build255.ipa": {
+"build": "255",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.2.6"
+},
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
 "bundle": "dev.playport.app",
@@ -2747,6 +2801,12 @@
 "ok": true,
 "version": "3.1.9"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.2.0/APP_3.2.0.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.2.0"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -2864,6 +2924,12 @@
 "bundle": "com.thebcd69.bcd",
 "ok": true,
 "version": "0.1.1012"
+},
+"https://github.com/thebcd69/bcd-games/releases/download/v0.1.1014/BCD.ipa": {
+"build": "1014",
+"bundle": "com.thebcd69.bcd",
+"ok": true,
+"version": "0.1.1014"
 },
 "https://github.com/thebcd69/bcd-games/releases/download/v0.1.721/BCD.ipa": {
 "build": "721",
