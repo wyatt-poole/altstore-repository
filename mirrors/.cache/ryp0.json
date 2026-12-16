@@ -89,6 +89,12 @@
 "ok": true,
 "version": "0.2.2"
 },
+"https://github.com/Absenti/iBuilder/releases/download/v0.2.3/iBuilder-0.2.3.ipa": {
+"build": "202612160138",
+"bundle": "dev.ibuilder.app",
+"ok": true,
+"version": "0.2.3"
+},
 "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa": {
 "build": "2",
 "bundle": "app.aidoku.Aidoku",
@@ -411,6 +417,12 @@
 "ok": true,
 "version": "2.1.226"
 },
+"https://github.com/ITZproVenom/Arcveil/releases/download/latest-ios/Arcveil-unsigned.ipa": {
+"build": "1016",
+"bundle": "com.arcveil.app",
+"ok": true,
+"version": "3.0.17"
+},
 "https://github.com/ITZproVenom/Gamestream/releases/download/latest-ios-beta/GameStream-unsigned.ipa": {
 "build": "938",
 "bundle": "com.gamestream.app",
@@ -554,6 +566,12 @@
 "bundle": "com.linkpass888.airbeep",
 "ok": true,
 "version": "3.0.5"
+},
+"https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa": {
+"build": "27",
+"bundle": "com.linkpass888.airbeep",
+"ok": true,
+"version": "3.0.8"
 },
 "https://github.com/LinkPass888/CarCanvas/releases/download/v2.1.2/CarCanvas-v2.1.2-unsigned.ipa": {
 "build": "7",
@@ -752,6 +770,12 @@
 "bundle": "novadev.iram-plus",
 "ok": true,
 "version": "1.3.1"
+},
+"https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.2/iRAM-Plus.ipa": {
+"build": "8",
+"bundle": "novadev.iram-plus",
+"ok": true,
+"version": "1.3.2"
 },
 "https://github.com/Niimahz/Anker_build/releases/download/v1.0.0/Anker-v1.0.0-unsigned.ipa": {
 "build": "1",
@@ -1067,6 +1091,18 @@
 "ok": true,
 "version": "3.0.7"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-nuvio-media-579c450d-8f68717f403473ad4fd776fcf713b491f4370df8-2048bf139375.ipa": {
+"build": "167",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.9"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-7929ad2322678278d5e88df0736b3871af00a8aa-1785f099796a.ipa": {
+"build": "5681",
+"bundle": "com.example.piliplus",
+"ok": true,
+"version": "2.2.1"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-cc14046fe1af6a1722e3929fa44e835d1a82ef5e-cc70eafc1d15.ipa": {
 "build": "5674",
 "bundle": "com.example.piliplus",
@@ -1192,6 +1228,12 @@
 "bundle": "com.frizzlem.sideinstaller",
 "ok": true,
 "version": "2.5.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/software-iridium-b8778bc6-317b20b13de2a20dd789c99229edc82bd628c0ae-a6548e7f091f.ipa": {
+"build": "234.1",
+"bundle": "software.iridium",
+"ok": true,
+"version": "0.3.0"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/software-iridium-b8778bc6-ceb15959d76982974579d6c0b6487258f7587948-034901571c8a.ipa": {
 "build": "231.1",
@@ -1445,6 +1487,12 @@
 "ok": true,
 "version": "1.3.4"
 },
+"https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.3.5/IPA-Watch-1.3.5-unsigned.ipa": {
+"build": "1",
+"bundle": "org.ipawatch.app",
+"ok": true,
+"version": "1.3.5"
+},
 "https://github.com/ahalotaibi/KeyReach-Releases/releases/download/v1.0.2/KeyReach-1.0.2-unsigned.ipa": {
 "build": "42",
 "bundle": "dev.keyreach.beta",
@@ -1462,6 +1510,12 @@
 "bundle": "dev.keyreach.beta",
 "ok": true,
 "version": "1.0.4"
+},
+"https://github.com/ahalotaibi/KeyReach-Releases/releases/download/v1.0.5/KeyReach-1.0.5-unsigned.ipa": {
+"build": "1",
+"bundle": "dev.keyreach.beta",
+"ok": true,
+"version": "1.0.5"
 },
 "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa": {
 "build": "63",
@@ -1558,6 +1612,12 @@
 "bundle": "com.willfaust.madeora",
 "ok": true,
 "version": "0.2.181"
+},
+"https://github.com/camhoc/Madeira/releases/download/0.2.209-og/Madeira.Nightly.209.og.ipa": {
+"build": "209",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.209"
 },
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
@@ -1963,6 +2023,12 @@
 "ok": true,
 "version": "1.7.0"
 },
+"https://github.com/iamgasgass/iLoaderX/releases/download/v1.7.1/iLoaderX.ipa": {
+"build": "61",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.1"
+},
 "https://github.com/iamjhe08/VidGrab/releases/download/1.3.6c/VidGrab-1.3.6c.ipa": {
 "build": "1",
 "bundle": "com.t4mag0.vidgrab",
@@ -2009,6 +2075,12 @@
 "ok": true,
 "version": "1.9.8"
 },
+"https://github.com/impin2rex/Laya/releases/download/v1.9.9/Laya-1.9.9-ios.ipa": {
+"build": "40",
+"bundle": "com.music.laya",
+"ok": true,
+"version": "1.9.9"
+},
 "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.1/Andarium-1.1-16.ipa": {
 "build": "16",
 "bundle": "com.imxieyi.andarium",
@@ -2020,6 +2092,12 @@
 "bundle": "com.imxieyi.andarium",
 "ok": true,
 "version": "1.2"
+},
+"https://github.com/imxieyi/Kernarium/releases/download/andarium-1.3/Andarium-1.3-20.ipa": {
+"build": "20",
+"bundle": "com.imxieyi.andarium",
+"ok": true,
+"version": "1.3"
 },
 "https://github.com/infifunk/SAVEFORGE/releases/download/v1.0.6/SAVEFORGE-v1.0.6.ipa": {
 "build": "1",
@@ -2307,6 +2385,12 @@
 "ok": true,
 "version": "0.25.0"
 },
+"https://github.com/minh-ton/reynard-browser/releases/download/0.25.1/Reynard-Jailbroken.ipa": {
+"build": "b23e5be",
+"bundle": "com.minh-ton.Reynard",
+"ok": true,
+"version": "0.25.1"
+},
 "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa": {
 "build": "13",
 "bundle": "com.mirazbakis.altload",
@@ -2348,6 +2432,12 @@
 "bundle": "com.mirazbakis.altload",
 "ok": true,
 "version": "2.4.0"
+},
+"https://github.com/mirazbakis/AltLoad/releases/download/v2.5.0-beta.1/AltLoad.ipa": {
+"build": "24",
+"bundle": "com.mirazbakis.altload",
+"ok": true,
+"version": "2.5.0"
 },
 "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa": {
 "build": "910",
@@ -2396,6 +2486,12 @@
 "bundle": "com.defnf.icopc",
 "ok": true,
 "version": "0.12.4"
+},
+"https://github.com/nathanialf/ico-pc/releases/download/v0.12.5/ico-pc-v0.12.5-ios-unsigned.ipa": {
+"build": "0.12.5",
+"bundle": "com.defnf.icopc",
+"ok": true,
+"version": "0.12.5"
 },
 "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa": {
 "build": "304",
@@ -2645,6 +2741,12 @@
 "ok": true,
 "version": "3.1.7"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.1.9/APP_3.1.9.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.1.9"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -2874,6 +2976,12 @@
 "bundle": "com.nianticlabs.pokemongo",
 "ok": true,
 "version": "0.441.1"
+},
+"https://ipogo.app/download/ipogo-4.8.2.ipa": {
+"build": "0",
+"bundle": "com.nianticlabs.pokemongo",
+"ok": true,
+"version": "0.441.2"
 },
 "https://pub-25644d4114404c50baab5bb1fb002079.r2.dev/apps/com-animecloud-rm-aae34788/current.ipa": {
 "build": "1",
