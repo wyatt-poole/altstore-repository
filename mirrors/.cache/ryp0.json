@@ -101,6 +101,12 @@
 "ok": true,
 "version": "0.2.4"
 },
+"https://github.com/Absenti/iBuilder/releases/download/v0.2.5/iBuilder-0.2.5.ipa": {
+"build": "202612171115",
+"bundle": "dev.ibuilder.app",
+"ok": true,
+"version": "0.2.5"
+},
 "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa": {
 "build": "2",
 "bundle": "app.aidoku.Aidoku",
@@ -404,6 +410,12 @@
 "bundle": "com.arcveil.app",
 "ok": true,
 "version": "3.0.15"
+},
+"https://github.com/ITZproVenom/Arcveil/releases/download/ios-beta-20261217-1419-123ac24/Arcveil-unsigned.ipa": {
+"build": "1020",
+"bundle": "com.arcveil.app",
+"ok": true,
+"version": "3.0.19"
 },
 "https://github.com/ITZproVenom/Arcveil/releases/download/ios-labs-8-cd0a81c/Arcveil-Labs-unsigned.ipa": {
 "build": "8",
@@ -1127,6 +1139,12 @@
 "ok": true,
 "version": "1.1.0-beta.9"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/org-zhaohe-miniwatts-c828cf18-43773f8df8cf6b4774c45b437cdeb81168cdf91a-98d756d8b51a.ipa": {
+"build": "25",
+"bundle": "org.zhaohe.MiniWatts",
+"ok": true,
+"version": "1.7.1"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-7929ad2322678278d5e88df0736b3871af00a8aa-1785f099796a.ipa": {
 "build": "5681",
 "bundle": "com.example.piliplus",
@@ -1223,6 +1241,12 @@
 "ok": true,
 "version": "df4524a"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-2312949bf576b467aab25f9d9daed402d6aa4d51-436bf961987f.ipa": {
+"build": "62",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.1"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-e033407c47c8b0e28c042be5a0e0e06c-16d74988c52f69c9a072b0917fee4560d978168d-60f1d6b6e156.ipa": {
 "build": "129.1",
 "bundle": "dev.horizon.game",
@@ -1270,6 +1294,12 @@
 "bundle": "software.iridium",
 "ok": true,
 "version": "0.3.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-0f5a12441c2c871f7d880044d80bea5fc7cb6931-ca9705e575f5.ipa": {
+"build": "12437",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.4.0"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.3.5-build-12326-d5f30d9cf8d7.ipa": {
 "build": "12326",
@@ -1703,6 +1733,12 @@
 "ok": true,
 "version": "0.22.0"
 },
+"https://github.com/cartouche-app/Cartouche/releases/download/v0.23.0/Cartouche-0.23.0.ipa": {
+"build": "0.23.0",
+"bundle": "io.github.clabeuhtegrite.cartouche",
+"ok": true,
+"version": "0.23.0"
+},
 "https://github.com/celia-sh/Hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa": {
 "build": "45",
 "bundle": "sh.celia.hana",
@@ -1813,6 +1849,12 @@
 "ok": true,
 "version": "0.6.16"
 },
+"https://github.com/chrissotraidis/padmint/releases/download/v0.6.17/PadMint-ios-unsigned.ipa": {
+"build": "23",
+"bundle": "com.chrissotraidis.padmintlibrary",
+"ok": true,
+"version": "0.6.17"
+},
 "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa": {
 "build": "1",
 "bundle": "thewonderofyou.Feather",
@@ -1842,6 +1884,12 @@
 "bundle": "com.mori.downloader",
 "ok": true,
 "version": "4.8.0"
+},
+"https://github.com/coflyn/Mori/releases/download/v4.9.0/Mori-v4.9.0-iOS-Unsigned.ipa": {
+"build": "28",
+"bundle": "com.mori.downloader",
+"ok": true,
+"version": "4.9.0"
 },
 "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa": {
 "build": "10",
@@ -1904,6 +1952,12 @@
 "version": "1.0.4"
 },
 "https://github.com/fslalhaitham-crypto/harbor-on-ios-/releases/download/5.0/Harbor.ipa": {
+"build": "1.0.4",
+"bundle": "app.harbor.ios",
+"ok": true,
+"version": "1.0.4"
+},
+"https://github.com/fslalhaitham-crypto/harbor-on-ios-/releases/download/harbor6.0/Harbor.ipa": {
 "build": "1.0.4",
 "bundle": "app.harbor.ios",
 "ok": true,
@@ -1976,6 +2030,12 @@
 "bundle": "org.ppsspp.ppsspp",
 "ok": true,
 "version": "1.20.4"
+},
+"https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-iOS-v2.0.1.ipa": {
+"build": "20000.1.0",
+"bundle": "org.ppsspp.ppsspp",
+"ok": true,
+"version": "20000.1.0"
 },
 "https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-iOS-v2.0.ipa": {
 "build": "20000.0.0",
@@ -2294,6 +2354,12 @@
 "bundle": "cz.kolbi.wqfiles",
 "ok": true,
 "version": "0.9.73"
+},
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.74-preview-113/WQFiles.ipa": {
+"build": "140",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.74"
 },
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
@@ -2806,6 +2872,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.2.0"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.2.1/APP_3.2.1.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.2.1"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
