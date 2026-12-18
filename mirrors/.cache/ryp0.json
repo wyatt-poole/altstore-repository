@@ -107,6 +107,12 @@
 "ok": true,
 "version": "0.2.5"
 },
+"https://github.com/Absenti/iBuilder/releases/download/v0.2.6/iBuilder-0.2.6.ipa": {
+"build": "202612181150",
+"bundle": "dev.ibuilder.app",
+"ok": true,
+"version": "0.2.6"
+},
 "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa": {
 "build": "2",
 "bundle": "app.aidoku.Aidoku",
@@ -383,6 +389,12 @@
 "ok": true,
 "version": "0.5.4"
 },
+"https://github.com/DjangoCustard225/Vesper/releases/download/v0.6/Vesper.ipa": {
+"build": "60",
+"bundle": "app.vesper",
+"ok": true,
+"version": "0.6"
+},
 "https://github.com/EduAlexxis/ByeTunes/releases/download/v2.6/ByeTunes.v2.6.-.Version.fix.ipa": {
 "build": "2.2",
 "bundle": "com.EduAlexxis.MusicManager",
@@ -416,6 +428,12 @@
 "bundle": "com.arcveil.app",
 "ok": true,
 "version": "3.0.19"
+},
+"https://github.com/ITZproVenom/Arcveil/releases/download/ios-beta-20261218-1413-77b1e6c/Arcveil-unsigned.ipa": {
+"build": "1043",
+"bundle": "com.arcveil.app",
+"ok": true,
+"version": "3.0.30"
 },
 "https://github.com/ITZproVenom/Arcveil/releases/download/ios-labs-8-cd0a81c/Arcveil-Labs-unsigned.ipa": {
 "build": "8",
@@ -765,6 +783,18 @@
 "ok": true,
 "version": "2.3.0"
 },
+"https://github.com/NeoFreeBird/app/releases/download/v6.12.0/NeoFreeBird-sideloaded-Twitter_6.12.0_12.53.ipa": {
+"build": "29",
+"bundle": "com.atebits.Tweetie2",
+"ok": true,
+"version": "12.53"
+},
+"https://github.com/NeoFreeBird/app/releases/download/v6.12.0/NeoFreeBird-sideloaded-X_6.12.0_12.53.ipa": {
+"build": "29",
+"bundle": "com.atebits.Tweetie2",
+"ok": true,
+"version": "12.53"
+},
 "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa": {
 "build": "20",
 "bundle": "com.atebits.Tweetie2",
@@ -1097,6 +1127,12 @@
 "ok": true,
 "version": "2.4.7"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-be8dfb38c2cdc202d5b169324c9fc393349ec6d5-c81fad38cac1.ipa": {
+"build": "20500",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.5.0"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-cc999d793ceee387bdd732a400acfb6765dd12df-68fcf0f0f4c2.ipa": {
 "build": "20407",
 "bundle": "com.example.kazumi",
@@ -1144,6 +1180,12 @@
 "bundle": "org.zhaohe.MiniWatts",
 "ok": true,
 "version": "1.7.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-72422c23d816e7d0b227f43f8917b04a1e2c2dd2-728f985227e4.ipa": {
+"build": "5689",
+"bundle": "com.example.piliplus",
+"ok": true,
+"version": "2.2.1"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-7929ad2322678278d5e88df0736b3871af00a8aa-1785f099796a.ipa": {
 "build": "5681",
@@ -1247,6 +1289,12 @@
 "ok": true,
 "version": "1.7.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-736d81115d7b0c5e50ec3714375e535a90ce0bcd-6518554b5b1b.ipa": {
+"build": "65",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.4"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-e033407c47c8b0e28c042be5a0e0e06c-16d74988c52f69c9a072b0917fee4560d978168d-60f1d6b6e156.ipa": {
 "build": "129.1",
 "bundle": "dev.horizon.game",
@@ -1306,6 +1354,12 @@
 "bundle": "com.xenios.jp",
 "ok": true,
 "version": "2.3.5"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.4.1-build-12502-82df54a4e47a.ipa": {
+"build": "12502",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.4.1"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-09d8f1ab279d40c38882e11adad1af01-65478f0f1dc4c469ec0d0035d46b4861197110c1-337e066ef4e6.ipa": {
 "build": "4",
@@ -1474,6 +1528,12 @@
 "bundle": "dev.twilitrealm.dusk",
 "ok": true,
 "version": "2.0.3"
+},
+"https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa": {
+"build": "2.0.4.0",
+"bundle": "dev.twilitrealm.dusk",
+"ok": true,
+"version": "2.0.4"
 },
 "https://github.com/WiseManChris/MHGURecomp-iOS/releases/download/v1.0.0-ios/MHGURecomp.ipa": {
 "build": "1",
@@ -1691,6 +1751,12 @@
 "ok": true,
 "version": "0.2.209"
 },
+"https://github.com/camhoc/Madeira/releases/download/0.2.215-og/Madeira.Nightly.215.og.ipa": {
+"build": "215",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.215"
+},
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
 "bundle": "io.github.clabeuhtegrite.cartouche",
@@ -1790,6 +1856,12 @@
 "bundle": "dev.kartpad.app",
 "ok": true,
 "version": "0.8.14"
+},
+"https://github.com/chrissotraidis/kartpad/releases/download/v0.8.15/KartPad-v0.8.15-ios-for-padmint.ipa": {
+"build": "281",
+"bundle": "dev.kartpad.app",
+"ok": true,
+"version": "0.8.15"
 },
 "https://github.com/chrissotraidis/meleepad/releases/download/v0.3.1/MeleePad-v0.3.1-ios-unsigned.ipa": {
 "build": "37",
@@ -2361,6 +2433,10 @@
 "ok": true,
 "version": "0.9.74"
 },
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.74-preview-114/WQFiles.ipa": {
+"bundle": null,
+"ok": false
+},
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
 "bundle": "com.kuschqin.madeira.steamui",
@@ -2444,6 +2520,12 @@
 "bundle": "com.mikevillarroel.buildbox",
 "ok": true,
 "version": "2.1.9"
+},
+"https://github.com/mikevillarroel/buildbox-ios/releases/download/v2.2.0/BuildBox-2.2.0.ipa": {
+"build": "350",
+"bundle": "com.mikevillarroel.buildbox",
+"ok": true,
+"version": "2.2.0"
 },
 "https://github.com/mikevillarroel/layers/releases/download/v1.0.5/Layers-1.0.5.ipa": {
 "bundle": "com.mikevillarroel.layers",
@@ -2553,6 +2635,12 @@
 "ok": true,
 "version": "2.5.0"
 },
+"https://github.com/mirazbakis/AltLoad/releases/download/v2.5.0/AltLoad.ipa": {
+"build": "24",
+"bundle": "com.mirazbakis.altload",
+"ok": true,
+"version": "2.5.0"
+},
 "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa": {
 "build": "910",
 "bundle": "dev.linuxrunner.app",
@@ -2606,6 +2694,12 @@
 "bundle": "com.defnf.icopc",
 "ok": true,
 "version": "0.12.5"
+},
+"https://github.com/nayefss16/LegoMarveliOS/releases/download/2.0/LegoMarvel-iOS.ipa": {
+"build": "1",
+"bundle": "org.legomarvelrecomp.ios",
+"ok": true,
+"version": "0.1.0"
 },
 "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa": {
 "build": "304",
@@ -2685,6 +2779,12 @@
 "ok": true,
 "version": "2.8.0"
 },
+"https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa": {
+"build": "2.8.1",
+"bundle": "com.ligg.animeflow",
+"ok": true,
+"version": "2.8.1"
+},
 "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa": {
 "build": "4",
 "bundle": "com.nusanx.studio",
@@ -2730,6 +2830,12 @@
 "bundle": "com.pcgger.alink.apps.plus",
 "ok": true,
 "version": "1.2.6"
+},
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.9-build274/ALink-Apps-Plus-1.2.9-build274.ipa": {
+"build": "274",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.2.9"
 },
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
@@ -2878,6 +2984,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.2.1"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.2.3/APP_3.2.3.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.2.3"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
@@ -3038,6 +3150,12 @@
 "bundle": "com.verback.YTLite",
 "ok": true,
 "version": "1.12.0"
+},
+"https://github.com/verback2308/Opaline/releases/download/1.13.0/Opaline_1.13.0.ipa": {
+"build": "639",
+"bundle": "com.verback.YTLite",
+"ok": true,
+"version": "1.13.0"
 },
 "https://github.com/wsvn53/scrcpy-mobile/releases/download/v4.6.0/Scrcpy-Remote-v4.6.0.ipa": {
 "build": "1",
