@@ -711,6 +711,12 @@
 "ok": true,
 "version": "3.2.0"
 },
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.1/Kazumi_ios_v3.2.1_no_sign.ipa": {
+"build": "30201",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.2.1"
+},
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
 "bundle": "com.kdt.livecontainer",
@@ -782,6 +788,12 @@
 "bundle": "io.github.mikemikerson.sts2mobile",
 "ok": true,
 "version": "1.5.0"
+},
+"https://github.com/MikeMikerson/sts2-ios-launcher-public/releases/download/v1.6.0/STS2Mobile-1.6.0.ipa": {
+"build": "9",
+"bundle": "io.github.mikemikerson.sts2mobile",
+"ok": true,
+"version": "1.6.0"
 },
 "https://github.com/MuffinEMU/Muffin-EMU/releases/download/v11.8/MuffinEMU-fakesigned.ipa": {
 "build": "36",
@@ -873,6 +885,12 @@
 "ok": true,
 "version": "1.2.1"
 },
+"https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.10/nuvio-1.1.0-beta.10-full-release.ipa": {
+"build": "168",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.10"
+},
 "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.3/nuvio-1.1.0-beta.3-full-release.ipa": {
 "build": "161",
 "bundle": "com.nuvio.media",
@@ -933,6 +951,12 @@
 "ok": true,
 "version": "2.4.9"
 },
+"https://github.com/Predidit/Kazumi/releases/download/2.5.1/Kazumi_ios_2.5.1_no_sign.ipa": {
+"build": "20501",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.5.1"
+},
 "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.0/MiniWatts-unsigned.ipa": {
 "build": "22",
 "bundle": "org.zhaohe.MiniWatts",
@@ -976,6 +1000,12 @@
 "bundle": "com.ryan.anymex",
 "ok": true,
 "version": "3.2.2"
+},
+"https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.3/AnymeX-iOS-v3.2.3.ipa": {
+"build": "45",
+"bundle": "com.ryan.anymex",
+"ok": true,
+"version": "3.2.3"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/imports/com.clickgamer.AngryBirds-1.0-cdea1290dcaa.ipa": {
 "build": "1.0",
@@ -1307,6 +1337,12 @@
 "ok": true,
 "version": "0.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-06d247bd892bebe3e933435a1a39d73ebcac2718-4430ea76badf.ipa": {
+"build": "0",
+"bundle": "org.jmillz269.neroli",
+"ok": true,
+"version": "06d247b"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-43dd41d5b1875ded4cab11632e2990d77b9f3ea0-86b8012ca4a4.ipa": {
 "build": "0",
 "bundle": "org.jmillz269.neroli",
@@ -1355,6 +1391,12 @@
 "ok": true,
 "version": "1.7.4"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-d9de822a30cde168d534fd50b9a02c7c5e57e37f-80c4415f75b9.ipa": {
+"build": "69",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.4"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-e033407c47c8b0e28c042be5a0e0e06c-16d74988c52f69c9a072b0917fee4560d978168d-60f1d6b6e156.ipa": {
 "build": "129.1",
 "bundle": "dev.horizon.game",
@@ -1391,6 +1433,12 @@
 "ok": true,
 "version": "2.5.0"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/sideinstaller-v2.6.0-25a2f47785e1.ipa": {
+"build": "1",
+"bundle": "com.frizzlem.sideinstaller",
+"ok": true,
+"version": "2.6.0"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/software-iridium-b8778bc6-317b20b13de2a20dd789c99229edc82bd628c0ae-a6548e7f091f.ipa": {
 "build": "234.1",
 "bundle": "software.iridium",
@@ -1426,6 +1474,12 @@
 "bundle": "com.xenios.jp",
 "ok": true,
 "version": "2.4.5"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.4.6-build-12579-35da51dfcfe0.ipa": {
+"build": "12579",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.4.6"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-09d8f1ab279d40c38882e11adad1af01-65478f0f1dc4c469ec0d0035d46b4861197110c1-337e066ef4e6.ipa": {
 "build": "4",
@@ -1834,6 +1888,12 @@
 "bundle": "com.willfaust.madeora",
 "ok": true,
 "version": "0.2.216"
+},
+"https://github.com/camhoc/Madeira/releases/download/0.2.224-og/Madeira.Nightly.224.og.ipa": {
+"build": "224",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.224"
 },
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
@@ -2551,6 +2611,12 @@
 "ok": true,
 "version": "0.9.75"
 },
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa": {
+"build": "143",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.80"
+},
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
 "bundle": "com.kuschqin.madeira.steamui",
@@ -2773,6 +2839,12 @@
 "ok": true,
 "version": "2.8.0"
 },
+"https://github.com/mirazbakis/AltLoad/releases/download/v2.9.0/AltLoad.ipa": {
+"build": "28",
+"bundle": "com.mirazbakis.altload",
+"ok": true,
+"version": "2.9.0"
+},
 "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa": {
 "build": "910",
 "bundle": "dev.linuxrunner.app",
@@ -2981,6 +3053,12 @@
 "ok": true,
 "version": "1.2.9"
 },
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.3.0-build288/ALink-Apps-Plus-1.3.0-build288.ipa": {
+"build": "288",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.3.0"
+},
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
 "bundle": "dev.playport.app",
@@ -3028,6 +3106,12 @@
 "bundle": "com.ipaside.tetherless",
 "ok": true,
 "version": "1.2.7"
+},
+"https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.8/Tetherless-1.2.8-Legacy.ipa": {
+"build": "98",
+"bundle": "com.ipaside.tetherless",
+"ok": true,
+"version": "1.2.8"
 },
 "https://github.com/pxx917144686/APP/releases/download/2.9.1/APP_2.9.1.ipa": {
 "bundle": "com.pxx917144686.App",
@@ -3152,6 +3236,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.2.6"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.2.8/APP_2.3.8.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.2.8"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
