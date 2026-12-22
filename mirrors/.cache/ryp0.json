@@ -405,6 +405,12 @@
 "bundle": null,
 "ok": false
 },
+"https://github.com/GoldensHQ/GoldenNugget-mobile/releases/download/10.1.1/GoldenNuggetMobile.ipa": {
+"build": "15",
+"bundle": "com.goldenshq.goldennuggetmobile",
+"ok": true,
+"version": "10.1"
+},
 "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/v6.5.5/com.prisma-devs.prisma-6.5.5-ios.ipa": {
 "build": "6.5.5",
 "bundle": "com.prisma-devs.prisma",
@@ -1289,6 +1295,12 @@
 "ok": true,
 "version": "0.4.2"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-4d03e0c3d7cf0030dcf6b7ad45b809f6-29d210bd577fbfa14573e571ff1fa8a9236ead68-cfdca7d016cb.ipa": {
+"build": "12",
+"bundle": "com.sociart.fpsync",
+"ok": true,
+"version": "1.0.6"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-8626e5db6200db4e70c0ff2cdbd9a479-00538721cd181e6bec5adda48ba1a7a40a759d43-c77cdaef9c46.ipa": {
 "build": "13",
 "bundle": "com.armsx3.ARMSX3",
@@ -1385,6 +1397,12 @@
 "ok": true,
 "version": "1.7.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-2ffd17bf57e91ae73160298ea8f666f4b5d1b339-8d770f4ad5a0.ipa": {
+"build": "73",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.4"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-736d81115d7b0c5e50ec3714375e535a90ce0bcd-6518554b5b1b.ipa": {
 "build": "65",
 "bundle": "com.iamgasgass.iloaderx",
@@ -1480,6 +1498,12 @@
 "bundle": "com.xenios.jp",
 "ok": true,
 "version": "2.4.6"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.4.7-build-12582-7204609608cb.ipa": {
+"build": "12582",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.4.7"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly/app-09d8f1ab279d40c38882e11adad1af01-65478f0f1dc4c469ec0d0035d46b4861197110c1-337e066ef4e6.ipa": {
 "build": "4",
@@ -1817,6 +1841,18 @@
 "ok": true,
 "version": "1.15.1"
 },
+"https://github.com/asac123/Hacki/releases/download/v4.0.0-zh1/Hacki-zh-4.0.0.ipa": {
+"build": "400",
+"bundle": "com.jiaqi.hacki",
+"ok": true,
+"version": "4.0.0"
+},
+"https://github.com/b4ttycre4se/Guitar-Hero-III-for-iOS/releases/download/v1.0.2/Guitar.Hero.III.ipa": {
+"build": "1.0.2",
+"bundle": "com.bc.gh3ios",
+"ok": true,
+"version": "1.0.2"
+},
 "https://github.com/bep1s69/nfsmw-ios/releases/download/v0.6.2/NFSMW.ipa": {
 "build": "13",
 "bundle": "com.bep1s.nfsmwios",
@@ -1895,6 +1931,12 @@
 "ok": true,
 "version": "0.2.224"
 },
+"https://github.com/camhoc/Madeira/releases/download/0.2.231-og/Madeira.Nightly.231.og.ipa": {
+"build": "231",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.231"
+},
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
 "bundle": "io.github.clabeuhtegrite.cartouche",
@@ -1943,7 +1985,19 @@
 "ok": true,
 "version": "0.23.0"
 },
+"https://github.com/cartouche-app/Cartouche/releases/download/v0.24.0/Cartouche-0.24.0.ipa": {
+"build": "0.24.0",
+"bundle": "io.github.clabeuhtegrite.cartouche",
+"ok": true,
+"version": "0.24.0"
+},
 "https://github.com/celia-sh/Hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa": {
+"build": "45",
+"bundle": "sh.celia.hana",
+"ok": true,
+"version": "1.1.0"
+},
+"https://github.com/celia-sh/hana/releases/download/v1.1.0/Hana-iOS-1.1.0-45-unsigned.ipa": {
 "build": "45",
 "bundle": "sh.celia.hana",
 "ok": true,
@@ -2131,6 +2185,18 @@
 "ok": true,
 "version": "261.0"
 },
+"https://github.com/erdogan-k/Postal-2-iOS/releases/download/ios-v30/Postal2-iOS-unsigned.ipa": {
+"build": "1",
+"bundle": "com.postal2.ios",
+"ok": true,
+"version": "0.1.0"
+},
+"https://github.com/erdogan-k/nfsmw-ios/releases/download/v0.6.2-pal-eu/NFSMW-PAL-EU-0.6.2.ipa": {
+"build": "13",
+"bundle": "com.bep1s.nfsmwios",
+"ok": true,
+"version": "0.6.2"
+},
 "https://github.com/flyngmt/Nookery/releases/download/v1.0.0/Nookery-v1.0.0-ios-arm64.ipa": {
 "build": "1.0",
 "bundle": "com.flyngmt.nookery",
@@ -2142,6 +2208,12 @@
 "bundle": "me.ssus.gestaltedit",
 "ok": true,
 "version": "2.3.1"
+},
+"https://github.com/frs0n/GestaltEdit/releases/download/v3.0.2/GestaltEdit-v3.0.2-adhoc.ipa": {
+"build": "16",
+"bundle": "me.ssus.gestaltedit1",
+"ok": true,
+"version": "3.0.2"
 },
 "https://github.com/frs0n/placard/releases/download/v2.0.3/placard-v2.0.3-unsigned.ipa": {
 "build": "1",
@@ -2293,11 +2365,23 @@
 "ok": true,
 "version": "0.7.1"
 },
+"https://github.com/hseons/WQManager/releases/download/v0.7.2/HDmanager-0.7.2.ipa": {
+"build": "14",
+"bundle": "mumu.pduola.HDManager",
+"ok": true,
+"version": "0.7.2"
+},
 "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa": {
 "build": "11140102",
 "bundle": "com.huami.gestultx",
 "ok": true,
 "version": "1.1.1"
+},
+"https://github.com/huami1314/GestaltX/releases/download/v1.2.3/GestaltX_1.2.3.ipa": {
+"build": "12230022",
+"bundle": "com.huami.gestultx",
+"ok": true,
+"version": "1.2.3"
 },
 "https://github.com/hubzzzgr/SideStore-tvOS/releases/download/v0.7.0-tvos.0702/SideTVstore-unsigned.ipa": {
 "build": "0702",
@@ -2477,6 +2561,12 @@
 "ok": true,
 "version": "21.50.4"
 },
+"https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_21.51.1.ipa": {
+"build": "21.51.1",
+"bundle": "com.google.ios.youtube",
+"ok": true,
+"version": "21.51.1"
+},
 "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa": {
 "build": "1",
 "bundle": "com.jbdotparty.Erosion",
@@ -2616,6 +2706,12 @@
 "bundle": "cz.kolbi.wqfiles",
 "ok": true,
 "version": "0.9.80"
+},
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.90-preview-101/WQFiles.ipa": {
+"build": "144",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.90"
 },
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
@@ -2911,6 +3007,12 @@
 "ok": true,
 "version": "0.1.0"
 },
+"https://github.com/nayefss16/TrollSign/releases/download/latest/TrollSign.ipa": {
+"build": "1",
+"bundle": "com.trollsign.app",
+"ok": true,
+"version": "1.0"
+},
 "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa": {
 "build": "304",
 "bundle": "org.vita3k.ios",
@@ -3059,6 +3161,12 @@
 "ok": true,
 "version": "1.3.0"
 },
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.3.1-build289/ALink-Apps-Plus-1.3.1-build289.ipa": {
+"build": "289",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.3.1"
+},
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
 "bundle": "dev.playport.app",
@@ -3078,6 +3186,12 @@
 "version": "1.0"
 },
 "https://github.com/pookjw/HermesEnabler/releases/download/1.6.6/HermesEnabler.ipa": {
+"build": "1",
+"bundle": "com.example.HermesEnabler",
+"ok": true,
+"version": "1.0"
+},
+"https://github.com/pookjw/HermesEnabler/releases/download/1.7.1/HermesEnabler.ipa": {
 "build": "1",
 "bundle": "com.example.HermesEnabler",
 "ok": true,
@@ -3242,6 +3356,12 @@
 "bundle": "com.pxx917144686.App",
 "ok": true,
 "version": "3.2.8"
+},
+"https://github.com/pxx917144686/APP/releases/download/3.3.0/APP_3.3.0.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.3.0"
 },
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
@@ -3504,6 +3624,12 @@
 "version": "0.441.2"
 },
 "https://ipogo.app/download/ipogo-4.8.3.ipa": {
+"build": "0",
+"bundle": "com.nianticlabs.pokemongo",
+"ok": true,
+"version": "0.441.2"
+},
+"https://ipogo.app/download/ipogo-4.8.4.ipa": {
 "build": "0",
 "bundle": "com.nianticlabs.pokemongo",
 "ok": true,
