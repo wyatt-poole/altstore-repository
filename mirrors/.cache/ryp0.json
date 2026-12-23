@@ -395,6 +395,12 @@
 "ok": true,
 "version": "0.6"
 },
+"https://github.com/DjangoCustard225/Vesper/releases/download/v0.7/Vesper.ipa": {
+"build": "83",
+"bundle": "app.vesper",
+"ok": true,
+"version": "0.7"
+},
 "https://github.com/EduAlexxis/ByeTunes/releases/download/v2.6/ByeTunes.v2.6.-.Version.fix.ipa": {
 "build": "2.2",
 "bundle": "com.EduAlexxis.MusicManager",
@@ -1409,6 +1415,12 @@
 "ok": true,
 "version": "1.7.4"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-a300563610bdc212fab8172c8e700176c68ca0aa-290797b9249b.ipa": {
+"build": "74",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.7.6"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-d9de822a30cde168d534fd50b9a02c7c5e57e37f-80c4415f75b9.ipa": {
 "build": "69",
 "bundle": "com.iamgasgass.iloaderx",
@@ -1636,6 +1648,12 @@
 "bundle": "com.neogamelab.neostation",
 "ok": true,
 "version": "0.0.8"
+},
+"https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa": {
+"build": "968",
+"bundle": "com.neogamelab.neostation",
+"ok": true,
+"version": "0.0.12"
 },
 "https://github.com/Taylen-chud/Amethyst-iOS/releases/download/1.2.0/Amethyst-1.2.0.ipa": {
 "build": "1.2.0",
@@ -1895,6 +1913,12 @@
 "ok": true,
 "version": "3.1.4"
 },
+"https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-iOS-v3.1.5.ipa": {
+"build": "2228",
+"bundle": "com.zephyr.breeze",
+"ok": true,
+"version": "3.1.5"
+},
 "https://github.com/camhoc/Madeira/releases/download/0.2.180-og/Madeira.Nightly.180.og.ipa": {
 "build": "180",
 "bundle": "com.willfaust.madeora",
@@ -1936,6 +1960,12 @@
 "bundle": "com.willfaust.madeora",
 "ok": true,
 "version": "0.2.231"
+},
+"https://github.com/camhoc/Madeira/releases/download/0.2.234-og/Madeira.Nightly.234.og.ipa": {
+"build": "234",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.2.234"
 },
 "https://github.com/cartouche-app/Cartouche/releases/download/v0.17.0/Cartouche-0.17.0.ipa": {
 "build": "0.17.0",
@@ -2325,6 +2355,12 @@
 "ok": true,
 "version": "20000.1.0"
 },
+"https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-iOS-v2.0.2.ipa": {
+"build": "20000.2.0",
+"bundle": "org.ppsspp.ppsspp",
+"ok": true,
+"version": "20000.2.0"
+},
 "https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-iOS-v2.0.ipa": {
 "build": "20000.0.0",
 "bundle": "org.ppsspp.ppsspp",
@@ -2371,6 +2407,12 @@
 "ok": true,
 "version": "0.7.2"
 },
+"https://github.com/hseons/WQManager/releases/download/v0.7.3/HDmanager-0.7.3.ipa": {
+"build": "15",
+"bundle": "mumu.pduola.HDManager",
+"ok": true,
+"version": "0.7.3"
+},
 "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa": {
 "build": "11140102",
 "bundle": "com.huami.gestultx",
@@ -2382,6 +2424,12 @@
 "bundle": "com.huami.gestultx",
 "ok": true,
 "version": "1.2.3"
+},
+"https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa": {
+"build": "12230121",
+"bundle": "com.huami.gestultx",
+"ok": true,
+"version": "1.2.4"
 },
 "https://github.com/hubzzzgr/SideStore-tvOS/releases/download/v0.7.0-tvos.0702/SideTVstore-unsigned.ipa": {
 "build": "0702",
@@ -2567,6 +2615,12 @@
 "ok": true,
 "version": "21.51.1"
 },
+"https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa": {
+"build": "21.51.1",
+"bundle": "com.google.ios.youtube",
+"ok": true,
+"version": "21.51.1"
+},
 "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa": {
 "build": "1",
 "bundle": "com.jbdotparty.Erosion",
@@ -2713,6 +2767,12 @@
 "ok": true,
 "version": "0.9.90"
 },
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.91-preview-128/WQFiles.ipa": {
+"build": "160",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.91"
+},
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
 "bundle": "com.kuschqin.madeira.steamui",
@@ -2829,6 +2889,12 @@
 "ok": true,
 "version": "1.1.1"
 },
+"https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa": {
+"build": "60",
+"bundle": "com.tendiemaker.app",
+"ok": true,
+"version": "1.1.2"
+},
 "https://github.com/minh-ton/reynard-browser/releases/download/0.22.1/Reynard-Jailbroken.ipa": {
 "bundle": "com.minh-ton.Reynard",
 "ok": true
@@ -2868,6 +2934,12 @@
 "bundle": "com.minh-ton.Reynard",
 "ok": true,
 "version": "0.25.1"
+},
+"https://github.com/minh-ton/reynard-browser/releases/download/0.26.0/Reynard-Jailbroken.ipa": {
+"build": "a61e151",
+"bundle": "com.minh-ton.Reynard",
+"ok": true,
+"version": "0.26.0"
 },
 "https://github.com/mirazbakis/AltLoad/releases/download/v1.8.1/AltLoad.ipa": {
 "build": "13",
@@ -2941,6 +3013,12 @@
 "ok": true,
 "version": "2.9.0"
 },
+"https://github.com/mirazbakis/AltLoad/releases/download/v3.0.0/AltLoad.ipa": {
+"build": "29",
+"bundle": "com.mirazbakis.altload",
+"ok": true,
+"version": "3.0.0"
+},
 "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.2/LinuxRunner-1.1.2-build910.ipa": {
 "build": "910",
 "bundle": "dev.linuxrunner.app",
@@ -3000,6 +3078,12 @@
 "bundle": "com.defnf.icopc",
 "ok": true,
 "version": "0.12.6"
+},
+"https://github.com/nathanialf/ico-pc/releases/download/v0.12.7/ico-pc-v0.12.7-ios-unsigned.ipa": {
+"build": "0.12.7",
+"bundle": "com.defnf.icopc",
+"ok": true,
+"version": "0.12.7"
 },
 "https://github.com/nayefss16/LegoMarveliOS/releases/download/2.0/LegoMarvel-iOS.ipa": {
 "build": "1",
@@ -3115,9 +3199,21 @@
 "ok": true,
 "version": "0.4"
 },
+"https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.5/NusaNX.0.5.ipa": {
+"build": "50",
+"bundle": "com.nusanx.studio",
+"ok": true,
+"version": "0.5"
+},
 "https://github.com/optimalabsistem/NusaNX/releases/download/v0.1.1-beta/NusaNX.0.1.1.Beta.ipa": {
 "bundle": "com.nusanx.studio",
 "ok": true
+},
+"https://github.com/ossappscollective/OSS-DocumentScanner/releases/download/com.akylas.cardwallet/ios/alpha/2.00.3/73/nsdocumentscanner.ipa": {
+"build": "73",
+"bundle": "com.akylas.cardwallet",
+"ok": true,
+"version": "2.00.3"
 },
 "https://github.com/pcgger/alink-apps-plus/releases/download/v1.2.10-build279/ALink-Apps-Plus-1.2.10-build279.ipa": {
 "build": "279",
@@ -3166,6 +3262,12 @@
 "bundle": "com.pcgger.alink.apps.plus",
 "ok": true,
 "version": "1.3.1"
+},
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.3.2-build290/ALink-Apps-Plus-1.3.2-build290.ipa": {
+"build": "290",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.3.2"
 },
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
@@ -3732,6 +3834,12 @@
 "bundle": "app.reiko.zeus",
 "ok": true,
 "version": "3.7.2"
+},
+"https://repo.getzeus.app/assets/apps/zeus/Zeus-3.7.5-34.ipa": {
+"build": "34",
+"bundle": "app.reiko.zeus",
+"ok": true,
+"version": "3.7.5"
 },
 "https://starforgejo.dev/projects/MeloNX/releases/download/2.7/MeloNX.ipa": {
 "bundle": null,
