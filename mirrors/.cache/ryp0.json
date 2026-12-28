@@ -47,6 +47,12 @@
 "ok": true,
 "version": "5.0.1"
 },
+"https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa": {
+"build": "8",
+"bundle": "com.34306.filza5",
+"ok": true,
+"version": "5.0.1"
+},
 "https://github.com/34306/ForceDuoApp/releases/download/1.2/ForceDuo-unsigned.ipa": {
 "build": "1",
 "bundle": "com.34306.forceDuo",
@@ -651,6 +657,12 @@
 "ok": true,
 "version": "3.4"
 },
+"https://github.com/Leviidev/Husk/releases/download/3.5.1/Husk.ipa": {
+"build": "151",
+"bundle": "com.husk.app",
+"ok": true,
+"version": "3.5.1"
+},
 "https://github.com/Leviidev/Husk/releases/download/3.5/Husk.ipa": {
 "build": "150",
 "bundle": "com.husk.app",
@@ -1047,6 +1059,12 @@
 "ok": true,
 "version": "1.0.28"
 },
+"https://github.com/Ping-2o/lara-f2/releases/download/v2.0.2-terminus/lara-f2.ipa": {
+"build": "50",
+"bundle": "com.roooot.lara",
+"ok": true,
+"version": "2.0.2"
+},
 "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa": {
 "build": "20407",
 "bundle": "com.example.kazumi",
@@ -1103,6 +1121,12 @@
 "ok": true,
 "version": "1.0.7"
 },
+"https://github.com/Revealer-team/Terminus/releases/download/main-latest/Demo.ipa": {
+"build": "1",
+"bundle": "com.forcequit.demo",
+"ok": true,
+"version": "1.0"
+},
 "https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.1/AnymeX-iOS-v3.2.1.ipa": {
 "build": "43",
 "bundle": "com.ryan.anymex",
@@ -1120,6 +1144,12 @@
 "bundle": "com.ryan.anymex",
 "ok": true,
 "version": "3.2.3"
+},
+"https://github.com/RyanYuuki/AnymeX/releases/download/v3.2.4/AnymeX-iOS-v3.2.4.ipa": {
+"build": "46",
+"bundle": "com.ryan.anymex",
+"ok": true,
+"version": "3.2.4"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/imports/com.clickgamer.AngryBirds-1.0-cdea1290dcaa.ipa": {
 "build": "1.0",
@@ -1367,6 +1397,12 @@
 "ok": true,
 "version": "2.5.0"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-f7bfa28e31f6449d7d0a1512db1f13014a18a2a4-bff4edf621ea.ipa": {
+"build": "20502",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.5.2"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-faa38fd326c3c00b434bf935825316e556b205c5-6123732aeebe.ipa": {
 "build": "20501",
 "bundle": "com.example.kazumi",
@@ -1390,6 +1426,12 @@
 "bundle": "com.nuvio.media",
 "ok": true,
 "version": "1.1.0-beta.9"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-willfaust-madeora-e97f8532-22f4dc7ee7be045d431acd34314f5f955ed6533b-271539a47b75.ipa": {
+"build": "330",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.3.30"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-willfaust-madeora-e97f8532-34a2c9c2a8f7b9a4b19b4cd5fa70ac84d80fa9c8-7211c39db81c.ipa": {
 "build": "306",
@@ -1475,11 +1517,23 @@
 "ok": true,
 "version": "2.2.1"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-efea12f900a8392c93db4537af2aac8ade796732-3410f28cd9e8.ipa": {
+"build": "5741",
+"bundle": "com.example.piliplus",
+"ok": true,
+"version": "2.2.2"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-4a1a129c09874263ac2e03acc0269a61-3fefa614aec0e526fa086c2a7456588bcdd9aa8e-6fc82df9a8cb.ipa": {
 "build": "0.4.2",
 "bundle": "io.github.jmillz269.ymir",
 "ok": true,
 "version": "0.4.2"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-4a1a129c09874263ac2e03acc0269a61-52f5554d0774d28314fc00a0b0efb8dc59daa355-9dcf8f2df4e3.ipa": {
+"build": "0.4.4",
+"bundle": "io.github.jmillz269.ymir",
+"ok": true,
+"version": "0.4.4"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-4d03e0c3d7cf0030dcf6b7ad45b809f6-29d210bd577fbfa14573e571ff1fa8a9236ead68-cfdca7d016cb.ipa": {
 "build": "12",
@@ -1501,6 +1555,12 @@
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-79f8761f730776ba370bf1ae3725476a-12304702ac4e486f59090e1a47656472e25a46c9-f56279aec8b7.ipa": {
 "build": "135",
+"bundle": "com.droiddeck.ios",
+"ok": true,
+"version": "0.0.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-79f8761f730776ba370bf1ae3725476a-231d38f40bd08b545fdfd80e1a30635f0f0a8dc0-0aeccf9d8191.ipa": {
+"build": "398",
 "bundle": "com.droiddeck.ios",
 "ok": true,
 "version": "0.0.0"
@@ -1631,6 +1691,12 @@
 "ok": true,
 "version": "1.7.4"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-32538f47d2d8823366f9159eafc5025e643813b4-de1bf3a78e6a.ipa": {
+"build": "103",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.10.0"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-c3280a565e64904b82daa079694428b3-736d81115d7b0c5e50ec3714375e535a90ce0bcd-6518554b5b1b.ipa": {
 "build": "65",
 "bundle": "com.iamgasgass.iloaderx",
@@ -1720,6 +1786,12 @@
 "bundle": "com.frizzlem.sideinstaller",
 "ok": true,
 "version": "2.7.2"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/sideinstaller-v2.7.3-4daeea5e6349.ipa": {
+"build": "1",
+"bundle": "com.frizzlem.sideinstaller",
+"ok": true,
+"version": "2.7.3"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/software-iridium-b8778bc6-317b20b13de2a20dd789c99229edc82bd628c0ae-a6548e7f091f.ipa": {
 "build": "234.1",
@@ -2641,6 +2713,12 @@
 "ok": true,
 "version": "1.2.2"
 },
+"https://github.com/grayankit/Dartotsu-Downloader/releases/download/73c3f97/Dartotsu-iOS-main.ipa": {
+"build": "1.2.2",
+"bundle": "ani.aayush262.dartotsu",
+"ok": true,
+"version": "1.2.2"
+},
 "https://github.com/grayankit/Dartotsu-Downloader/releases/download/cd6d1ab/Dartotsu-iOS-main.ipa": {
 "build": "1.2.2",
 "bundle": "ani.aayush262.dartotsu",
@@ -3017,6 +3095,12 @@
 "ok": true,
 "version": "21.51.1"
 },
+"https://github.com/itzzace/ytkace/releases/download/v1.3.2/YTKACE_1.3.2_YouTube_21.51.1.ipa": {
+"build": "21.51.1",
+"bundle": "com.google.ios.youtube",
+"ok": true,
+"version": "21.51.1"
+},
 "https://github.com/jailbreakdotparty/Erosion/releases/download/0.3.1/Erosion_v0.3.1.ipa": {
 "build": "1",
 "bundle": "com.jbdotparty.Erosion",
@@ -3046,6 +3130,12 @@
 "bundle": "com.zeroxjf.ios-cyanide1",
 "ok": true,
 "version": "2.0.0"
+},
+"https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-5-preview-2/Cyanide-2.0.5-beta5-preview2.ipa": {
+"build": "2000005",
+"bundle": "com.zeroxjf.ios-cyanide1",
+"ok": true,
+"version": "2.0.5"
 },
 "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0-test1/Cyanide-1.40.0.ipa": {
 "build": "1040001",
@@ -3234,6 +3324,12 @@
 "bundle": "com.llayerlinux.LSX4RuntimeProbe",
 "ok": true,
 "version": "128.9955"
+},
+"https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9957/LSX4-JIT-128.9957.ipa": {
+"build": "128.9957",
+"bundle": "com.llayerlinux.LSX4RuntimeProbe",
+"ok": true,
+"version": "128.9957"
 },
 "https://github.com/marioparaschiv/unbound/releases/download/loader-latest/Unbound.ipa": {
 "build": "124114",
@@ -3649,6 +3745,12 @@
 "ok": true,
 "version": "2.8.1"
 },
+"https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.2/AnimeFlow-ios-2.8.2.ipa": {
+"build": "2.8.2",
+"bundle": "com.ligg.animeflow",
+"ok": true,
+"version": "2.8.2"
+},
 "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.3.1/NusaNX-0.3.1.ipa": {
 "build": "4",
 "bundle": "com.nusanx.studio",
@@ -3781,6 +3883,12 @@
 },
 "https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.5-build333/ALink-Apps-Plus-1.4.5-build333.ipa": {
 "build": "333",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.4.5"
+},
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.5-build338/ALink-Apps-Plus-1.4.5-build338.ipa": {
+"build": "338",
 "bundle": "com.pcgger.alink.apps.plus",
 "ok": true,
 "version": "1.4.5"
@@ -4005,6 +4113,12 @@
 "ok": true,
 "version": "3.3.4"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.3.6/APP_3.3.6.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.3.6"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -4092,6 +4206,12 @@
 "bundle": "com.shplash.modshelf",
 "ok": true,
 "version": "1.1.3"
+},
+"https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa": {
+"build": "5",
+"bundle": "com.sociart.fpsync",
+"ok": true,
+"version": "1.0.9"
 },
 "https://github.com/stossy11/MeloCafe/releases/download/1.1/MeloCafe.ipa": {
 "build": "3",
@@ -4355,6 +4475,12 @@
 "ok": true,
 "version": "9.51.1"
 },
+"https://repo.ballermc.com/tubevault/MaxMusic_1.5_9.51.1.ipa": {
+"build": "9.51.1",
+"bundle": "com.google.ios.youtubemusic",
+"ok": true,
+"version": "9.51.1"
+},
 "https://repo.ballermc.com/tubevault/MaxMusic_2.4.1_9.45.2.ipa": {
 "build": "9.45.2",
 "bundle": "com.google.ios.youtubemusic",
@@ -4416,6 +4542,12 @@
 "bundle": "app.reiko.zeus",
 "ok": true,
 "version": "3.7.1"
+},
+"https://repo.getzeus.app/assets/apps/zeus/Zeus-3.7.10-39.ipa": {
+"build": "39",
+"bundle": "app.reiko.zeus",
+"ok": true,
+"version": "3.7.10"
 },
 "https://repo.getzeus.app/assets/apps/zeus/Zeus-3.7.2-31.ipa": {
 "build": "31",
