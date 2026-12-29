@@ -453,6 +453,12 @@
 "ok": true,
 "version": "10.1"
 },
+"https://github.com/GoldensHQ/GoldenNugget-mobile/releases/download/10.2/GoldenNuggetMobile.ipa": {
+"build": "15",
+"bundle": "com.goldenshq.goldennuggetmobile",
+"ok": true,
+"version": "10.2"
+},
 "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/v6.5.5/com.prisma-devs.prisma-6.5.5-ios.ipa": {
 "build": "6.5.5",
 "bundle": "com.prisma-devs.prisma",
@@ -801,6 +807,12 @@
 "ok": true,
 "version": "3.2.2"
 },
+"https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.3/Kazumi_ios_v3.2.3_no_sign.ipa": {
+"build": "30203",
+"bundle": "com.linkpass.kazumi",
+"ok": true,
+"version": "3.2.3"
+},
 "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa": {
 "build": "3.8.0",
 "bundle": "com.kdt.livecontainer",
@@ -902,6 +914,12 @@
 "bundle": "pl.adrian.FactorioPad",
 "ok": true,
 "version": "2.4.0"
+},
+"https://github.com/MyNameIsArko/FactorioPad/releases/download/v2.4.1/FactorioPad-template.ipa": {
+"build": "17",
+"bundle": "pl.adrian.FactorioPad",
+"ok": true,
+"version": "2.4.1"
 },
 "https://github.com/NaiveTomcat/HotCards/releases/download/v1.4.0/HotCards-unsigned.ipa": {
 "build": "6",
@@ -1005,6 +1023,12 @@
 "ok": true,
 "version": "1.1.0-beta.12"
 },
+"https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.13/nuvio-1.1.0-beta.13-full-release.ipa": {
+"build": "171",
+"bundle": "com.nuvio.media",
+"ok": true,
+"version": "1.1.0-beta.13"
+},
 "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0-beta.3/nuvio-1.1.0-beta.3-full-release.ipa": {
 "build": "161",
 "bundle": "com.nuvio.media",
@@ -1064,6 +1088,12 @@
 "bundle": "com.roooot.lara",
 "ok": true,
 "version": "2.0.2"
+},
+"https://github.com/Ping-2o/lara-f2/releases/download/v2.0.4-terminus/lara-f2.ipa": {
+"build": "52",
+"bundle": "com.roooot.lara",
+"ok": true,
+"version": "2.0.4"
 },
 "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa": {
 "build": "20407",
@@ -1223,6 +1253,12 @@
 "ok": true,
 "version": "6.0.0"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-8e7e6db5a310455f85d91f822b18c6ea-3ad64e8f513630d932f034f509750faa8e3a4b6f-3f3f2640bb59.ipa": {
+"build": "61",
+"bundle": "dev.infinityf4p.tiebapure",
+"ok": true,
+"version": "1.5.1"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-aidoku-aidoku-c3112316-40e3311a597e2debfb1b530da63b883248a68a04-98ecc4e5da53.ipa": {
 "build": "2",
 "bundle": "app.aidoku.Aidoku",
@@ -1240,6 +1276,12 @@
 "bundle": "app.aidoku.Aidoku",
 "ok": true,
 "version": "0.9.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-d4f5309c64c94e4ea74bfcf1f0032d33-527ea7ec64b4a2ac9de4016cc7d20969a32e81f1-548a4124be66.ipa": {
+"build": "3.8.18",
+"bundle": "com.kdt.livecontainer",
+"ok": true,
+"version": "3.8.18"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/app-d4f5309c64c94e4ea74bfcf1f0032d33-d1d40a318a93849938d82428c93941da7751b1e5-480cc8bfb700.ipa": {
 "build": "3.8.14",
@@ -1330,6 +1372,12 @@
 "bundle": "com.example.kazumi",
 "ok": true,
 "version": "2.4.9"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-57b0b779b03b466465f511045f78bedb9ae21cc5-fb2de777db96.ipa": {
+"build": "20502",
+"bundle": "com.example.kazumi",
+"ok": true,
+"version": "2.5.2"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-example-kazumi-364d8606-7154a568e80fa0e6c7d2f3d431afbc846c23a31a-8c0e2807091a.ipa": {
 "build": "20407",
@@ -1445,6 +1493,12 @@
 "ok": true,
 "version": "0.3.13"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-willfaust-madeora-e97f8532-bbe835dea74c158cd93e5fa5f418316b9aedee0a-278c3a978624.ipa": {
+"build": "331",
+"bundle": "com.willfaust.madeora",
+"ok": true,
+"version": "0.3.31"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/com-willfaust-madeora-e97f8532-d849f5cfa2c3523fc0fd9b75fc653f521cb30b19-686bbc3edc0f.ipa": {
 "build": "323",
 "bundle": "com.willfaust.madeora",
@@ -1480,6 +1534,18 @@
 "bundle": "org.zhaohe.MiniWatts",
 "ok": true,
 "version": "1.7.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/org-zhaohe-miniwatts-c828cf18-ac9dd9d272a7e24bca55ca4e7e56a639259d685e-ce1ed98bc6f9.ipa": {
+"build": "37",
+"bundle": "org.zhaohe.MiniWatts",
+"ok": true,
+"version": "1.8.0"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-1a302c67fd2736f481d11221e48e7f70f73df37b-0270ce80ec7d.ipa": {
+"build": "5761",
+"bundle": "com.example.piliplus",
+"ok": true,
+"version": "2.2.2"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-1ff0e3ae75e3d0da72d39e2cd4ac5d09-26b27fcbf8aaf44b3b53a837dc6486f7f8b70583-dea53ed29c8f.ipa": {
 "build": "5710",
@@ -1571,6 +1637,12 @@
 "ok": true,
 "version": "0.0.0"
 },
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-79f8761f730776ba370bf1ae3725476a-4d5bdece177668dba9ada90bc7234bbf6dfe7f0c-09d6cf1780fd.ipa": {
+"build": "416",
+"bundle": "com.droiddeck.ios",
+"ok": true,
+"version": "0.0.0"
+},
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-83b07021643b9ed0bd00b972e2fca6f6-8eeaa7809e073fd596580ce3e254f396ae535dc7-5e54f747a4cc.ipa": {
 "build": "29",
 "bundle": "com.mirazbakis.altload",
@@ -1630,6 +1702,12 @@
 "bundle": "dev.dios.dishonored",
 "ok": true,
 "version": "0.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-a5147ba6d72022951ef8ab03714f92a5-996e0653c964e6ea6cedc1efd2ec4a1466c76b23-538a7a369eb6.ipa": {
+"build": "6",
+"bundle": "com.huami.facet",
+"ok": true,
+"version": "0.4.4"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/project-b781558809afdd11e35bee268dbd3d9d-06d247bd892bebe3e933435a1a39d73ebcac2718-4430ea76badf.ipa": {
 "build": "0",
@@ -1822,6 +1900,12 @@
 "bundle": "com.xenios.jp",
 "ok": true,
 "version": "2.4.1"
+},
+"https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.4.11-build-12759-74685aaa488d.ipa": {
+"build": "12759",
+"bundle": "com.xenios.jp",
+"ok": true,
+"version": "2.4.11"
 },
 "https://github.com/Sami-Wali/ryP0-repository/releases/download/nightly-2/xenios-release-v2.4.5-build-12570-31704d7631d6.ipa": {
 "build": "12570",
@@ -2481,6 +2565,12 @@
 "ok": true,
 "version": "0.8.16"
 },
+"https://github.com/chrissotraidis/kartpad/releases/download/v0.8.17/KartPad-v0.8.17-ios-for-padmint.ipa": {
+"build": "283",
+"bundle": "dev.kartpad.app",
+"ok": true,
+"version": "0.8.17"
+},
 "https://github.com/chrissotraidis/meleepad/releases/download/v0.3.1/MeleePad-v0.3.1-ios-unsigned.ipa": {
 "build": "37",
 "bundle": "com.meleepad.MeleePad",
@@ -2544,6 +2634,12 @@
 "bundle": "com.chrissotraidis.padmintlibrary",
 "ok": true,
 "version": "0.6.17"
+},
+"https://github.com/chrissotraidis/padmint/releases/download/v0.6.18/PadMint-ios-unsigned.ipa": {
+"build": "24",
+"bundle": "com.chrissotraidis.padmintlibrary",
+"ok": true,
+"version": "0.6.18"
 },
 "https://github.com/claration/Feather/releases/download/v2.9.0/Feather.ipa": {
 "build": "1",
@@ -2935,6 +3031,12 @@
 "ok": true,
 "version": "1.8.1"
 },
+"https://github.com/iamgasgass/iLoaderX/releases/download/v1.8.2/iLoaderX.ipa": {
+"build": "107",
+"bundle": "com.iamgasgass.iloaderx",
+"ok": true,
+"version": "1.8.2"
+},
 "https://github.com/iamjhe08/VidGrab/releases/download/1.3.6c/VidGrab-1.3.6c.ipa": {
 "build": "1",
 "bundle": "com.t4mag0.vidgrab",
@@ -2964,6 +3066,12 @@
 "bundle": "org.xenith.app",
 "ok": true,
 "version": "0.3.4"
+},
+"https://github.com/ibuhs/Xenith/releases/download/emulators-v0.3.8/Xenith-Emulators-Only.ipa": {
+"build": "143",
+"bundle": "org.xenith.app",
+"ok": true,
+"version": "0.3.8"
 },
 "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa": {
 "build": "1",
@@ -3137,6 +3245,12 @@
 "ok": true,
 "version": "2.0.5"
 },
+"https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-6/Cyanide-2.0.8-beta6.ipa": {
+"build": "2000008",
+"bundle": "com.zeroxjf.ios-cyanide1",
+"ok": true,
+"version": "2.0.8"
+},
 "https://github.com/kolbicz/Cyanide/releases/download/v1.40.0-test1/Cyanide-1.40.0.ipa": {
 "build": "1040001",
 "bundle": "com.zeroxjf.ios-cyanide1",
@@ -3282,6 +3396,12 @@
 "bundle": "cz.kolbi.wqfiles",
 "ok": true,
 "version": "0.9.94"
+},
+"https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa": {
+"build": "164",
+"bundle": "cz.kolbi.wqfiles",
+"ok": true,
+"version": "0.9.95"
 },
 "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa": {
 "build": "145",
@@ -3721,6 +3841,12 @@
 "ok": true,
 "version": "6.4.1"
 },
+"https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa": {
+"build": "6.5.99",
+"bundle": "org.animeko.animeko",
+"ok": true,
+"version": "6.5.0"
+},
 "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa": {
 "build": "2.7.0",
 "bundle": "com.ligg.animeflow",
@@ -3892,6 +4018,12 @@
 "bundle": "com.pcgger.alink.apps.plus",
 "ok": true,
 "version": "1.4.5"
+},
+"https://github.com/pcgger/alink-apps-plus/releases/download/v1.4.6-build348/ALink-Apps-Plus-1.4.6-build348.ipa": {
+"build": "348",
+"bundle": "com.pcgger.alink.apps.plus",
+"ok": true,
+"version": "1.4.6"
 },
 "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa": {
 "build": "1",
@@ -4119,6 +4251,12 @@
 "ok": true,
 "version": "3.3.6"
 },
+"https://github.com/pxx917144686/APP/releases/download/3.3.7/APP_3.3.7.ipa": {
+"build": "1",
+"bundle": "com.pxx917144686.App",
+"ok": true,
+"version": "3.3.7"
+},
 "https://github.com/rooootdev/lara/releases/download/nightly/lara.ipa": {
 "build": "Release",
 "bundle": "com.roooot.lara",
@@ -4212,6 +4350,12 @@
 "bundle": "com.sociart.fpsync",
 "ok": true,
 "version": "1.0.9"
+},
+"https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build3/3uFPSync-iOS-1.1.0-build3-unsigned.ipa": {
+"build": "3",
+"bundle": "com.sociart.fpsync",
+"ok": true,
+"version": "1.1.0"
 },
 "https://github.com/stossy11/MeloCafe/releases/download/1.1/MeloCafe.ipa": {
 "build": "3",
